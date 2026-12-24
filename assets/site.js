@@ -54,7 +54,7 @@
   /* ---------- Header scroll state ---------- */
   const siteHeader = document.querySelector("header.site");
   if (siteHeader) {
-    const syncHeader = () => siteHeader.classList.toggle("scrolled", window.scrollY > 24);
+    const syncHeader = () => siteHeader.classList.toggle("scrolled", window.scrollY > 40);
     syncHeader();
     window.addEventListener("scroll", syncHeader, { passive: true });
   }

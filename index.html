@@ -96,6 +96,7 @@
       z-index: 95;
       pointer-events: none;
       opacity: 0.032;
+      transform: translateZ(0);
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -693,61 +694,150 @@
     .ticker-group { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: 0.12em; color: var(--bg); }
     .ticker-group .dot-sep { color: #9DA695; }
 
-    /* STATS (exact values in HTML; count-up enhances when visible) */
+    /* STATS (exact values in HTML on ONE uniform line; count-up touches digits only) */
     .stats {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
     }
     .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .stat { padding: 44px 24px; border-left: 1px solid var(--border); }
+    .stat { padding: 44px 20px; border-left: 1px solid var(--border); text-align: left; }
     .stat:first-child { border-left: 0; padding-left: 0; }
     .stat:last-child { padding-right: 0; }
     .stat b {
       display: block;
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+      font-size: clamp(2rem, 3.6vw, 3.65rem);
       font-weight: 800;
-      line-height: 0.92;
+      line-height: 1;
+      letter-spacing: -0.01em;
       color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
-    .stat span {
-      display: block; margin-top: 8px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    .stat .cu {
+      display: inline;
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      line-height: inherit;
+      text-transform: inherit;
+      margin: 0;
+    }
+    .stat .stat-lbl {
+      display: block;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       color: var(--accent);
     }
-    @media (max-width: 767px) {
+    @media (max-width: 900px) {
       .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stat { padding: 24px 16px; }
+      .stat { padding: 26px 16px; }
       .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
       .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+      .stat b { font-size: clamp(1.75rem, 6.8vw, 2.5rem); }
     }
 
-    /* STREETWEAR CARDS */
+    /* STREETWEAR SHOWCASE (wider container, tall 4:5 image-first cards, swipeable row on mobile) */
+    #streetwear .wrap { max-width: 1480px; }
     .sw-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
       align-items: stretch;
     }
-    .p-card {
+    .sw-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
-    .p-card:hover {
-      transform: translateY(-6px);
+    .sw-card:hover {
       border-color: var(--accent);
       box-shadow: 0 24px 44px -26px rgba(17, 17, 17, 0.28);
     }
-    .p-media { aspect-ratio: 4 / 3; overflow: hidden; }
-    .p-media img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center;
+    .sw-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #1A1A1A;
+      backface-visibility: hidden;
+    }
+    .sw-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: translateZ(0);
       transition: transform 0.7s var(--ease);
     }
+    .sw-card:hover .sw-media img { transform: scale(1.06) translateZ(0); }
+
+    /* Tags + description slide up over bottom of image on desktop hover */
+    .sw-overlay {
+      position: relative;
+      padding: 14px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .sw-overlay {
+        position: absolute;
+        left: 0; right: 0; bottom: 0; z-index: 3;
+        padding: 44px 20px 18px;
+        background: linear-gradient(0deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.72) 60%, rgba(17, 17, 17, 0) 100%);
+        color: #F4F3EF;
+        transform: translateY(100%);
+        opacity: 0;
+        transition: transform 0.4s var(--ease), opacity 0.35s var(--ease);
+      }
+      .sw-card:hover .sw-overlay,
+      .sw-card:focus-visible .sw-overlay {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .sw-overlay .chips span {
+        background: rgba(244, 243, 239, 0.14);
+        border-color: rgba(244, 243, 239, 0.28);
+        color: #F4F3EF;
+      }
+      .sw-overlay p { color: rgba(244, 243, 239, 0.88); font-size: 0.9rem; line-height: 1.5; }
+    }
+    .sw-info {
+      padding: 18px 20px 20px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFFFFF;
+      position: relative;
+      z-index: 4;
+    }
+    .sw-info h3 { font-size: clamp(1.7rem, 2.3vw, 2.2rem); line-height: 0.96; margin: 0; }
+    .sw-gsm {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); white-space: nowrap;
+    }
+    .sw-overlay p { font-size: 0.92rem; line-height: 1.5; color: var(--body); }
+    .p-card {
+      display: flex; flex-direction: column;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; backface-visibility: hidden;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .p-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 24px 44px -26px rgba(17, 17, 17, 0.28); }
+    .p-media { aspect-ratio: 4 / 3; overflow: hidden; }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s var(--ease); }
     .p-card:hover .p-media img { transform: scale(1.07); }
     .p-body { padding: 24px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -763,25 +853,87 @@
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
     }
-    @media (max-width: 900px) { .sw-grid { grid-template-columns: 1fr; } }
-
-    /* FACTORY SPECS dark band */
-    .dark-band { background: var(--ink); color: var(--bg); padding: 92px 0; }
-    .dark-top { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: end; margin-bottom: 44px; }
-    .dark-top h2 { color: var(--bg); }
-    .dark-top .eyebrow { color: #A6AF9E; }
-    .dark-top .eyebrow::before { background: #A6AF9E; }
-    .dark-top p { color: rgba(244, 243, 239, 0.76); font-size: 1rem; line-height: 1.65; }
-    .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
-    .spec-card {
-      padding: 26px 22px; border: 1px solid rgba(244, 243, 239, 0.15); border-radius: var(--radius);
-      background: rgba(244, 243, 239, 0.03); display: flex; flex-direction: column;
+    @media (max-width: 900px) {
+      .sw-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .sw-grid::-webkit-scrollbar { display: none; }
+      .sw-card { flex: 0 0 82vw; max-width: 340px; scroll-snap-align: start; }
+      .sw-overlay { padding: 0 20px 18px; order: 3; }
+      .sw-info { order: 2; padding: 16px 20px 8px; }
     }
-    .spec-card svg { width: 22px; height: 22px; color: #A6AF9E; margin-bottom: 16px; }
-    .spec-card h3 { color: var(--bg); font-size: 1.55rem; margin-bottom: 8px; }
-    .spec-card p { color: rgba(244, 243, 239, 0.74); font-size: 0.92rem; line-height: 1.58; }
-    @media (max-width: 960px) { .dark-top { grid-template-columns: 1fr; gap: 18px; } .specs-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .dark-band { padding: 60px 0; } .specs-grid { grid-template-columns: 1fr; } }
+
+    /* FACTORY SPECS dark band — sticky left heading + video, right numbered 01-04 rows */
+    .dark-band { background: var(--ink); color: var(--bg); padding: 96px 0; }
+    .specs-layout {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .specs-left { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 18px; }
+    .specs-left h2 { color: var(--bg); font-size: clamp(2.6rem, 4.8vw, 4.2rem); }
+    .specs-left .eyebrow { color: #A6AF9E; margin-bottom: 0; }
+    .specs-left .eyebrow::before { background: #A6AF9E; }
+    .specs-left p { color: rgba(244, 243, 239, 0.74); font-size: 1rem; line-height: 1.62; max-width: 440px; }
+    .specs-video {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      background: #1A1A1A;
+      margin-top: 8px;
+    }
+    .specs-video video { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.84) contrast(1.06) sepia(0.06); }
+    .specs-video span {
+      position: absolute; left: 12px; bottom: 12px; z-index: 2;
+      padding: 4px 10px; border-radius: var(--radius);
+      background: rgba(17, 17, 17, 0.82); color: var(--bg);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .specs-rows { list-style: none; border-top: 1px solid rgba(244, 243, 239, 0.16); }
+    .spec-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px 24px;
+      padding: 36px 20px 36px 0;
+      border-bottom: 1px solid rgba(244, 243, 239, 0.16);
+      opacity: 0.56;
+      transition: opacity 0.4s var(--ease), padding-left 0.4s var(--ease);
+    }
+    .spec-row::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: var(--accent); transform: scaleY(0); transform-origin: top;
+      transition: transform 0.4s var(--ease);
+    }
+    .spec-row.is-lit { opacity: 1; padding-left: 20px; }
+    .spec-row.is-lit::before { transform: scaleY(1); }
+    .spec-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 3.8vw, 3.4rem);
+      font-weight: 800; line-height: 0.9;
+      color: rgba(244, 243, 239, 0.35);
+      transition: color 0.35s ease;
+    }
+    .spec-row.is-lit .spec-num { color: #A6AF9E; }
+    .spec-row h3 { color: var(--bg); font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin-bottom: 8px; }
+    .spec-row p { color: rgba(244, 243, 239, 0.78); font-size: 0.98rem; line-height: 1.6; max-width: 520px; }
+    @media (max-width: 960px) {
+      .dark-band { padding: 60px 0; }
+      .specs-layout { grid-template-columns: 1fr; gap: 36px; }
+      .specs-left { position: static; }
+      .spec-row { grid-template-columns: 56px 1fr; padding: 26px 0; opacity: 1; }
+      .spec-row.is-lit { padding-left: 14px; }
+    }
 
     /* UNIFORMS */
     .uni-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: stretch; }
@@ -1334,6 +1486,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .preloader, .img-cursor { display: none !important; }
+        .sw-card .sw-info, .sw-card .sw-overlay, .spec-row { opacity: 1 !important; transform: none !important; }
       .hero h1 .ln, .hero-sub, .hero-btns, .hero-meta, .hero-garment, .hero-cutout, .ticker-track { animation: none !important; transform: none !important; opacity: 1 !important; }
       .hero-cutout:not(.is-active) { opacity: 0 !important; }
       .reveal, .reveal.will-anim { opacity: 1 !important; transform: none !important; }
@@ -1456,17 +1609,17 @@
       </div>
     </section>
 
-    <!-- STATS (exact values in markup, count-up on scroll) -->
+    <!-- STATS (single-line uniform values; count-up modifies digits only) -->
     <div class="stats" id="stats" aria-label="Production specs">
       <div class="wrap stats-grid">
-        <div class="stat"><b><span class="cu" data-from="0" data-to="30">30</span> PCS</b><span>MOQ per design</span></div>
-        <div class="stat"><b>7&ndash;<span class="cu" data-from="0" data-to="10">10</span> DAYS</b><span>Sample turnaround</span></div>
-        <div class="stat"><b>7&ndash;<span class="cu" data-from="0" data-to="14">14</span> DAYS</b><span>Bulk after approval</span></div>
-        <div class="stat"><b>240&ndash;<span class="cu" data-from="240" data-to="500">500</span>+ GSM</b><span>Heavyweight fabrics</span></div>
+        <div class="stat"><b><span class="cu" data-from="0" data-to="30">30</span> PCS</b><span class="stat-lbl">MOQ per design</span></div>
+        <div class="stat"><b>7&ndash;<span class="cu" data-from="0" data-to="10">10</span> DAYS</b><span class="stat-lbl">Sample turnaround</span></div>
+        <div class="stat"><b>7&ndash;<span class="cu" data-from="0" data-to="14">14</span> DAYS</b><span class="stat-lbl">Bulk after approval</span></div>
+        <div class="stat"><b>240&ndash;<span class="cu" data-from="240" data-to="500">500</span>+ GSM</b><span class="stat-lbl">Heavyweight fabrics</span></div>
       </div>
     </div>
 
-    <!-- STREETWEAR -->
+    <!-- STREETWEAR SHOWCASE (tall 4:5 image-first cards; swipeable row on mobile) -->
     <section class="pad" id="streetwear">
       <div class="wrap">
         <div class="sec-head reveal">
@@ -1476,79 +1629,92 @@
           </div>
           <a href="showcase.html#streetwear" class="btn btn-outline magnetic">View All Styles <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="sw-grid">
-          <a href="showcase.html#streetwear" class="p-card cursor-target reveal">
-            <div class="p-media media-bg">
-              <img class="grade" src="images/showcase/studio/hoodies-02.webp" alt="Heavyweight custom hoodie manufactured in Sialkot" width="700" height="525" loading="lazy" decoding="async">
+        <div class="sw-grid" id="swGrid">
+          <a href="showcase.html#streetwear" class="sw-card">
+            <div class="sw-media cursor-target">
+              <img class="grade" src="images/showcase/studio/hoodies-02.webp" alt="Heavyweight custom hoodie manufactured in Sialkot" width="700" height="875" loading="lazy" decoding="async">
+              <div class="sw-overlay">
+                <div class="chips"><span>3D Puff</span><span>Embroidery</span><span>Acid Wash</span></div>
+                <p>Boxy, drop-shoulder and zip hoodies in heavyweight fleece with custom hoods and ribbing.</p>
+              </div>
             </div>
-            <div class="p-body">
-              <div class="chips"><span>3D Puff</span><span>Embroidery</span><span>Acid Wash</span></div>
-              <span class="kicker">01 &middot; 380–500+ GSM</span>
+            <div class="sw-info">
               <h3>Hoodies</h3>
-              <p>Boxy, drop-shoulder and zip hoodies in heavyweight fleece with custom hoods and ribbing.</p>
-              <span class="p-cta">Explore hoodies &rarr;</span>
+              <span class="sw-gsm">380–500+ GSM</span>
             </div>
           </a>
-          <a href="showcase.html#streetwear" class="p-card cursor-target reveal">
-            <div class="p-media media-bg">
-              <img class="grade" src="images/showcase/studio/t-shirts-07.webp" alt="Heavyweight custom streetwear tee" width="700" height="525" loading="lazy" decoding="async">
+          <a href="showcase.html#streetwear" class="sw-card">
+            <div class="sw-media cursor-target">
+              <img class="grade" src="images/showcase/studio/t-shirts-07.webp" alt="Heavyweight custom streetwear tee" width="700" height="875" loading="lazy" decoding="async">
+              <div class="sw-overlay">
+                <div class="chips"><span>3D Puff</span><span>Screen Print</span><span>Vintage Wash</span></div>
+                <p>Oversized and cropped silhouettes cut from combed cotton jersey with structured collars.</p>
+              </div>
             </div>
-            <div class="p-body">
-              <div class="chips"><span>3D Puff</span><span>Screen Print</span><span>Vintage Wash</span></div>
-              <span class="kicker">02 &middot; 240–320 GSM</span>
+            <div class="sw-info">
               <h3>Tees</h3>
-              <p>Oversized and cropped silhouettes cut from combed cotton jersey with structured collars.</p>
-              <span class="p-cta">Explore tees &rarr;</span>
+              <span class="sw-gsm">240–320 GSM</span>
             </div>
           </a>
-          <a href="showcase.html#streetwear" class="p-card cursor-target reveal">
-            <div class="p-media media-bg">
-              <img class="grade" src="images/showcase/studio/sweat-suits-02.webp" alt="Heavyweight custom sweat suit" width="700" height="525" loading="lazy" decoding="async">
+          <a href="showcase.html#streetwear" class="sw-card">
+            <div class="sw-media cursor-target">
+              <img class="grade" src="images/showcase/studio/sweat-suits-02.webp" alt="Heavyweight custom sweat suit" width="700" height="875" loading="lazy" decoding="async">
+              <div class="sw-overlay">
+                <div class="chips"><span>Embroidery</span><span>Chenille</span><span>Custom Fits</span></div>
+                <p>Matching crewnecks, joggers and open-hem sweatpants dyed in one consistent lot.</p>
+              </div>
             </div>
-            <div class="p-body">
-              <div class="chips"><span>Embroidery</span><span>Chenille</span><span>Custom Fits</span></div>
-              <span class="kicker">03 &middot; 450+ GSM</span>
+            <div class="sw-info">
               <h3>Sweats</h3>
-              <p>Matching crewnecks, joggers and open-hem sweatpants dyed in one consistent lot.</p>
-              <span class="p-cta">Explore sweats &rarr;</span>
+              <span class="sw-gsm">450+ GSM</span>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- FACTORY SPECS DARK BAND -->
+    <!-- FACTORY SPECS DARK BAND (sticky left heading + stitching video, numbered 01-04 rows) -->
     <section class="dark-band" id="specs">
-      <div class="wrap">
-        <div class="dark-top reveal">
-          <div>
-            <span class="eyebrow">Factory Specs</span>
-            <h2>Built for repeat drops, not one-offs</h2>
-          </div>
+      <div class="wrap specs-layout">
+        <div class="specs-left">
+          <span class="eyebrow">Factory Specs</span>
+          <h2>Built for repeat drops, not one-offs</h2>
           <p>Direct Sialkot manufacturing since 2015. Transparent quotes, approved physical samples before bulk cutting, and NDA protection on every file you share.</p>
-        </div>
-        <div class="specs-grid">
-          <div class="spec-card reveal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-            <h3>Factory Direct</h3>
-            <p>Zero agents or trading layers. Work straight with our Shahabpura floor from pattern to dispatch.</p>
-          </div>
-          <div class="spec-card reveal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
-            <h3>Full Private Label</h3>
-            <p>Woven neck tags, care labels, hangtags, frosted polybags and custom trims on every unit.</p>
-          </div>
-          <div class="spec-card reveal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <h3>QC Every Stage</h3>
-            <p>Fabric inspection, stitching checks and WhatsApp photo sign-off before bulk cartons ship.</p>
-          </div>
-          <div class="spec-card reveal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-            <h3>Worldwide Express</h3>
-            <p>Tracked DHL &amp; FedEx door-to-door delivery to the USA, UK, Europe and Australia.</p>
+          <div class="specs-video">
+            <video muted loop autoplay playsinline preload="metadata" poster="images/workshop/clip-6.jpg" aria-label="Stitching floor at ETHAN Apparel Group in Sialkot"><source src="images/workshop/clip-6.mp4" type="video/mp4"></video>
+            <span>Shahabpura stitching floor</span>
           </div>
         </div>
+        <ol class="specs-rows" id="specsRows">
+          <li class="spec-row is-lit">
+            <span class="spec-num">01</span>
+            <div>
+              <h3>Factory Direct</h3>
+              <p>Zero agents or trading layers. Work straight with our Shahabpura floor from pattern to dispatch.</p>
+            </div>
+          </li>
+          <li class="spec-row">
+            <span class="spec-num">02</span>
+            <div>
+              <h3>Full Private Label</h3>
+              <p>Woven neck tags, care labels, hangtags, frosted polybags and custom trims on every unit.</p>
+            </div>
+          </li>
+          <li class="spec-row">
+            <span class="spec-num">03</span>
+            <div>
+              <h3>QC Every Stage</h3>
+              <p>Fabric inspection, stitching checks and WhatsApp photo sign-off before bulk cartons ship.</p>
+            </div>
+          </li>
+          <li class="spec-row">
+            <span class="spec-num">04</span>
+            <div>
+              <h3>Worldwide Express</h3>
+              <p>Tracked DHL &amp; FedEx door-to-door delivery to the USA, UK, Europe and Australia.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -2200,17 +2366,37 @@
           heroEl.addEventListener("pointerleave", () => { try_ = 0; trx = 0; gx = 0; gy = 0; });
         }
         const cursor = document.getElementById("imgCursor");
-        let cx = -100, cy = -100, tx = -100, ty = -100, curOn = false;
-        const loopCursor = () => {
-          cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-          cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(${curOn ? 1 : 0.4})`;
-          if (curOn || Math.abs(tx - cx) > 0.5) requestAnimationFrame(loopCursor);
+        const hideCursor = () => { cursor.classList.remove("active"); cursor.style.transform = "translate3d(-120px, -120px, 0) scale(0.4)"; };
+        const moveCursor = e => {
+          if (e.pointerType !== "mouse") { hideCursor(); return; }
+          cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) scale(1)`;
         };
         document.querySelectorAll(".cursor-target").forEach(el => {
-          el.addEventListener("pointerenter", e => { tx = e.clientX; ty = e.clientY; curOn = true; cursor.classList.add("active"); requestAnimationFrame(loopCursor); });
-          el.addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; });
-          el.addEventListener("pointerleave", () => { curOn = false; cursor.classList.remove("active"); });
+          el.addEventListener("pointerenter", e => {
+            if (e.pointerType !== "mouse") return;
+            cursor.classList.add("active");
+            moveCursor(e);
+          });
+          el.addEventListener("pointermove", moveCursor);
+          el.addEventListener("pointerleave", hideCursor);
+          el.addEventListener("pointercancel", hideCursor);
         });
+        window.addEventListener("scroll", hideCursor, { passive: true });
+        window.addEventListener("blur", hideCursor);
+        window.addEventListener("touchstart", hideCursor, { passive: true });
+
+      /* Highlight Factory Specs 01-04 rows as they scroll into view */
+      const specRows = [...document.querySelectorAll(".spec-row")];
+      if (specRows.length && "IntersectionObserver" in window) {
+        const sIO = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              specRows.forEach(r => r.classList.toggle("is-lit", r === en.target));
+            }
+          });
+        }, { rootMargin: "-38% 0px -38% 0px", threshold: 0 });
+        specRows.forEach(r => sIO.observe(r));
+      }
 
         document.querySelectorAll(".magnetic").forEach(btn => {
           btn.addEventListener("pointermove", e => {
@@ -2327,6 +2513,20 @@
               }
             );
           });
+
+          /* Streetwear showcase cards reveal one by one on desktop (fail-visible on mobile/no-JS) */
+          if (window.matchMedia("(min-width: 901px)").matches) {
+            const swCards = document.querySelectorAll(".sw-card");
+            if (swCards.length && swCards[0].getBoundingClientRect().top >= window.innerHeight * 0.96) {
+              gsap.fromTo(swCards,
+                { y: 28, opacity: 0 },
+                {
+                  y: 0, opacity: 1, duration: 0.7, stagger: 0.14, ease: "power3.out",
+                  scrollTrigger: { trigger: "#swGrid", start: "top 88%", once: true }
+                }
+              );
+            }
+          }
 
           /* Stats count-up once when visible */
           document.querySelectorAll(".cu").forEach(el => {

@@ -7,7 +7,7 @@
   --accent: #5A6352;
   --accent-text: #FFFFFF;
   --border: rgba(26, 26, 26, 0.15);
-  --radius: 2px;
+  --radius: 4px;
 }
 
 /* Marquee ticker — charcoal strip with off-white text + hairline border */
@@ -17,7 +17,7 @@
   overflow: hidden;
   background: var(--ink);
   border-bottom: 1px solid var(--border);
-  height: 36px;
+  height: 34px;
   display: flex;
   align-items: center;
 }
@@ -26,7 +26,7 @@
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: tickerScroll 28s linear infinite;
+  animation: tickerScroll 30s linear infinite;
 }
 .ticker:hover .ticker-track {
   animation-play-state: paused;
@@ -52,7 +52,7 @@
   to { transform: translateX(-50%); }
 }
 
-/* Book a meeting dialog (light surface matching 60-30-10 palette) */
+/* Book a meeting dialog (unified 4px radius system) */
 dialog.meet {
   width: min(520px, calc(100% - 24px));
   max-height: calc(100% - 24px);
@@ -65,11 +65,11 @@ dialog.meet {
   color: var(--ink);
 }
 dialog.meet::backdrop { background: rgba(26, 26, 26, 0.65); }
-dialog.meet[open] { animation: meetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes meetIn { from { opacity: 0; transform: translateY(14px); } }
-.meet-form { position: relative; padding: 32px 28px 26px; }
+dialog.meet[open] { animation: meetIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes meetIn { from { opacity: 0; transform: translateY(12px); } }
+.meet-form { position: relative; padding: 30px 26px 24px; }
 .meet-x {
-  position: absolute; top: 14px; right: 14px; width: 38px; height: 38px;
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px;
   display: grid; place-items: center;
   background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
   color: var(--ink); cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
@@ -83,11 +83,11 @@ dialog.meet[open] { animation: meetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 .meet h3 {
   font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   font-weight: 800; letter-spacing: -0.02em;
-  font-size: 1.7rem; line-height: 1.1; margin-top: 8px; color: var(--ink);
+  font-size: 1.6rem; line-height: 1.1; margin-top: 8px; color: var(--ink);
 }
 .meet h3 span { color: var(--accent); }
 .meet-sub { color: var(--body); font-size: 0.94rem; margin-top: 8px; line-height: 1.5; }
-.meet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.meet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
 .meet-grid label {
   display: flex; flex-direction: column; gap: 6px;
   font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
@@ -95,8 +95,9 @@ dialog.meet[open] { animation: meetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 .meet-grid .meet-full { grid-column: 1 / -1; }
 .meet-grid input, .meet-grid select {
+  min-height: 44px;
   background: #FFFFFF; color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 12px 14px; font: inherit; font-size: 0.94rem; letter-spacing: normal;
+  padding: 10px 14px; font: inherit; font-size: 0.94rem; letter-spacing: normal;
   text-transform: none; color-scheme: light; transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .meet-grid select {
@@ -111,11 +112,11 @@ dialog.meet[open] { animation: meetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
   border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(90, 99, 82, 0.2);
 }
 dialog.meet .meet-go {
-  width: 100%; margin-top: 20px; background: var(--accent); border-color: var(--accent); color: var(--accent-text);
+  width: 100%; min-height: 46px; margin-top: 18px;
+  background: var(--accent); border: 1.5px solid var(--accent); border-radius: var(--radius); color: var(--accent-text);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 14px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-  border-radius: var(--radius); cursor: pointer; border: 1.5px solid var(--accent);
-  transition: transform 0.2s ease, filter 0.2s ease;
+  padding: 12px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease;
 }
 dialog.meet .meet-go:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .meet-go svg { width: 17px; height: 17px; }
@@ -123,83 +124,82 @@ dialog.meet .meet-go:hover { filter: brightness(1.08); transform: translateY(-2p
 .meet-note { font-size: 0.8rem; color: var(--body); margin-top: 4px; }
 @media (max-width: 480px) {
   .meet-grid { grid-template-columns: 1fr; }
-  .meet-form { padding: 28px 18px 22px; }
+  .meet-form { padding: 26px 18px 20px; }
 }
 
-/* Workshop video cards — clean framed factory clips */
-.wk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+/* Workshop video cards — sharper frames, consistent warm/olive grade, unified 4px radius */
+.wk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
 .wk {
-  position: relative; overflow: hidden; aspect-ratio: 9 / 16;
+  position: relative; overflow: hidden; aspect-ratio: 3 / 4;
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface); cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
 }
 .wk:hover {
   border-color: var(--accent);
   transform: translateY(-4px);
 }
 .wk video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.6s ease;
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 40%;
+  filter: saturate(0.84) contrast(1.06) sepia(0.08);
+  transition: transform 0.55s ease;
 }
 .wk:hover video { transform: scale(1.05); }
 .wk::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(0deg, rgba(26, 26, 26, 0.86) 0%, rgba(26, 26, 26, 0.08) 44%, rgba(26, 26, 26, 0.14) 100%);
+  background: linear-gradient(0deg, rgba(26, 26, 26, 0.86) 0%, rgba(26, 26, 26, 0.12) 48%, rgba(26, 26, 26, 0.18) 100%);
 }
 .wk-meta {
   position: absolute; top: 12px; left: 12px; z-index: 2;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--bg); background: rgba(26, 26, 26, 0.78);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--bg); background: rgba(26, 26, 26, 0.82);
   padding: 4px 8px; border-radius: var(--radius);
 }
 .wk figcaption {
-  position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2;
+  position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2;
   font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-weight: 700;
-  font-size: 1.05rem; line-height: 1.25; color: #FFFFFF;
+  font-size: 1rem; line-height: 1.25; color: #FFFFFF;
 }
 .wk figcaption small {
   display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
-  text-transform: uppercase; color: #DCE0D8; margin-bottom: 4px;
+  text-transform: uppercase; color: #DCE0D8; margin-bottom: 3px;
 }
 .wk-play {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
-  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--accent); border: 1.5px solid #FFFFFF; color: #FFFFFF;
+  width: 48px; height: 48px; border-radius: var(--radius); display: grid; place-items: center;
+  background: var(--accent); border: 1.5px solid rgba(255, 255, 255, 0.88); color: #FFFFFF;
   opacity: 1; transition: transform 0.25s ease, background 0.25s ease, opacity 0.25s ease;
 }
-.wk:hover .wk-play { background: var(--ink); transform: translate(-50%, -50%) scale(1.07); }
-.wk.is-playing .wk-play { opacity: 0.4; }
+.wk:hover .wk-play { background: var(--ink); transform: translate(-50%, -50%) scale(1.06); }
+.wk.is-playing .wk-play { opacity: 0.45; }
 .wk.is-playing:hover .wk-play { opacity: 1; }
 .wk-play svg { width: 18px; height: 18px; }
-.wk-note { margin-top: 18px; font-size: 0.9rem; color: var(--body); }
+.wk-note { margin-top: 16px; font-size: 0.9rem; color: var(--body); }
 
 @media (max-width: 900px) {
-  .wk-grid {
-    grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%;
-    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
-  }
-  .wk { scroll-snap-align: start; }
+  .wk-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
-@media (max-width: 520px) {
-  .wk-grid { grid-auto-columns: 78%; }
+@media (max-width: 480px) {
+  .wk-grid { grid-template-columns: 1fr; }
+  .wk { aspect-ratio: 4 / 3; }
 }
 
-/* Sticky mobile CTA bar */
+/* Sticky mobile CTA bar (unified 4px radius, >= 44px tap targets) */
 .mobile-cta { display: none; }
 @media (max-width: 767px) {
-  body.has-mobile-cta { padding-bottom: 72px; }
+  body.has-mobile-cta { padding-bottom: 76px; }
   .mobile-cta {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: rgba(244, 243, 239, 0.97);
+    background: rgba(244, 243, 239, 0.98);
     border-top: 1px solid var(--border);
     backdrop-filter: blur(10px);
   }
   .mobile-cta a {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 44px; padding: 10px 12px; border-radius: var(--radius);
+    min-height: 46px; padding: 10px 12px; border-radius: var(--radius);
     font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     text-decoration: none;
   }

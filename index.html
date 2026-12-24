@@ -6,7 +6,7 @@
   <title>ETHAN Apparel Group | Heavyweight Streetwear Private Label Manufacturer — MOQ 30</title>
   <meta name="description" content="Heavyweight streetwear private-label manufacturer in Sialkot, Pakistan since 2015. Low MOQ 30 pcs per design, 7–10 day samples, 240–500+ GSM, worldwide DHL &amp; FedEx shipping.">
   <meta property="og:title" content="ETHAN Apparel Group — Your Brand. Our Factory.">
-  <meta property="og:description" content="Heavyweight streetwear cut &amp; sewn under your label from just 30 pieces per design. Sialkot, Pakistan since 2015.">
+  <meta property="og:description" content="Heavyweight streetwear cut &amp; sewn under your label — built for emerging brands launching their first drop.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://perfectoutfit.vercel.app/">
   <meta property="og:image" content="https://perfectoutfit.vercel.app/images/og-image.jpg">
@@ -55,13 +55,13 @@
       --accent: #5A6352;
       --accent-text: #FFFFFF;
       --border: rgba(26, 26, 26, 0.15);
-      --radius: 2px;
+      --radius: 4px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --max: 1280px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       background: var(--bg);
       color: var(--body);
@@ -70,24 +70,33 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     img, video, svg { display: block; max-width: 100%; }
     button, input, select, textarea { font-family: inherit; }
     section, [id] { scroll-margin-top: 84px; }
 
-    /* Consistent warm full-color editorial grade across photography */
+    /* Consistent warm full-color grade harmonized to off-white/olive palette */
     .photo-grade {
-      filter: saturate(1.06) contrast(1.03) sepia(0.05);
+      filter: saturate(0.88) contrast(1.04) sepia(0.07);
+    }
+    .photo-desat {
+      filter: saturate(0.76) contrast(1.06) sepia(0.08);
+    }
+
+    /* Warm fallback canvas so failed/loading images never render as blank white boxes */
+    .media-bg {
+      background-color: var(--surface);
+      background-image: linear-gradient(145deg, #EAE8E1 0%, #DCD9CF 100%);
     }
 
     .wrap {
       width: 100%;
       max-width: var(--max);
       margin: 0 auto;
-      padding-left: 24px;
-      padding-right: 24px;
+      padding-left: 20px;
+      padding-right: 20px;
     }
     @media (min-width: 768px) {
       .wrap { padding-left: 48px; padding-right: 48px; }
@@ -97,27 +106,26 @@
       font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.02;
+      line-height: 1.04;
       color: var(--ink);
     }
-    h2 { font-size: clamp(2rem, 4.2vw, 3.35rem); }
-    h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.85rem, 3.8vw, 3rem); }
+    h3 { font-size: clamp(1.18rem, 1.7vw, 1.45rem); letter-spacing: -0.015em; }
 
-    /* Eyebrow with small editorial rule before text */
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .eyebrow::before {
       content: "";
-      width: 24px;
+      width: 22px;
       height: 1px;
       background: var(--accent);
       flex-shrink: 0;
@@ -125,21 +133,21 @@
 
     .lead {
       color: var(--body);
-      font-size: clamp(1rem, 1.3vw, 1.125rem);
-      line-height: 1.65;
+      font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+      line-height: 1.62;
       max-width: 580px;
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
-    /* Generous editorial whitespace: 120px desktop / 72px mobile */
-    section.pad { padding: 120px 0; }
+    /* Tighter editorial pacing — no dead vertical wells */
+    section.pad { padding: 76px 0; }
     section.alt {
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
     @media (max-width: 767px) {
-      section.pad { padding: 72px 0; }
+      section.pad { padding: 52px 0; }
     }
 
     .section-head {
@@ -147,8 +155,8 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px 32px;
-      margin-bottom: 52px;
+      gap: 16px 32px;
+      margin-bottom: 36px;
     }
     .section-head.center {
       flex-direction: column;
@@ -156,9 +164,9 @@
       text-align: center;
     }
     .section-head.center .lead { margin-left: auto; margin-right: auto; }
-    @media (max-width: 767px) { .section-head { margin-bottom: 36px; } }
+    @media (max-width: 767px) { .section-head { margin-bottom: 28px; } }
 
-    /* Buttons: lift -2px + shadow, arrow +4px, background sweep fill on secondary outline */
+    /* Unified 4px button system everywhere, >= 44px tap targets */
     .btn {
       position: relative;
       overflow: hidden;
@@ -167,26 +175,27 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 15px 28px;
+      min-height: 46px;
+      padding: 12px 24px;
       font-weight: 700;
       font-size: 12px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       border: 1.5px solid var(--ink);
       border-radius: var(--radius);
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), filter 0.3s var(--ease);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease), filter 0.25s var(--ease);
     }
-    .btn .arr { display: inline-block; transition: transform 0.3s var(--ease); line-height: 1; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(26, 26, 26, 0.25); }
+    .btn .arr { display: inline-block; transition: transform 0.25s var(--ease); line-height: 1; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(26, 26, 26, 0.28); }
     .btn:hover .arr { transform: translateX(4px); }
     .btn-primary {
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
     }
-    .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 14px 28px -12px rgba(90, 99, 82, 0.55); }
+    .btn-primary:hover { filter: brightness(1.08); }
     .btn-outline {
       background: transparent;
       color: var(--ink);
@@ -199,25 +208,22 @@
       z-index: -1;
       background: var(--ink);
       transform: translateX(-101%);
-      transition: transform 0.32s var(--ease);
+      transition: transform 0.3s var(--ease);
     }
     .btn-outline:hover { color: var(--bg); }
     .btn-outline:hover::before { transform: translateX(0); }
-    .btn-sm { padding: 11px 18px; font-size: 11px; }
+    .btn-sm { min-height: 42px; padding: 10px 18px; font-size: 11px; }
     .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
 
-    /* 01. TICKER OVERRIDE (30s linear infinite) */
-    .ticker-track { animation-duration: 30s; }
-
-    /* 02. STICKY HEADER (transparent/off-white -> solid #F4F3EF + hairline + subtle shadow after 40px) */
+    /* Sticky Header */
     header.site {
       position: sticky;
       top: 0;
       z-index: 55;
-      background: rgba(244, 243, 239, 0.85);
+      background: rgba(244, 243, 239, 0.94);
       border-bottom: 1px solid transparent;
       backdrop-filter: blur(8px);
       transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
@@ -225,112 +231,80 @@
     header.site.scrolled {
       background: var(--bg);
       border-bottom-color: var(--border);
-      box-shadow: 0 6px 24px -18px rgba(26, 26, 26, 0.35);
+      box-shadow: 0 6px 20px -18px rgba(26, 26, 26, 0.35);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
-      gap: 24px;
+      height: 70px;
+      gap: 20px;
     }
-    .logo { display: inline-flex; align-items: baseline; gap: 9px; white-space: nowrap; line-height: 1; }
+    .logo { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; line-height: 1; }
     .logo strong {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-weight: 800;
-      font-size: 1.4rem;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: var(--ink);
+      font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--ink);
     }
     .logo small {
-      font-family: "Inter", sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
+      font-family: "Inter", sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
     }
-    .menu { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .menu { display: flex; align-items: center; gap: 24px; list-style: none; }
     .menu a {
-      position: relative;
-      display: inline-block;
-      padding: 6px 0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      transition: color 0.25s var(--ease);
-      white-space: nowrap;
+      position: relative; display: inline-flex; align-items: center; min-height: 44px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+      transition: color 0.25s var(--ease); white-space: nowrap;
     }
     .menu a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 2px;
-      height: 1.5px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.3s var(--ease);
+      content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1.5px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left center;
+      transition: transform 0.28s var(--ease);
     }
     .menu a:hover { color: var(--accent); }
     .menu a:hover::after { transform: scaleX(1); }
-    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
     .burger {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--ink);
-      width: 42px;
-      height: 42px;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
+      display: none; background: transparent; border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--ink); width: 44px; height: 44px;
+      cursor: pointer; align-items: center; justify-content: center;
     }
     .burger svg { width: 20px; height: 20px; }
     @media (max-width: 1080px) {
       .menu {
-        display: none;
-        position: absolute;
-        top: 76px; left: 0; right: 0;
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
         flex-direction: column; align-items: stretch; gap: 0;
-        background: var(--bg);
-        border-bottom: 1px solid var(--border);
+        background: var(--bg); border-bottom: 1px solid var(--border);
       }
       .menu.open { display: flex; }
-      .menu a { display: block; padding: 16px 24px; border-top: 1px solid var(--border); }
+      .menu a { padding: 12px 20px; border-top: 1px solid var(--border); }
       .menu a::after { display: none; }
       .burger { display: inline-flex; }
     }
     @media (max-width: 520px) {
-      .logo strong { font-size: 1.2rem; }
+      .logo strong { font-size: 1.18rem; }
       .logo small { font-size: 9px; letter-spacing: 0.14em; }
       .nav-cta .btn { display: none; }
     }
 
-    /* 03. HERO (editorial split, serif-italic olive accent, choreographed < 1.4s load) */
+    /* HERO — clean studio garment asset, headline balanced so stats strip stays above fold */
     .hero {
       background: var(--bg);
-      padding: 48px 0 80px;
+      padding: 36px 0 44px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 48px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
       align-items: center;
     }
     .hero h1 {
-      font-size: clamp(3.3rem, 8.2vw, 7.2rem);
+      font-size: clamp(2.55rem, 6vw, 5.1rem);
       font-weight: 800;
       text-transform: uppercase;
-      line-height: 0.94;
+      line-height: 0.96;
       letter-spacing: -0.03em;
       color: var(--ink);
-      margin: 4px 0 24px;
+      margin: 4px 0 18px;
     }
     .hero h1 em {
       font-family: "Instrument Serif", Georgia, serif;
@@ -341,168 +315,105 @@
       color: var(--accent);
       font-size: 1.12em;
     }
-    .hero h1 .line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+    .hero h1 .line-mask { display: block; overflow: hidden; padding-bottom: 0.05em; }
     .hero h1 .line-in {
       display: block;
-      clip-path: inset(0 0 100% 0);
-      transform: translateY(28px);
-      opacity: 0;
-      animation: lineClipIn 0.85s var(--ease) forwards;
+      animation: heroLineIn 0.75s var(--ease) both;
     }
-    .hero h1 .line-mask:nth-child(1) .line-in { animation-delay: 0.16s; }
-    .hero h1 .line-mask:nth-child(2) .line-in { animation-delay: 0.28s; }
-    @keyframes lineClipIn {
-      to { clip-path: inset(0 0 0 0); transform: translateY(0); opacity: 1; }
+    .hero h1 .line-mask:nth-child(2) .line-in { animation-delay: 0.1s; }
+    @keyframes heroLineIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .hero-sub {
-      font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-      line-height: 1.65;
+      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+      line-height: 1.6;
       color: var(--body);
       max-width: 500px;
     }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .hero-trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      margin-top: 30px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      list-style: none;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
+      display: flex; flex-wrap: wrap; gap: 10px 22px;
+      margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
+      list-style: none; font-size: 13px; font-weight: 500; color: var(--ink);
     }
-    .hero-trust li { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-trust li { display: inline-flex; align-items: center; gap: 7px; }
     .hero-trust svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
-
-    /* Hero sequenced fades (all settle < 1.4s) */
-    .js .hero .eyebrow, .js .hero-sub, .js .hero-ctas, .js .hero-trust {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: heroFadeUp 0.7s var(--ease) forwards;
-    }
-    .js .hero .eyebrow { animation-delay: 0.05s; }
-    .js .hero-sub { animation-delay: 0.42s; }
-    .js .hero-ctas { animation-delay: 0.54s; }
-    .js .hero-trust { animation-delay: 0.66s; }
-    @keyframes heroFadeUp { to { opacity: 1; transform: translateY(0); } }
 
     .hero-visual { position: relative; }
     .hero-frame {
       position: relative;
       aspect-ratio: 4 / 5;
+      max-height: 460px;
+      width: 100%;
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--surface);
-      opacity: 0;
-      animation: heroMediaIn 0.9s var(--ease) 0.2s forwards;
     }
-    @keyframes heroMediaIn { to { opacity: 1; } }
     .hero-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 18%;
-      transform: scale(1.06) translate3d(0, var(--parallax-y, 0px), 0);
+      object-position: center;
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
       will-change: transform;
-      animation: heroScaleSettle 1.2s var(--ease) 0.2s forwards, kenBurns 18s ease-in-out 1.4s infinite alternate;
-    }
-    @keyframes heroScaleSettle {
-      to { transform: scale(1) translate3d(0, var(--parallax-y, 0px), 0); }
-    }
-    @keyframes kenBurns {
-      from { transform: scale(1) translate3d(0, var(--parallax-y, 0px), 0); }
-      to { transform: scale(1.045) translate3d(0, var(--parallax-y, 0px), 0); }
     }
     .hero-badge-overlay {
       position: absolute;
-      left: 16px;
-      bottom: 16px;
-      z-index: 2;
-      padding: 8px 14px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      left: 14px; bottom: 14px; z-index: 2;
+      padding: 6px 12px;
+      background: var(--accent); color: var(--accent-text);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
       border-radius: var(--radius);
     }
     .hero-meta-row {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--body);
+      margin-top: 8px; display: flex; justify-content: space-between;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--body);
     }
     @media (max-width: 960px) {
-      .hero { padding: 36px 0 56px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-      .hero h1 { font-size: clamp(3rem, 12vw, 5rem); }
-      .hero-frame { aspect-ratio: 4 / 3; max-height: 440px; }
+      .hero { padding: 24px 0 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero h1 { font-size: clamp(2.35rem, 10vw, 3.6rem); margin: 4px 0 12px; }
+      .hero-frame { aspect-ratio: 4 / 3; max-height: 280px; }
+      .hero-ctas { margin-top: 18px; }
+      .hero-trust { margin-top: 18px; padding-top: 14px; }
     }
-    @media (max-width: 520px) {
-      .hero-ctas .btn { flex: 1 1 auto; }
+    @media (max-width: 480px) {
+      .hero-ctas .btn { flex: 1 1 100%; }
     }
 
-    /* 04. NUMBERS BAR */
+    /* NUMBERS BAR (single source of truth for MOQ / Sample / Bulk / GSM) */
     .nums-bar {
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
     .nums { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .num-cell { padding: 40px 28px; border-left: 1px solid var(--border); }
+    .num-cell { padding: 26px 24px; border-left: 1px solid var(--border); }
     .num-cell:first-child { border-left: 0; padding-left: 0; }
     .num-cell:last-child { padding-right: 0; }
     .num-cell b {
-      display: block;
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-weight: 800;
-      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--ink);
+      display: block; font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 800; font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      line-height: 1.05; letter-spacing: -0.025em; color: var(--ink);
     }
     .num-cell span {
-      display: block;
-      margin-top: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
+      display: block; margin-top: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
     }
     @media (max-width: 820px) {
       .nums { grid-template-columns: repeat(2, 1fr); }
-      .num-cell { padding: 28px 16px; }
+      .num-cell { padding: 18px 14px; }
       .num-cell:nth-child(odd) { border-left: 0; padding-left: 0; }
       .num-cell:nth-child(n+3) { border-top: 1px solid var(--border); }
     }
 
-    /* Clip-path image reveal helper for large imagery */
-    .js .img-rv {
-      clip-path: inset(0 0 100% 0);
-      transition: clip-path 0.85s var(--ease);
-    }
-    .js .img-rv img {
-      transform: scale(1.15);
-      transition: transform 1s var(--ease);
-    }
-    .js .img-rv.in { clip-path: inset(0 0 0 0); }
-    .js .img-rv.in img { transform: scale(1); }
-
-    /* 05. STREETWEAR SHOWCASE — editorial asymmetric grid (1 large + 2 stacked) */
+    /* STREETWEAR SHOWCASE — FAIL-VISIBLE images, balanced heights, readable dark chips */
     .sw-asym {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
     }
     .sw-card {
       position: relative;
@@ -513,103 +424,71 @@
       border-radius: var(--radius);
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
     .sw-card.is-lead { grid-row: span 2; }
     .sw-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: var(--accent);
-      box-shadow: 0 24px 48px -24px rgba(26, 26, 26, 0.25);
+      box-shadow: 0 20px 40px -22px rgba(26, 26, 26, 0.25);
     }
     .sw-media {
       position: relative;
       overflow: hidden;
-      background: var(--surface);
       aspect-ratio: 4 / 3;
+      width: 100%;
     }
     .sw-card.is-lead .sw-media {
       flex: 1;
-      min-height: 440px;
       aspect-ratio: 4 / 5;
+      max-height: 520px;
     }
     .sw-media img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
-      transition: transform 0.7s var(--ease);
+      object-position: center;
+      transition: transform 0.65s var(--ease);
     }
-    .sw-card:hover .sw-media img { transform: scale(1.06) !important; }
+    .sw-card:hover .sw-media img { transform: scale(1.05); }
     .sw-chips {
       position: absolute;
-      left: 16px;
-      bottom: 16px;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
-    }
-    @media (hover: hover) {
-      .sw-chips { opacity: 0.78; transform: translateY(4px); }
-      .sw-card:hover .sw-chips { opacity: 1; transform: translateY(0); }
+      left: 12px; bottom: 12px; z-index: 3;
+      display: flex; flex-wrap: wrap; gap: 6px;
     }
     .sw-chips span {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: var(--radius);
-      background: rgba(244, 243, 239, 0.94);
-      border: 1px solid rgba(26, 26, 26, 0.14);
-      color: var(--ink);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 9px; border-radius: var(--radius);
+      background: rgba(26, 26, 26, 0.88);
+      color: var(--bg);
     }
-    .sw-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
-    .sw-idx {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-    .sw-body p { color: var(--body); font-size: 0.95rem; line-height: 1.55; }
+    .sw-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .sw-idx { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+    .sw-body p { color: var(--body); font-size: 0.93rem; line-height: 1.55; }
     .explore-link {
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
+      margin-top: 6px; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
     }
-    .explore-link .arr { transition: transform 0.3s var(--ease); }
+    .explore-link .arr { transition: transform 0.25s var(--ease); }
     .sw-card:hover .explore-link .arr { transform: translateX(4px); }
-    .section-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
-    @media (max-width: 920px) {
+    .section-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    @media (max-width: 900px) {
       .sw-asym { grid-template-columns: 1fr; grid-template-rows: auto; }
       .sw-card.is-lead { grid-row: auto; }
-      .sw-card.is-lead .sw-media { min-height: 320px; aspect-ratio: 4 / 3; }
+      .sw-card.is-lead .sw-media { max-height: 360px; aspect-ratio: 4 / 3; }
     }
 
-    /* 06. DARK BANNER — Why Partner With Us / Factory Specs (#1A1A1A + optional subtle cursor glow) */
+    /* DARK BANNER: Why Partner With Us / Factory Specs */
     .dark-banner {
-      position: relative;
-      overflow: hidden;
-      background: var(--ink);
-      color: var(--bg);
-      padding: 112px 0;
+      position: relative; overflow: hidden;
+      background: var(--ink); color: var(--bg);
+      padding: 76px 0;
     }
     .dark-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(90, 99, 82, 0.22), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.4s var(--ease);
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(480px circle at var(--gx, 50%) var(--gy, 50%), rgba(90, 99, 82, 0.22), transparent 65%);
+      opacity: 0; transition: opacity 0.35s var(--ease);
     }
     .dark-banner.glow-active::before { opacity: 1; }
     .dark-banner .wrap { position: relative; z-index: 1; }
@@ -618,339 +497,263 @@
     .dark-banner .eyebrow::before { background: #9DA695; }
     .dark-banner .lead { color: #D7D5CE; }
     .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      margin-top: 48px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 36px;
       border-top: 1px solid rgba(244, 243, 239, 0.16);
       border-left: 1px solid rgba(244, 243, 239, 0.16);
     }
     .spec-item {
-      padding: 32px 26px;
+      padding: 26px 22px;
       border-right: 1px solid rgba(244, 243, 239, 0.16);
       border-bottom: 1px solid rgba(244, 243, 239, 0.16);
     }
-    .spec-item svg { width: 22px; height: 22px; color: #9DA695; margin-bottom: 16px; }
-    .spec-item h3 { font-size: 1.15rem; margin-bottom: 10px; }
-    .spec-item p { color: #D7D5CE; font-size: 0.94rem; line-height: 1.6; }
+    .spec-item svg { width: 20px; height: 20px; color: #9DA695; margin-bottom: 14px; }
+    .spec-item h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .spec-item p { color: #D7D5CE; font-size: 0.92rem; line-height: 1.55; }
     @media (max-width: 960px) { .spec-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) {
-      .dark-banner { padding: 72px 0; }
+    @media (max-width: 560px) {
+      .dark-banner { padding: 52px 0; }
       .spec-grid { grid-template-columns: 1fr; }
     }
 
-    /* 07. SPORTS UNIFORMS (split layout, framed imagery + checklist) */
+    /* SPORTS UNIFORMS (one large kit + two clean details, fail-visible) */
     .sports-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px;
-      align-items: center;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center;
     }
     .sports-media {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 14px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px;
     }
     .sp-frame {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #FFFFFF;
+      position: relative; overflow: hidden;
+      border: 1px solid var(--border); border-radius: var(--radius);
       aspect-ratio: 3 / 4;
     }
-    .sp-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
-    .sp-frame:hover img { transform: scale(1.06) !important; }
+    .sp-frame img {
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      transition: transform 0.65s var(--ease);
+    }
+    .sp-frame:hover img { transform: scale(1.05); }
     .sp-side { display: grid; gap: 14px; }
     .sp-side .sp-frame { aspect-ratio: 4 / 5; }
-    .check-list {
-      list-style: none;
-      margin: 26px 0 32px;
-      border-top: 1px solid var(--border);
+    .sp-label {
+      position: absolute; left: 10px; bottom: 10px; z-index: 2;
+      padding: 4px 8px; border-radius: var(--radius);
+      background: rgba(26, 26, 26, 0.86); color: var(--bg);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
     }
+    .check-list { list-style: none; margin: 22px 0 26px; border-top: 1px solid var(--border); }
     .check-list li {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      color: var(--body);
-      font-size: 0.97rem;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      display: flex; gap: 12px; align-items: flex-start; color: var(--body); font-size: 0.95rem;
     }
     .check-list svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; margin-top: 5px; }
     @media (max-width: 960px) {
-      .sports-grid { grid-template-columns: 1fr; gap: 36px; }
+      .sports-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 520px) {
+      .sports-media { grid-template-columns: 1fr; }
+      .sp-frame { aspect-ratio: 4 / 3; }
+      .sp-side { grid-template-columns: 1fr 1fr; }
+      .sp-side .sp-frame { aspect-ratio: 1 / 1; }
     }
 
-    /* 08. ALSO MANUFACTURED IN-HOUSE (two small quiet cards) */
+    /* ALSO MANUFACTURED IN-HOUSE — proper compact matching cards */
     .also-strip {
-      padding: 40px 0;
+      padding: 48px 0;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
-    .also-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px 36px;
+    .also-grid {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; align-items: center;
     }
-    .also-copy .eyebrow { margin-bottom: 6px; }
-    .also-copy p { color: var(--body); font-size: 0.94rem; }
-    .also-cards { display: flex; flex-wrap: wrap; gap: 14px; }
+    .also-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .also-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 10px 18px 10px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+      display: flex; flex-direction: column;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
     }
-    .also-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .also-card img { width: 52px; height: 52px; object-fit: cover; border-radius: var(--radius); }
-    .also-card strong { display: block; font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 0.9rem; color: var(--ink); }
-    .also-card small { font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .also-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .also-card-img { aspect-ratio: 4 / 3; overflow: hidden; }
+    .also-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.55s var(--ease); }
+    .also-card:hover .also-card-img img { transform: scale(1.05); }
+    .also-card-body { padding: 14px 16px; }
+    .also-card-body strong {
+      display: block; font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 800; font-size: 1rem; color: var(--ink);
+    }
+    .also-card-body small {
+      display: block; margin-top: 3px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    }
+    @media (max-width: 820px) {
+      .also-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .also-cards { grid-template-columns: 1fr; }
+    }
 
-    /* 09. CUSTOMIZATION — real switching tabs with fade + detail view (plus All 5 view) */
+    /* CUSTOMIZATION — single prominent tab rail (no duplicate thumb rail) + 200ms crossfade */
     .cust-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px;
+      margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
     }
+    .cust-tabs::-webkit-scrollbar { display: none; }
     .cust-tab {
-      padding: 10px 18px;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+      flex: 0 0 auto; min-height: 44px; padding: 10px 18px;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .cust-tab:hover { border-color: var(--accent); color: var(--accent); }
     .cust-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
+      background: var(--accent); border-color: var(--accent); color: var(--accent-text);
     }
     .cust-stage {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 40px;
-      align-items: center;
-      padding: 32px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 24px;
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: center;
+      padding: 28px; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      transition: opacity 0.2s ease;
     }
-    .cust-stage.is-fading { opacity: 0.25; transform: translateY(8px); }
-    .cust-stage { transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
+    .cust-stage.is-fading { opacity: 0; }
     .cust-stage-img {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--surface);
+      aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius);
     }
-    .cust-stage-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
-    .cust-stage:hover .cust-stage-img img { transform: scale(1.05); }
-    .cust-stage-body h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 12px; }
-    .cust-stage-body p { color: var(--body); font-size: 1rem; margin-bottom: 20px; max-width: 480px; }
+    .cust-stage-img img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 68%;
+      transition: transform 0.6s var(--ease);
+    }
+    .cust-stage:hover .cust-stage-img img { transform: scale(1.04); }
+    .cust-stage-body h3 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); margin-bottom: 10px; }
+    .cust-stage-body p { color: var(--body); font-size: 0.98rem; margin-bottom: 18px; max-width: 480px; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
     .chip-row li {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border: 1px solid rgba(90, 99, 82, 0.3);
-      border-radius: var(--radius);
-      background: var(--bg);
-      color: var(--accent);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 11px; border: 1px solid rgba(90, 99, 82, 0.3); border-radius: var(--radius);
+      background: var(--bg); color: var(--accent);
     }
-    .cust-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
-    .cust-mini {
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
-    }
-    .cust-mini:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .cust-mini.active { background: #FFFFFF; border-color: var(--accent); }
-    .cust-mini img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .cust-mini span {
-      display: block;
-      padding: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .cust-mini.active span { color: var(--accent); }
-    @media (max-width: 900px) {
-      .cust-stage { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
-      .cust-mini-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 820px) {
+      .cust-stage { grid-template-columns: 1fr; padding: 18px; gap: 20px; }
     }
 
-    /* 10. PROCESS TIMELINE (scroll-linked olive fill + pop scale 0.8 -> 1) */
+    /* PROCESS TIMELINE (compact bottom, scroll-linked olive fill) */
     .steps-wrap { position: relative; }
-    .steps {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
-      list-style: none;
-    }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; list-style: none; position: relative; }
     .rail {
-      position: absolute;
-      top: 26px; left: 26px; right: 26px;
-      height: 2px;
-      background: var(--border);
-      pointer-events: none;
-      overflow: hidden;
+      position: absolute; top: 24px; left: 24px; right: 24px; height: 2px;
+      background: var(--border); pointer-events: none; overflow: hidden;
     }
     .rail-fill {
-      width: 100%; height: 100%;
-      background: var(--accent);
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
+      width: 100%; height: 100%; background: var(--accent);
+      transform-origin: left center; transform: scaleX(0); will-change: transform;
     }
     .step { position: relative; z-index: 1; }
     .step .dot {
-      width: 54px; height: 54px; border-radius: 50%;
-      background: var(--bg);
-      border: 1.5px solid var(--ink);
+      width: 48px; height: 48px; border-radius: var(--radius);
+      background: var(--bg); border: 1.5px solid var(--ink);
       display: grid; place-items: center;
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-weight: 800; font-size: 0.95rem; color: var(--ink);
-      transform: scale(0.86);
-      transition: transform 0.35s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+      font-weight: 800; font-size: 0.9rem; color: var(--ink);
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
-    .step.reached .dot {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-      transform: scale(1);
-    }
+    .step.reached .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
     .step-time {
-      display: inline-block; margin-top: 18px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--accent);
+      display: inline-block; margin-top: 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
     }
-    .step h3 { font-size: 1.15rem; margin: 6px 0 8px; }
-    .step p { color: var(--body); font-size: 0.92rem; line-height: 1.55; }
+    .step h3 { font-size: 1.08rem; margin: 4px 0 6px; }
+    .step p { color: var(--body); font-size: 0.9rem; line-height: 1.52; }
     @media (max-width: 960px) {
-      .steps { grid-template-columns: 1fr; gap: 28px; }
-      .rail { top: 26px; bottom: 26px; left: 26px; right: auto; width: 2px; height: auto; }
+      .steps { grid-template-columns: 1fr; gap: 22px; }
+      .rail { top: 24px; bottom: 24px; left: 23px; right: auto; width: 2px; height: auto; }
       .rail-fill { transform-origin: top center; transform: scaleY(0); }
-      .step { display: grid; grid-template-columns: 54px 1fr; gap: 4px 18px; align-items: start; }
+      .step { display: grid; grid-template-columns: 48px 1fr; gap: 2px 16px; align-items: start; }
       .step .dot { grid-row: span 3; }
       .step-time { margin-top: 2px; }
       .step h3 { margin: 2px 0 4px; }
       .step p { grid-column: 2; }
     }
 
-    /* 12. FAQ ACCORDION (grid-template-rows 0fr -> 1fr + opacity, 450ms, + -> X, active olive) */
+    /* FAQ ACCORDION (tight gap to quote) */
     .faq { max-width: 860px; margin: 0 auto; border-top: 1px solid var(--border); }
     .faq-item { border-bottom: 1px solid var(--border); }
     .faq-btn {
-      width: 100%; background: transparent; border: 0; color: var(--ink);
-      padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-      text-align: left; font-size: 1.04rem; font-weight: 600; cursor: pointer;
-      transition: color 0.25s var(--ease);
+      width: 100%; min-height: 54px; background: transparent; border: 0; color: var(--ink);
+      padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      text-align: left; font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: color 0.2s ease;
     }
     .faq-btn:hover, .faq-item.open .faq-btn { color: var(--accent); }
-    .faq-ico {
-      width: 20px; height: 20px; position: relative; flex-shrink: 0; color: var(--accent);
-      transition: transform 0.35s var(--ease);
-    }
-    .faq-ico::before, .faq-ico::after {
-      content: ""; position: absolute; top: 50%; left: 50%; background: currentColor; transform: translate(-50%, -50%);
-    }
-    .faq-ico::before { width: 15px; height: 1.5px; }
-    .faq-ico::after { width: 1.5px; height: 15px; }
+    .faq-ico { width: 20px; height: 20px; position: relative; flex-shrink: 0; color: var(--accent); transition: transform 0.3s var(--ease); }
+    .faq-ico::before, .faq-ico::after { content: ""; position: absolute; top: 50%; left: 50%; background: currentColor; transform: translate(-50%, -50%); }
+    .faq-ico::before { width: 14px; height: 1.5px; }
+    .faq-ico::after { width: 1.5px; height: 14px; }
     .faq-item.open .faq-ico { transform: rotate(45deg); }
-    .faq-panel {
-      display: grid; grid-template-rows: 0fr; opacity: 0;
-      transition: grid-template-rows 0.45s var(--ease), opacity 0.45s var(--ease);
-    }
+    .faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s var(--ease), opacity 0.4s var(--ease); }
     .faq-panel > div { overflow: hidden; }
-    .faq-panel p { padding: 0 36px 22px 0; color: var(--body); font-size: 0.98rem; line-height: 1.65; max-width: 720px; }
+    .faq-panel p { padding: 0 32px 18px 0; color: var(--body); font-size: 0.95rem; line-height: 1.6; max-width: 720px; }
     .faq-item.open .faq-panel { grid-template-rows: 1fr; opacity: 1; }
 
-    /* 13. QUOTE SECTION */
-    #quote { background: var(--bg); border-top: 1px solid var(--border); }
-    .quote-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 60px; align-items: start; }
-    .quote-points { list-style: none; margin-top: 28px; border-top: 1px solid var(--border); }
+    /* QUOTE SECTION (balanced columns via compact contact/SLA card) */
+    #quote { background: var(--bg); border-top: 1px solid var(--border); padding: 64px 0 76px; }
+    .quote-wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: start; }
+    .quote-points { list-style: none; margin-top: 22px; border-top: 1px solid var(--border); }
     .quote-points li {
-      padding: 14px 0; border-bottom: 1px solid var(--border);
-      color: var(--ink); font-weight: 500; font-size: 0.96rem;
-      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      color: var(--ink); font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
     }
     .quote-points svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; margin-top: 4px; }
-    .contact-reassure { margin-top: 24px; font-size: 0.92rem; color: var(--body); }
-    .contact-reassure a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-    .contact-reassure a:hover { color: var(--accent); }
-    .talk { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+    .contact-card {
+      margin-top: 24px; padding: 22px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .contact-card .cc-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .contact-card dl { display: grid; gap: 8px; font-size: 0.92rem; }
+    .contact-card div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .contact-card div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .contact-card dt { color: var(--body); }
+    .contact-card dd { color: var(--ink); font-weight: 600; text-align: right; }
+    .contact-card a:hover { color: var(--accent); }
+    .contact-card .btn { width: 100%; margin-top: 16px; }
 
     form.quote {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 38px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px;
     }
     .form-title {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em;
-      color: var(--ink); margin-bottom: 22px;
+      font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 20px;
     }
     .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    .field label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
-    }
+    .field label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
     .field label i, .f-more summary i { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--body); font-weight: 400; }
     .field input, .field select, .field textarea {
-      background: #FFFFFF; color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 13px 14px; font: inherit; font-size: 0.95rem; width: 100%;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      min-height: 44px; background: #FFFFFF; color: var(--ink);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 10px 14px; font: inherit; font-size: 0.95rem; width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .field select {
-      appearance: none; padding-right: 42px;
+      appearance: none; padding-right: 40px;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 14px center; cursor: pointer;
+      background-repeat: no-repeat; background-position: right 12px center; cursor: pointer;
     }
     .field input:focus, .field select:focus, .field textarea:focus {
       outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(90, 99, 82, 0.2);
     }
-    .field textarea { min-height: 92px; resize: vertical; }
+    .field textarea { min-height: 88px; resize: vertical; }
     .f-hint { font-size: 12px; color: var(--body); margin-top: -4px; }
 
     .dropzone {
       position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; text-align: center; padding: 24px 16px;
+      gap: 5px; text-align: center; padding: 20px 14px;
       background: #FFFFFF; border: 1.5px dashed var(--border); border-radius: var(--radius); cursor: pointer;
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: #FAFBF8; }
     .dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -958,88 +761,97 @@
     .dropzone svg { width: 20px; height: 20px; color: var(--accent); }
     .dropzone strong { font-size: 13px; color: var(--ink); }
     .dropzone small { font-size: 12px; color: var(--body); }
-    .dropzone .dz-name { font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .dropzone .dz-name { font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 2px; }
 
     .f-more summary {
-      cursor: pointer; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--ink); list-style: none;
+      cursor: pointer; min-height: 36px; display: inline-flex; align-items: center;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); list-style: none;
     }
-    .f-more summary::before { content: "+ "; color: var(--accent); }
+    .f-more summary::before { content: "+ "; color: var(--accent); margin-right: 4px; }
     .f-more[open] summary::before { content: "– "; }
     .f-more summary::-webkit-details-marker { display: none; }
-    .f-more .fields { margin-top: 14px; }
+    .f-more .fields { margin-top: 12px; }
 
-    form.quote .btn-submit { width: 100%; margin-top: 22px; }
+    form.quote .btn-submit { width: 100%; margin-top: 18px; }
     .secure {
       margin-top: 12px; font-size: 12px; color: var(--body);
       display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; flex-wrap: wrap;
     }
     .secure svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
     .secure a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .form-msg { margin-top: 12px; font-size: 0.9rem; font-weight: 600; color: #8B2618; text-align: center; min-height: 1.2em; }
+    .form-msg { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: #8B2618; text-align: center; min-height: 1.2em; }
     .form-msg a { text-decoration: underline; }
-    .sent { text-align: center; padding: 24px 0 8px; }
+    .sent { text-align: center; padding: 20px 0 6px; }
     .sent .tick {
-      width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%;
+      width: 52px; height: 52px; margin: 0 auto 14px; border-radius: var(--radius);
       display: grid; place-items: center; background: var(--accent); color: var(--accent-text);
     }
-    .sent .tick svg { width: 26px; height: 26px; }
-    .sent h3 { font-size: 1.6rem; color: var(--ink); }
-    .sent p { color: var(--body); margin: 10px auto 22px; max-width: 380px; }
+    .sent .tick svg { width: 24px; height: 24px; }
+    .sent h3 { font-size: 1.5rem; color: var(--ink); }
+    .sent p { color: var(--body); margin: 8px auto 18px; max-width: 380px; }
 
-    @media (max-width: 920px) { .quote-wrap { grid-template-columns: 1fr; gap: 36px; } }
-    @media (max-width: 540px) { .fields { grid-template-columns: 1fr; } form.quote { padding: 24px 18px; } }
+    @media (max-width: 920px) { .quote-wrap { grid-template-columns: 1fr; gap: 32px; } }
+    @media (max-width: 540px) {
+      #quote { padding: 52px 0 56px; }
+      .fields { grid-template-columns: 1fr; }
+      form.quote { padding: 22px 16px; }
+      .contact-card div { flex-direction: column; gap: 2px; }
+      .contact-card dd { text-align: left; }
+    }
 
-    /* 14. FOOTER (#1A1A1A) */
-    footer { background: var(--ink); color: var(--bg); padding: 72px 0 32px; }
-    .f-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.3fr; gap: 32px; }
+    /* FOOTER — tight height, closing CTA strip, reserved bottom padding for WhatsApp float */
+    footer { background: var(--ink); color: var(--bg); padding: 48px 0 88px; }
+    .footer-cta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+      padding-bottom: 32px; margin-bottom: 36px; border-bottom: 1px solid rgba(244, 243, 239, 0.14);
+    }
+    .footer-cta h3 { color: var(--bg); font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+    .f-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.3fr; gap: 28px; }
     .f-brand .logo strong { color: var(--bg); }
     .f-brand .logo small { color: #A6AF9E; }
     .f-grid h4 {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: #A6AF9E; margin-bottom: 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #A6AF9E; margin-bottom: 12px;
     }
     .f-grid ul { list-style: none; }
-    .f-grid li { padding: 5px 0; }
-    .f-grid li a, .f-grid p { color: #DCDAD2; font-size: 0.92rem; transition: color 0.25s var(--ease); }
+    .f-grid li { padding: 4px 0; }
+    .f-grid li a, .f-grid p { color: #DCDAD2; font-size: 0.9rem; transition: color 0.2s ease; }
     .f-grid li a:hover { color: #A6AF9E; }
-    .socials { display: flex; gap: 10px; margin-top: 18px; }
+    .socials { display: flex; gap: 10px; margin-top: 14px; }
     .socials a {
-      width: 38px; height: 38px; border: 1px solid rgba(244, 243, 239, 0.22); border-radius: var(--radius);
+      width: 44px; height: 44px; border: 1px solid rgba(244, 243, 239, 0.22); border-radius: var(--radius);
       display: grid; place-items: center; color: var(--bg);
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .socials a:hover { border-color: var(--accent); background: var(--accent); }
     .socials svg { width: 17px; height: 17px; }
     .copy {
-      margin-top: 52px; padding-top: 22px; border-top: 1px solid rgba(244, 243, 239, 0.14);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      color: #D5D3CB; font-size: 13px;
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(244, 243, 239, 0.14);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      color: #D5D3CB; font-size: 12px;
     }
     @media (max-width: 960px) { .f-grid { grid-template-columns: 1fr 1fr; } .f-brand { grid-column: 1 / -1; } }
 
-    /* Restrained desktop WhatsApp float */
+    /* Desktop WhatsApp float — unified 4px radius, clear bottom right slot */
     .wa-desktop {
-      position: fixed; right: 24px; bottom: 24px; z-index: 60;
-      width: 50px; height: 50px; border-radius: 50%;
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      width: 48px; height: 48px; border-radius: var(--radius);
       background: var(--ink); border: 1.5px solid var(--accent); color: var(--bg);
       display: grid; place-items: center;
       box-shadow: 0 8px 20px rgba(26, 26, 26, 0.18);
-      transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
     .wa-desktop:hover { background: var(--accent); transform: translateY(-2px); }
     .wa-desktop svg { width: 22px; height: 22px; }
 
-    /* Scroll reveal: fade + translateY(28px) + slight blur(4px) -> 0, 750ms, staggered 90ms */
+    /* Fail-visible subtle scroll motion (never hides images or creates blank voids) */
     .js .rv {
       opacity: 0;
-      transform: translateY(28px);
-      filter: blur(4px);
-      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), filter 0.75s var(--ease);
-      transition-delay: calc(var(--i, 0) * 90ms);
-      will-change: opacity, transform;
+      transform: translateY(16px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      transition-delay: calc(var(--i, 0) * 60ms);
     }
-    .js .rv.in { opacity: 1; transform: translateY(0); filter: none; }
+    .js .rv.in { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1048,48 +860,44 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
       }
-      .js .rv, .js .hero .eyebrow, .js .hero-sub, .js .hero-ctas, .js .hero-trust, .hero h1 .line-in, .hero-frame {
-        opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
-      }
-      .js .img-rv { clip-path: none !important; }
-      .js .img-rv img, .hero-frame img { transform: none !important; }
-      .step .dot { transform: scale(1) !important; }
+      .js .rv, .hero h1 .line-in { opacity: 1 !important; transform: none !important; }
+      .hero-frame img { transform: none !important; }
     }
   </style>
 </head>
 <body class="has-mobile-cta">
 
-  <!-- 01. TICKER MARQUEE -->
-  <div class="ticker" role="region" aria-label="Production highlights">
+  <!-- TICKER (non-repeating claims vs hero/stats) -->
+  <div class="ticker" role="region" aria-label="Factory highlights">
     <div class="ticker-track">
       <div class="ticker-group">
-        <span>MOQ 30 PCS</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>SAMPLE 7–10 DAYS</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>SHIPS WORLDWIDE</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>NDA AVAILABLE</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>PRIVATE LABEL</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>MOQ 30 PCS</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>SAMPLE 7–10 DAYS</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>SHIPS WORLDWIDE</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>NDA AVAILABLE</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span>PRIVATE LABEL</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>DIRECT FROM SIALKOT</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>EST. 2015</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>PRIVATE LABEL OEM / ODM</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>DHL &amp; FEDEX WORLDWIDE</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>NDA PROTECTED</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>DIRECT FROM SIALKOT</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>EST. 2015</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>PRIVATE LABEL OEM / ODM</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>DHL &amp; FEDEX WORLDWIDE</span><span class="dot-sep" aria-hidden="true">·</span>
+        <span>NDA PROTECTED</span><span class="dot-sep" aria-hidden="true">·</span>
       </div>
       <div class="ticker-group" aria-hidden="true">
-        <span>MOQ 30 PCS</span><span class="dot-sep">·</span>
-        <span>SAMPLE 7–10 DAYS</span><span class="dot-sep">·</span>
-        <span>SHIPS WORLDWIDE</span><span class="dot-sep">·</span>
-        <span>NDA AVAILABLE</span><span class="dot-sep">·</span>
-        <span>PRIVATE LABEL</span><span class="dot-sep">·</span>
-        <span>MOQ 30 PCS</span><span class="dot-sep">·</span>
-        <span>SAMPLE 7–10 DAYS</span><span class="dot-sep">·</span>
-        <span>SHIPS WORLDWIDE</span><span class="dot-sep">·</span>
-        <span>NDA AVAILABLE</span><span class="dot-sep">·</span>
-        <span>PRIVATE LABEL</span><span class="dot-sep">·</span>
+        <span>DIRECT FROM SIALKOT</span><span class="dot-sep">·</span>
+        <span>EST. 2015</span><span class="dot-sep">·</span>
+        <span>PRIVATE LABEL OEM / ODM</span><span class="dot-sep">·</span>
+        <span>DHL &amp; FEDEX WORLDWIDE</span><span class="dot-sep">·</span>
+        <span>NDA PROTECTED</span><span class="dot-sep">·</span>
+        <span>DIRECT FROM SIALKOT</span><span class="dot-sep">·</span>
+        <span>EST. 2015</span><span class="dot-sep">·</span>
+        <span>PRIVATE LABEL OEM / ODM</span><span class="dot-sep">·</span>
+        <span>DHL &amp; FEDEX WORLDWIDE</span><span class="dot-sep">·</span>
+        <span>NDA PROTECTED</span><span class="dot-sep">·</span>
       </div>
     </div>
   </div>
 
-  <!-- 02. STICKY HEADER -->
+  <!-- HEADER -->
   <header class="site" id="siteHeader">
     <div class="wrap nav">
       <a href="#top" class="logo" aria-label="ETHAN Apparel Group home">
@@ -1115,43 +923,40 @@
 
   <main id="top">
 
-    <!-- 03. HERO -->
+    <!-- HERO (clean studio garment asset, balanced headline, stats bar raised above fold) -->
     <section class="hero" aria-label="Hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">Sialkot, Pakistan &middot; Since 2015 &middot; Private Label</span>
+          <span class="eyebrow">Sialkot, Pakistan &middot; Private Label</span>
           <h1>
             <span class="line-mask"><span class="line-in">Your <em>brand.</em></span></span>
             <span class="line-mask"><span class="line-in">Our factory.</span></span>
           </h1>
-          <p class="hero-sub">Heavyweight streetwear cut &amp; sewn under your label from just 30 pieces per design.</p>
+          <p class="hero-sub">Heavyweight streetwear cut &amp; sewn under your label — built for emerging brands launching their first drop.</p>
           <div class="hero-ctas">
             <a href="#quote" class="btn btn-primary">Request a Quote <span class="arr" aria-hidden="true">&rarr;</span></a>
             <button type="button" class="btn btn-outline" data-meeting>Book a Meeting</button>
           </div>
           <ul class="hero-trust">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Free quote in 24h</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>NDA available</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>DHL/FedEx worldwide</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No tech pack required</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>NDA on request</li>
           </ul>
         </div>
         <div class="hero-visual">
-          <div class="hero-frame">
-            <picture>
-              <source media="(max-width: 767px)" srcset="images/hero-mobile.jpg">
-              <img class="photo-grade" src="images/hero.jpg" alt="Custom heavyweight streetwear produced by ETHAN Apparel Group" id="heroImg" width="1080" height="960" fetchpriority="high">
-            </picture>
+          <div class="hero-frame media-bg">
+            <img class="photo-grade" src="images/showcase/studio/hoodies-06.webp" alt="Heavyweight custom studio hoodie manufactured by ETHAN Apparel Group" id="heroImg" width="700" height="875" fetchpriority="high" decoding="async">
             <span class="hero-badge-overlay">Low MOQ &middot; 30 PCS</span>
           </div>
           <div class="hero-meta-row">
-            <span>240–500+ GSM</span>
-            <span>OEM / ODM &middot; In-House</span>
+            <span>Heavyweight Fleece</span>
+            <span>Cut &amp; Sew In-House</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04. NUMBERS BAR (static exact values) -->
+    <!-- NUMBERS BAR (single source of truth for key specs) -->
     <div class="nums-bar" aria-label="Production minimums and timelines">
       <div class="wrap nums">
         <div class="num-cell"><b>30 PCS</b><span>MOQ per design</span></div>
@@ -1161,45 +966,45 @@
       </div>
     </div>
 
-    <!-- 05. STREETWEAR SHOWCASE (editorial asymmetric: 1 large + 2 smaller) -->
+    <!-- STREETWEAR SHOWCASE (fail-visible studio imagery, dark high-contrast chips) -->
     <section class="pad" id="streetwear">
       <div class="wrap">
         <div class="section-head">
           <div>
             <span class="eyebrow">Streetwear Showcase</span>
-            <h2>Cut &amp; sewn for your first drop.</h2>
-            <p class="lead">Heavyweight hoodies, tees and sweat sets built to your pattern, wash and woven label from 30 pieces per design.</p>
+            <h2>Cut &amp; sewn for your first drop</h2>
+            <p class="lead">Hoodies, tees and sweat sets built to your pattern, wash and woven label in Sialkot.</p>
           </div>
           <a href="showcase.html#streetwear" class="btn btn-outline">View All Streetwear <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="sw-asym">
           <a href="showcase.html#streetwear" class="sw-card is-lead">
-            <div class="sw-media img-rv">
-              <img class="photo-grade" src="images/showcase/streetwear/hoodies-05.webp" alt="Heavyweight custom zip hoodie manufactured by ETHAN Apparel Group" width="700" height="933" loading="lazy" decoding="async">
+            <div class="sw-media media-bg">
+              <img class="photo-grade" src="images/showcase/studio/hoodies-05.webp" onerror="this.onerror=null;this.src='images/showcase/streetwear/hoodies-05.webp'" alt="Heavyweight custom zip hoodie by ETHAN Apparel Group" width="700" height="875" decoding="async">
               <div class="sw-chips"><span>3D Puff</span><span>Embroidery</span><span>Acid Wash</span></div>
             </div>
             <div class="sw-body">
               <span class="sw-idx">01 &middot; 380–500+ GSM</span>
               <h3>Hoodies</h3>
-              <p>Boxy, drop-shoulder and zip hoodies in heavyweight brushed fleece and French terry with custom hoods, pockets and ribbing.</p>
+              <p>Boxy, drop-shoulder and zip hoodies in heavyweight brushed fleece and French terry with custom hoods and ribbing.</p>
               <span class="explore-link">Explore hoodies <span class="arr" aria-hidden="true">&rarr;</span></span>
             </div>
           </a>
           <a href="showcase.html#streetwear" class="sw-card">
-            <div class="sw-media img-rv">
-              <img class="photo-grade" src="images/showcase/streetwear/t-shirts-01.webp" alt="Heavyweight custom streetwear t-shirt manufactured by ETHAN Apparel Group" width="700" height="933" loading="lazy" decoding="async">
+            <div class="sw-media media-bg">
+              <img class="photo-grade" src="images/showcase/studio/t-shirts-07.webp" onerror="this.onerror=null;this.src='images/showcase/streetwear/t-shirts-07.webp'" alt="Heavyweight custom streetwear tee by ETHAN Apparel Group" width="700" height="525" decoding="async">
               <div class="sw-chips"><span>3D Puff</span><span>Acid Wash</span></div>
             </div>
             <div class="sw-body">
               <span class="sw-idx">02 &middot; 240–320 GSM</span>
               <h3>Tees</h3>
-              <p>Oversized and cropped silhouettes in combed cotton with tight structured collars.</p>
+              <p>Oversized and cropped silhouettes in combed cotton with structured collars.</p>
               <span class="explore-link">Explore tees <span class="arr" aria-hidden="true">&rarr;</span></span>
             </div>
           </a>
           <a href="showcase.html#streetwear" class="sw-card">
-            <div class="sw-media img-rv">
-              <img class="photo-grade" src="images/showcase/streetwear/sweat-suits-01.webp" alt="Custom heavyweight sweat suit set manufactured by ETHAN Apparel Group" width="700" height="933" loading="lazy" decoding="async">
+            <div class="sw-media media-bg">
+              <img class="photo-grade" src="images/showcase/studio/sweat-suits-02.webp" onerror="this.onerror=null;this.src='images/showcase/streetwear/sweat-suits-02.webp'" alt="Custom heavyweight sweat suit set by ETHAN Apparel Group" width="700" height="525" decoding="async">
               <div class="sw-chips"><span>Embroidery</span><span>Chenille</span></div>
             </div>
             <div class="sw-body">
@@ -1217,12 +1022,12 @@
       </div>
     </section>
 
-    <!-- 06. DARK BANNER: WHY PARTNER WITH US / FACTORY SPECS -->
+    <!-- DARK BANNER: WHY PARTNER WITH US / FACTORY SPECS -->
     <section class="dark-banner" id="specs">
       <div class="wrap">
-        <span class="eyebrow">Why Partner With Us &middot; Factory Specs</span>
-        <h2>Built for repeat drops, not one-offs.</h2>
-        <p class="lead">Direct Sialkot production since 2015 — transparent pricing, sample approval before bulk and NDA protection on every file.</p>
+        <span class="eyebrow">Factory Specs</span>
+        <h2>Built for repeat drops, not one-offs</h2>
+        <p class="lead">Transparent pricing, physical sample approval before bulk and NDA protection on every design file.</p>
         <div class="spec-grid">
           <div class="spec-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
@@ -1232,12 +1037,12 @@
           <div class="spec-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
             <h3>Full Private Label</h3>
-            <p>Woven neck tags, care labels, hangtags, frosted polybags and custom trims finished under your brand name.</p>
+            <p>Woven neck tags, care labels, hangtags, frosted polybags and custom trims under your brand name.</p>
           </div>
           <div class="spec-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <h3>QC Every Stage</h3>
-            <p>Fabric inspection, stitching checks, print wash-testing and WhatsApp photo updates before cartons are sealed.</p>
+            <p>Fabric inspection, stitching checks, print wash-testing and WhatsApp photo updates before sealing cartons.</p>
           </div>
           <div class="spec-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
@@ -1248,30 +1053,33 @@
       </div>
     </section>
 
-    <!-- 07. SPORTS UNIFORMS -->
+    <!-- SPORTS UNIFORMS (one large kit + two details, visible by default) -->
     <section class="pad alt" id="uniforms">
       <div class="wrap sports-grid">
         <div class="sports-media">
-          <div class="sp-frame img-rv">
-            <img class="photo-grade" src="images/showcase/sportswear/american-football-01.webp" alt="Custom American football team uniform" loading="lazy" decoding="async">
+          <div class="sp-frame media-bg">
+            <img class="photo-grade" src="images/showcase/studio/american-football-01.webp" onerror="this.onerror=null;this.src='images/showcase/sportswear/american-football-01.webp'" alt="Custom American football team uniform" width="600" height="800" decoding="async">
+            <span class="sp-label">Football</span>
           </div>
           <div class="sp-side">
-            <div class="sp-frame img-rv">
-              <img class="photo-grade" src="images/showcase/sportswear/soccer-01.webp" alt="Custom soccer club uniform" loading="lazy" decoding="async">
+            <div class="sp-frame media-bg">
+              <img class="photo-grade" src="images/showcase/studio/soccer-01.webp" onerror="this.onerror=null;this.src='images/showcase/sportswear/soccer-01.webp'" alt="Custom soccer club uniform" width="400" height="500" decoding="async">
+              <span class="sp-label">Soccer</span>
             </div>
-            <div class="sp-frame img-rv">
-              <img class="photo-grade" src="images/showcase/sportswear/basketball-01.webp" alt="Custom basketball team jersey" loading="lazy" decoding="async">
+            <div class="sp-frame media-bg">
+              <img class="photo-grade" src="images/showcase/studio/basketball-01.webp" onerror="this.onerror=null;this.src='images/showcase/sportswear/basketball-01.webp'" alt="Custom basketball team jersey" width="400" height="500" decoding="async">
+              <span class="sp-label">Basketball</span>
             </div>
           </div>
         </div>
         <div>
           <span class="eyebrow">Sports Uniforms</span>
-          <h2>Custom team kits built for repeat seasons.</h2>
-          <p class="lead">Sublimated and stitched uniforms for clubs, academies and leagues that need consistent colorways season after season.</p>
+          <h2>Team kits built for repeat seasons</h2>
+          <p class="lead">Sublimated and stitched uniforms for clubs, academies and leagues needing consistent colorways year after year.</p>
           <ul class="check-list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Seasonal reorders with archived patterns and exact dye-lot matching</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Full sublimation, tackle twill, crests, player names and numbers</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Complete team sets for football, soccer, basketball, baseball, rugby and hockey</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Football, soccer, basketball, baseball, rugby and hockey sets</span></li>
           </ul>
           <div style="display:flex;flex-wrap:wrap;gap:12px">
             <a href="#quote" class="btn btn-primary">Quote Team Uniforms <span class="arr" aria-hidden="true">&rarr;</span></a>
@@ -1281,34 +1089,45 @@
       </div>
     </section>
 
-    <!-- 08. ALSO MANUFACTURED IN-HOUSE -->
-    <div class="also-strip" aria-label="Additional in-house lines">
-      <div class="wrap also-inner">
-        <div class="also-copy">
+    <!-- ALSO MANUFACTURED IN-HOUSE (proper compact matching cards) -->
+    <section class="also-strip" aria-label="Additional in-house lines">
+      <div class="wrap also-grid">
+        <div>
           <span class="eyebrow">Also Manufactured In-House</span>
-          <p>Produced on dedicated secondary lines inside the same Sialkot facility.</p>
+          <h3 style="font-size:1.35rem;margin-bottom:6px">Dedicated secondary production lines</h3>
+          <p style="font-size:0.94rem;color:var(--body)">Crafted inside the same Sialkot facility alongside our core streetwear and teamwear floors.</p>
         </div>
         <div class="also-cards">
           <a href="showcase.html#leather" class="also-card">
-            <img class="photo-grade" src="images/showcase/leather/leather-jackets-01-sm.webp" alt="Custom leather garment" width="52" height="52" loading="lazy" decoding="async">
-            <div><strong>Leather Garments</strong><small>Jackets &middot; Suits &middot; Pants &rarr;</small></div>
+            <div class="also-card-img media-bg">
+              <img class="photo-grade" src="images/showcase/studio/leather-jackets-01.webp" onerror="this.onerror=null;this.src='images/showcase/leather/leather-jackets-01.webp'" alt="Custom leather jacket" width="400" height="300" decoding="async">
+            </div>
+            <div class="also-card-body">
+              <strong>Leather Garments</strong>
+              <small>Jackets &middot; Suits &middot; Pants &rarr;</small>
+            </div>
           </a>
           <a href="showcase.html#workwear" class="also-card">
-            <img class="photo-grade" src="images/showcase/workwear/workwear-suits-01-sm.webp" alt="Custom workwear suit" width="52" height="52" loading="lazy" decoding="async">
-            <div><strong>Workwear</strong><small>Coveralls &middot; Suits &middot; Vests &rarr;</small></div>
+            <div class="also-card-img media-bg">
+              <img class="photo-grade" src="images/showcase/studio/workwear-suits-01.webp" onerror="this.onerror=null;this.src='images/showcase/workwear/workwear-suits-01.webp'" alt="Custom workwear suit" width="400" height="300" decoding="async">
+            </div>
+            <div class="also-card-body">
+              <strong>Workwear</strong>
+              <small>Coveralls &middot; Suits &middot; Vests &rarr;</small>
+            </div>
           </a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 09. CUSTOMIZATION (interactive switching tabs with smooth fade + 5 selectors) -->
+    <!-- CUSTOMIZATION (single prominent tab bar + 200ms crossfade; no duplicate thumb rail; clean embroidery image) -->
     <section class="pad" id="customization">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Customization &amp; OEM / ODM</span>
-            <h2>Every finish built to your spec.</h2>
-            <p class="lead">Select a capability below to inspect in-house printing, embroidery, washes, construction and private label options.</p>
+            <span class="eyebrow">Customization</span>
+            <h2>Every finish built to spec</h2>
+            <p class="lead">Select a capability to review in-house techniques, fabric options and private label trims.</p>
           </div>
         </div>
         <div class="cust-tabs" role="tablist" aria-label="Customization capabilities">
@@ -1319,13 +1138,13 @@
           <button type="button" class="cust-tab" role="tab" aria-selected="false" data-cust="4">05 Private Label</button>
         </div>
         <div class="cust-stage" id="custStage" role="tabpanel">
-          <div class="cust-stage-img">
-            <img class="photo-grade" id="custImg" src="images/cust-printing.jpg" alt="Custom printing finish" width="700" height="900" loading="lazy" decoding="async">
+          <div class="cust-stage-img media-bg">
+            <img class="photo-grade" id="custImg" src="images/cust-printing.jpg" alt="Custom 3D puff and screen printing detail" width="700" height="525" decoding="async">
           </div>
           <div class="cust-stage-body">
             <span class="eyebrow" id="custIdx">01 &middot; Capability</span>
             <h3 id="custTitle">Printing</h3>
-            <p id="custDesc">Raised, crisp and wash-tested graphics engineered specifically for heavyweight cotton and brushed fleece.</p>
+            <p id="custDesc">Raised, sharp and wash-tested graphics engineered specifically for heavyweight cotton and brushed fleece.</p>
             <ul class="chip-row" id="custChips">
               <li>3D Puff Print</li>
               <li>High-Density Screen</li>
@@ -1334,24 +1153,17 @@
             </ul>
           </div>
         </div>
-        <div class="cust-mini-grid" aria-label="All five customization options">
-          <button type="button" class="cust-mini active" data-cust="0"><img class="photo-grade" src="images/cust-printing.jpg" alt="Printing" loading="lazy" decoding="async"><span>01 Printing</span></button>
-          <button type="button" class="cust-mini" data-cust="1"><img class="photo-grade" src="images/cust-embroidery.jpg" alt="Embroidery" loading="lazy" decoding="async"><span>02 Embroidery</span></button>
-          <button type="button" class="cust-mini" data-cust="2"><img class="photo-grade" src="images/cust-washes.jpg" alt="Washes" loading="lazy" decoding="async"><span>03 Washes</span></button>
-          <button type="button" class="cust-mini" data-cust="3"><img class="photo-grade" src="images/cust-construction.jpg" alt="Construction" loading="lazy" decoding="async"><span>04 Construction</span></button>
-          <button type="button" class="cust-mini" data-cust="4"><img class="photo-grade" src="images/cust-branding.jpg" alt="Private Label" loading="lazy" decoding="async"><span>05 Private Label</span></button>
-        </div>
       </div>
     </section>
 
-    <!-- 10. PROCESS TIMELINE -->
+    <!-- PROCESS TIMELINE -->
     <section class="pad alt" id="process">
       <div class="wrap">
         <div class="section-head">
           <div>
             <span class="eyebrow">How It Works</span>
-            <h2>From concept to doorstep in 5 steps.</h2>
-            <p class="lead">Predictable timelines from your first mockup or sketch to tracked DHL &amp; FedEx worldwide delivery.</p>
+            <h2>Concept to doorstep in 5 steps</h2>
+            <p class="lead">Clear production milestones from your initial mockup to tracked international delivery.</p>
           </div>
         </div>
         <div class="steps-wrap" id="processWrap">
@@ -1361,31 +1173,31 @@
               <div class="dot">01</div>
               <span class="step-time">Day 0</span>
               <h3>Send Your Design</h3>
-              <p>Share a tech pack, mockup, reference photo or sketch. No tech pack required.</p>
+              <p>Upload a tech pack, mockup, reference photo or sketch to begin.</p>
             </li>
             <li class="step">
               <div class="dot">02</div>
               <span class="step-time">Within 24h</span>
               <h3>Free Quote</h3>
-              <p>Itemized pricing, GSM options, sample cost and lead times sent to your inbox or WhatsApp.</p>
+              <p>Itemized pricing, GSM options, sample cost and timeline sent directly.</p>
             </li>
             <li class="step">
               <div class="dot">03</div>
               <span class="step-time">7–10 Days</span>
               <h3>Approve Sample</h3>
-              <p>Custom sample cut, finished, photographed and shipped for fit and quality approval.</p>
+              <p>Custom sample cut, finished and shipped for fit and quality approval.</p>
             </li>
             <li class="step">
               <div class="dot">04</div>
               <span class="step-time">7–14 Days</span>
               <h3>Bulk Production</h3>
-              <p>Manufactured to your approved sample with QC checks and WhatsApp progress updates.</p>
+              <p>Sewn to your approved sample with QC checks and WhatsApp updates.</p>
             </li>
             <li class="step">
               <div class="dot">05</div>
-              <span class="step-time">Door-to-Door</span>
-              <h3>Shipped Worldwide</h3>
-              <p>Branded, packed and dispatched via DHL or FedEx express straight to your door.</p>
+              <span class="step-time">Worldwide</span>
+              <h3>Shipped to You</h3>
+              <p>Labeled, packed and dispatched via DHL or FedEx express.</p>
             </li>
           </ol>
         </div>
@@ -1395,14 +1207,14 @@
       </div>
     </section>
 
-    <!-- 11. WORKSHOP (real clips, factory film presentation) -->
+    <!-- WORKSHOP (sharpest 4 clips, informative non-repetitive subcopy) -->
     <section class="pad" id="workshop">
       <div class="wrap">
         <div class="section-head">
           <div>
             <span class="eyebrow">Inside Our Workshop</span>
-            <h2>Real clips from our Sialkot floor.</h2>
-            <p class="lead">Real clips from our Sialkot workshop. No stock footage.</p>
+            <h2>Inside the Shahabpura floor</h2>
+            <p class="lead">Unedited phone clips from stitching, bulk hoodie finishing, jacket craft and order packing — zero stock footage.</p>
           </div>
           <a href="about.html#workshop" class="btn btn-outline">View All 8 Clips <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
@@ -1414,149 +1226,111 @@
           </figure>
           <figure class="wk">
             <span class="wk-meta">Reel 02</span>
-            <video muted loop playsinline preload="none" poster="images/workshop/clip-3.jpg" aria-label="Leather stitching at ETHAN Apparel Group workshop in Sialkot"><source src="images/workshop/clip-3.mp4" type="video/mp4"></video>
-            <figcaption><small>Craft</small>Leather stitching</figcaption>
+            <video muted loop playsinline preload="none" poster="images/workshop/clip-7.jpg" aria-label="Bulk hoodie order at ETHAN Apparel Group workshop in Sialkot"><source src="images/workshop/clip-7.mp4" type="video/mp4"></video>
+            <figcaption><small>Streetwear</small>Bulk hoodie order</figcaption>
           </figure>
           <figure class="wk">
             <span class="wk-meta">Reel 03</span>
-            <video muted loop playsinline preload="none" poster="images/workshop/clip-1.jpg" aria-label="Folding, sizing and tagging at ETHAN Apparel Group workshop in Sialkot"><source src="images/workshop/clip-1.mp4" type="video/mp4"></video>
-            <figcaption><small>Finishing</small>Folding, sizing &amp; tagging</figcaption>
+            <video muted loop playsinline preload="none" poster="images/workshop/clip-5.jpg" aria-label="Finished leather jacket at ETHAN Apparel Group workshop in Sialkot"><source src="images/workshop/clip-5.mp4" type="video/mp4"></video>
+            <figcaption><small>Outerwear</small>Finished jacket check</figcaption>
           </figure>
           <figure class="wk">
             <span class="wk-meta">Reel 04</span>
-            <video muted loop playsinline preload="none" poster="images/workshop/clip-4.jpg" aria-label="Boxed orders ready to ship at ETHAN Apparel Group workshop in Sialkot"><source src="images/workshop/clip-4.mp4" type="video/mp4"></video>
-            <figcaption><small>Dispatch</small>Boxed &amp; ready to ship</figcaption>
+            <video muted loop playsinline preload="none" poster="images/workshop/clip-1.jpg" aria-label="Folding, sizing and tagging at ETHAN Apparel Group workshop in Sialkot"><source src="images/workshop/clip-1.mp4" type="video/mp4"></video>
+            <figcaption><small>Finishing</small>Folding, sizing &amp; tagging</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 12. FAQ ACCORDION -->
+    <!-- FAQ -->
     <section class="pad" id="faq" style="border-top:1px solid var(--border)">
       <div class="wrap">
         <div class="section-head center">
           <span class="eyebrow">FAQ</span>
           <h2>Questions founders ask</h2>
-          <p class="lead">Direct answers on minimums, sample cost, bulk timelines and design privacy.</p>
+          <p class="lead">Clear answers on minimums, sampling, lead times and confidentiality.</p>
         </div>
         <div class="faq" id="faqList">
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false">
-              <span>What is your minimum order quantity?</span>
-              <span class="faq-ico" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div><p>Our MOQ starts at 30 pieces per design, built so emerging brands can launch a first drop without tying up excess inventory.</p></div></div>
+            <button type="button" class="faq-btn" aria-expanded="false"><span>What is your minimum order quantity?</span><span class="faq-ico" aria-hidden="true"></span></button>
+            <div class="faq-panel"><div><p>Our MOQ starts at 30 pieces per design so new brands can launch a first drop without overstocking.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false">
-              <span>How much does a sample cost?</span>
-              <span class="faq-ico" aria-hidden="true"></span>
-            </button>
+            <button type="button" class="faq-btn" aria-expanded="false"><span>How much does a sample cost?</span><span class="faq-ico" aria-hidden="true"></span></button>
             <div class="faq-panel"><div><p>Sample cost depends on fabric GSM, construction, print or embroidery details and wash finish. We confirm exact pricing in your free quote within 24 hours.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false">
-              <span>How long does bulk production take?</span>
-              <span class="faq-ico" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div><p>Samples take 7–10 days. After sample approval, bulk production takes 7–14 days with quality checks and WhatsApp updates at every stage.</p></div></div>
+            <button type="button" class="faq-btn" aria-expanded="false"><span>How long does bulk production take?</span><span class="faq-ico" aria-hidden="true"></span></button>
+            <div class="faq-panel"><div><p>Samples take 7–10 days. After sample approval, bulk production takes 7–14 days with QC checks and WhatsApp updates at every stage.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false">
-              <span>Where are you located?</span>
-              <span class="faq-ico" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div><p>ETHAN Apparel Group has been operating in Shahabpura, Sialkot, Pakistan since 2015 — producing streetwear, team uniforms, leather garments and workwear in-house.</p></div></div>
+            <button type="button" class="faq-btn" aria-expanded="false"><span>Where are you located?</span><span class="faq-ico" aria-hidden="true"></span></button>
+            <div class="faq-panel"><div><p>ETHAN Apparel Group operates out of Shahabpura, Sialkot, Pakistan (est. 2015), producing streetwear, uniforms, leather garments and workwear in-house.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false">
-              <span>Do I need a tech pack?</span>
-              <span class="faq-ico" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div><p>No tech pack is needed. A mockup, reference photo or simple sketch is enough for our team to develop your pattern and production spec.</p></div></div>
+            <button type="button" class="faq-btn" aria-expanded="false"><span>Do I need a tech pack?</span><span class="faq-ico" aria-hidden="true"></span></button>
+            <div class="faq-panel"><div><p>No tech pack is needed. A mockup, reference photo or sketch is enough for our team to develop your pattern and spec sheet.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false">
-              <span>Do you ship worldwide?</span>
-              <span class="faq-ico" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div><p>Yes. We ship door-to-door worldwide via DHL and FedEx express — including the USA, UK, Europe and Australia.</p></div></div>
+            <button type="button" class="faq-btn" aria-expanded="false"><span>Do you ship worldwide?</span><span class="faq-ico" aria-hidden="true"></span></button>
+            <div class="faq-panel"><div><p>Yes. We ship door-to-door worldwide via DHL and FedEx express, including the USA, UK, Europe and Australia.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false">
-              <span>Will my designs stay private?</span>
-              <span class="faq-ico" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div><p>Always. We never resell, reuse or share client designs, patterns or artwork, and we gladly sign an NDA before you share your files.</p></div></div>
+            <button type="button" class="faq-btn" aria-expanded="false"><span>Will my designs stay private?</span><span class="faq-ico" aria-hidden="true"></span></button>
+            <div class="faq-panel"><div><p>Always. We never resell, reuse or share client designs, patterns or artwork, and we gladly sign an NDA before you share files.</p></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 13. QUOTE SECTION -->
-    <section class="pad" id="quote">
+    <!-- QUOTE SECTION (balanced left/right columns) -->
+    <section id="quote">
       <div class="wrap quote-wrap">
         <div>
           <span class="eyebrow">Request a Quote</span>
-          <h2>Ready to build your first drop?</h2>
-          <p class="lead">Send your design, mockup or tech pack and receive a free factory quote within 24 hours. No tech pack required.</p>
+          <h2>Ready to build your first drop</h2>
+          <p class="lead">Send your mockup, reference photo or tech pack for itemized factory pricing and sample timing within 24 hours.</p>
           <ul class="quote-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Quote reply in 24h, plus WhatsApp updates from cutting to dispatch</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>MOQ from 30 pcs per design in 240–500+ GSM fabrics</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Sample in 7–10 days — remade free if it misses your approved spec</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>100% confidential — NDA signed on request before you share files</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>WhatsApp production updates from cutting to dispatch</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Sample remade free if it misses your approved spec</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>100% confidential &mdash; NDA signed on request</span></li>
           </ul>
-          <p class="contact-reassure">Direct email: <a href="mailto:ethanapparelgroup@gmail.com" class="js-email">ethanapparelgroup@gmail.com</a> &middot; WhatsApp: <a href="https://wa.me/923246574840" class="js-wa">+92 324 6574840</a></p>
-          <div class="talk">
-            <button type="button" class="btn btn-outline" data-meeting>Book a Meeting <span class="arr" aria-hidden="true">&rarr;</span></button>
+          <div class="contact-card">
+            <div class="cc-label">Direct Factory Contact</div>
+            <dl>
+              <div><dt>Response SLA</dt><dd>Within 24 hours</dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:ethanapparelgroup@gmail.com" class="js-email">ethanapparelgroup@gmail.com</a></dd></div>
+              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/923246574840" class="js-wa">+92 324 6574840</a></dd></div>
+              <div><dt>Factory</dt><dd>Shahabpura, Sialkot 51310</dd></div>
+            </dl>
+            <button type="button" class="btn btn-outline" data-meeting>Book a 15-Min Call <span class="arr" aria-hidden="true">&rarr;</span></button>
           </div>
         </div>
         <form class="quote" id="quoteForm" novalidate>
           <div class="form-title">Start your project</div>
           <div class="fields">
-            <div class="field">
-              <label for="f-name">Name *</label>
-              <input id="f-name" name="name" required autocomplete="name" placeholder="Your name">
-            </div>
-            <div class="field">
-              <label for="f-type">Product type</label>
+            <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name" placeholder="Your name"></div>
+            <div class="field"><label for="f-type">Product type</label>
               <select id="f-type" name="product">
-                <option>Streetwear</option>
-                <option>Sportswear &amp; Uniforms</option>
-                <option>Leather Garments</option>
-                <option>Workwear</option>
-                <option>Not sure yet</option>
+                <option>Streetwear</option><option>Sportswear &amp; Uniforms</option><option>Leather Garments</option><option>Workwear</option><option>Not sure yet</option>
               </select>
             </div>
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@yourbrand.com">
-            </div>
-            <div class="field">
-              <label for="f-wa">WhatsApp</label>
-              <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 000 0000">
-            </div>
-            <p class="field full f-hint">* Provide either an email address or a WhatsApp number so we can send your quote.</p>
-            <div class="field full">
-              <label for="f-qty">Quantity per design</label>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@yourbrand.com"></div>
+            <div class="field"><label for="f-wa">WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></div>
+            <p class="field full f-hint">* Add either an email address or a WhatsApp number so we can reply.</p>
+            <div class="field full"><label for="f-qty">Quantity per design</label>
               <select id="f-qty" name="quantity">
-                <option>30–50 pcs</option>
-                <option>50–100 pcs</option>
-                <option>100–300 pcs</option>
-                <option>300+ pcs</option>
+                <option>30–50 pcs</option><option>50–100 pcs</option><option>100–300 pcs</option><option>300+ pcs</option>
               </select>
             </div>
-            <div class="field full">
-              <label for="f-msg">Project details <i>(optional)</i></label>
-              <textarea id="f-msg" name="message" placeholder="GSM weight, print/embroidery, colors, target launch date"></textarea>
-            </div>
-            <div class="field full">
-              <label for="f-file">Design file <i>(optional)</i></label>
+            <div class="field full"><label for="f-msg">Project details <i>(optional)</i></label><textarea id="f-msg" name="message" placeholder="GSM weight, print/embroidery, colors, target launch date"></textarea></div>
+            <div class="field full"><label for="f-file">Design file <i>(optional)</i></label>
               <div class="dropzone" id="dropzone">
                 <input id="f-file" name="attachment" type="file" accept="image/*,.pdf,.zip,.ai,.psd,.eps">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-                <strong>Drop your design file or click to browse</strong>
-                <small>Tech pack, mockup, sketch or photo &middot; max 10 MB (zip multiple files)</small>
+                <strong>Drop file or click to browse</strong>
+                <small>Tech pack, mockup, sketch or photo &middot; max 10 MB</small>
                 <span class="dz-name" id="dzName"></span>
               </div>
             </div>
@@ -1571,7 +1345,7 @@
           <button type="submit" class="btn btn-primary btn-submit">Request a Quote <span class="arr" aria-hidden="true">&rarr;</span></button>
           <p class="secure">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
-            <span>Confidential &middot; NDA available on request &middot; <a href="privacy.html">Privacy policy</a></span>
+            <span>Confidential &middot; NDA available &middot; <a href="privacy.html">Privacy policy</a></span>
           </p>
           <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
         </form>
@@ -1580,13 +1354,17 @@
 
   </main>
 
-  <!-- 14. FOOTER -->
+  <!-- FOOTER (compact, closing CTA line, safe bottom clearance for WhatsApp float) -->
   <footer>
     <div class="wrap">
+      <div class="footer-cta">
+        <h3>Have a mockup or sketch ready? Get pricing within 24 hours.</h3>
+        <a href="#quote" class="btn btn-primary btn-sm">Request a Quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
       <div class="f-grid">
         <div class="f-brand">
           <div class="logo"><strong>ETHAN</strong><small>APPAREL GROUP</small></div>
-          <p style="margin-top:14px;max-width:300px">Heavyweight streetwear private-label manufacturer in Sialkot, Pakistan since 2015. Worldwide express delivery via DHL &amp; FedEx.</p>
+          <p style="margin-top:12px;max-width:300px">Heavyweight streetwear private-label manufacturer in Sialkot, Pakistan since 2015.</p>
           <div class="socials">
             <a href="https://www.instagram.com/ethanapparelgroup/" class="js-ig" aria-label="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
@@ -1617,7 +1395,6 @@
             <li><a href="about.html">About Us</a></li>
             <li><a href="showcase.html">Showcase</a></li>
             <li><a href="#faq">FAQ</a></li>
-            <li><a href="#quote">Request a Quote</a></li>
             <li><a href="https://www.instagram.com/ethanapparelgroup/" class="js-ig" data-ig-label="handle">@ethanapparelgroup</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
           </ul>
@@ -1632,13 +1409,13 @@
         </div>
       </div>
       <div class="copy">
-        <span>&copy; <span id="yr">2026</span> ETHAN Apparel Group. All rights reserved. Photos and workshop footage may not be reused without permission.</span>
-        <span>Private Label &middot; OEM / ODM &middot; DHL &amp; FedEx Worldwide</span>
+        <span>&copy; <span id="yr">2026</span> ETHAN Apparel Group. All rights reserved.</span>
+        <span>Private Label &middot; OEM / ODM &middot; Worldwide Express Shipping</span>
       </div>
     </div>
   </footer>
 
-  <!-- Restrained desktop WhatsApp float -->
+  <!-- Desktop WhatsApp float -->
   <a href="#quote" class="wa-desktop js-wa" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
   </a>
@@ -1675,15 +1452,9 @@
       a.rel = "noopener";
     });
 
-    /* Header solid state after 40px scroll */
-    const siteHeader = document.getElementById("siteHeader");
-    const syncHdr = () => siteHeader.classList.toggle("scrolled", window.scrollY > 40);
-    syncHdr();
-    window.addEventListener("scroll", syncHdr, { passive: true });
-
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* Subtle hero media parallax (0.15 factor, transform only) */
+    /* Subtle hero parallax (transform only) */
     const heroImg = document.getElementById("heroImg");
     if (heroImg && !reduceMotion) {
       let ticking = false;
@@ -1692,8 +1463,8 @@
           ticking = true;
           requestAnimationFrame(() => {
             ticking = false;
-            const y = Math.min(window.scrollY, 700);
-            heroImg.style.setProperty("--parallax-y", Math.round(y * 0.15) + "px");
+            const y = Math.min(window.scrollY, 600);
+            heroImg.style.setProperty("--parallax-y", Math.round(y * 0.1) + "px");
           });
         }
       }, { passive: true });
@@ -1711,17 +1482,17 @@
       darkBanner.addEventListener("pointerleave", () => darkBanner.classList.remove("glow-active"));
     }
 
-    /* Scroll reveals (fade + translateY(28px) + blur(4px) -> 0, 90ms stagger, once) + clip-path image reveals */
-    if (!reduceMotion) {
+    /* Fail-visible scroll reveals (never applied to image wrappers, with safety reveal fallback) */
+    if (!reduceMotion && "IntersectionObserver" in window) {
       const revealTargets = document.querySelectorAll(
-        "main section:not(.hero) .section-head, .num-cell, .sw-card, .spec-item, .also-card, .wk, .faq-item"
+        "main section:not(.hero) .section-head, .num-cell, .spec-item, .faq-item"
       );
       const siblingIdx = new Map();
       revealTargets.forEach(el => {
         const p = el.parentElement;
         const i = siblingIdx.get(p) || 0;
         el.classList.add("rv");
-        el.style.setProperty("--i", Math.min(i, 6));
+        el.style.setProperty("--i", Math.min(i, 5));
         siblingIdx.set(p, i + 1);
       });
       const io = new IntersectionObserver(entries => {
@@ -1730,42 +1501,40 @@
           en.target.classList.add("in");
           io.unobserve(en.target);
         });
-      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+      }, { threshold: 0.05 });
       revealTargets.forEach(el => io.observe(el));
-
-      const imgIo = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-          if (!en.isIntersecting) return;
-          en.target.classList.add("in");
-          imgIo.unobserve(en.target);
-        });
-      }, { threshold: 0.15 });
-      document.querySelectorAll(".img-rv").forEach(el => imgIo.observe(el));
+      setTimeout(() => revealTargets.forEach(el => el.classList.add("in")), 2200);
     }
 
-    /* Customization interactive tabs with smooth fade */
+    /* Customization tabs — 200ms crossfade, clean in-house embroidery/varsity image, smart crop */
     const custData = [
       {
         idx: "01 · Capability",
         title: "Printing",
         img: "images/cust-printing.jpg",
-        alt: "Custom 3D puff and screen printing",
-        desc: "Raised, crisp and wash-tested graphics engineered specifically for heavyweight cotton and brushed fleece.",
+        pos: "center 68%",
+        grade: "photo-grade",
+        alt: "Custom 3D puff and screen printing detail",
+        desc: "Raised, sharp and wash-tested graphics engineered specifically for heavyweight cotton and brushed fleece.",
         chips: ["3D Puff Print", "High-Density Screen", "Sublimation", "DTG"]
       },
       {
         idx: "02 · Capability",
         title: "Embroidery",
-        img: "images/cust-embroidery.jpg",
-        alt: "Custom flat, 3D and chenille embroidery",
-        desc: "Clean chest marks, raised puff lettering and varsity chenille patches stitched with high stitch density.",
+        img: "images/showcase/studio/varsity-jackets-01.webp",
+        pos: "center center",
+        grade: "photo-desat",
+        alt: "In-house custom embroidery and chenille varsity patch work",
+        desc: "Clean chest marks, raised puff lettering and varsity chenille patches stitched in-house with tight stitch density.",
         chips: ["Flat Embroidery", "3D Embroidery", "Chenille Patches", "Towel Patches"]
       },
       {
         idx: "03 · Capability",
         title: "Washes",
         img: "images/cust-washes.jpg",
-        alt: "Acid wash and vintage distressed finishes",
+        pos: "center center",
+        grade: "photo-grade",
+        alt: "Acid wash and vintage distressed garment finishes",
         desc: "Garment-dyed and lived-in textures processed directly inside our Sialkot wash and finishing unit.",
         chips: ["Acid Wash", "Vintage Wash", "Distressed", "Ripped Finish"]
       },
@@ -1773,6 +1542,8 @@
         idx: "04 · Capability",
         title: "Construction",
         img: "images/cust-construction.jpg",
+        pos: "center center",
+        grade: "photo-grade",
         alt: "Custom cut and sew garment construction",
         desc: "Custom patterns, grading and heavy fleece or cotton weights developed from your measurement chart or reference garment.",
         chips: ["Custom Cut & Sew", "Custom Fits", "240–500+ GSM", "Heavy Fleece & Cotton"]
@@ -1781,6 +1552,8 @@
         idx: "05 · Capability",
         title: "Private Label",
         img: "images/cust-branding.jpg",
+        pos: "center center",
+        grade: "photo-grade",
         alt: "Woven neck tags, hangtags and private label packaging",
         desc: "Retail-ready branding and packaging shipped with your brand identity on every tag, bag and metal trim.",
         chips: ["Woven Neck Tags", "Care Labels", "Hangtags & Polybags", "Custom Zipper Pulls"]
@@ -1795,29 +1568,33 @@
     const custButtons = document.querySelectorAll("[data-cust]");
 
     let activeCust = 0;
+    let swapTimer = null;
     const switchCust = i => {
       if (i === activeCust) return;
       activeCust = i;
       custButtons.forEach(b => {
         const isActive = +b.dataset.cust === i;
         b.classList.toggle("active", isActive);
-        if (b.hasAttribute("aria-selected")) b.setAttribute("aria-selected", String(isActive));
+        b.setAttribute("aria-selected", String(isActive));
       });
       const item = custData[i];
+      clearTimeout(swapTimer);
       custStage.classList.add("is-fading");
-      setTimeout(() => {
+      swapTimer = setTimeout(() => {
         custImg.src = item.img;
         custImg.alt = item.alt;
+        custImg.style.objectPosition = item.pos;
+        custImg.className = item.grade;
         custIdx.textContent = item.idx;
         custTitle.textContent = item.title;
         custDesc.textContent = item.desc;
         custChips.innerHTML = item.chips.map(c => `<li>${c}</li>`).join("");
         custStage.classList.remove("is-fading");
-      }, reduceMotion ? 0 : 180);
+      }, reduceMotion ? 0 : 200);
     };
     custButtons.forEach(b => b.addEventListener("click", () => switchCust(+b.dataset.cust)));
 
-    /* Process timeline: scroll-linked olive progress line + step dot pop, step 05 ends filled */
+    /* Process timeline: scroll-linked olive progress line */
     const processWrap = document.getElementById("processWrap");
     const railFill = document.getElementById("railFill");
     const stepItems = [...document.querySelectorAll("#steps .step")];
@@ -1831,10 +1608,10 @@
         }
         const rect = processWrap.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        const raw = (vh * 0.84 - rect.top) / Math.max(rect.height + vh * 0.18, 1);
+        const raw = (vh * 0.85 - rect.top) / Math.max(rect.height + vh * 0.16, 1);
         const p = Math.max(0, Math.min(1, raw));
         railFill.style.transform = vertical ? `scaleY(${p})` : `scaleX(${p})`;
-        const count = p >= 0.92 ? stepItems.length : Math.max(1, Math.ceil(p * stepItems.length));
+        const count = p >= 0.9 ? stepItems.length : Math.max(1, Math.ceil(p * stepItems.length));
         stepItems.forEach((s, i) => s.classList.toggle("reached", i < count));
       };
       let rTick = false;
@@ -1878,7 +1655,7 @@
     ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("dragover"); }));
     ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, () => dz.classList.remove("dragover")));
 
-    /* Quote form submission — preserves FormSubmit AJAX + file upload redirect + WhatsApp fallback */
+    /* Quote form submission (FormSubmit AJAX + multipart file upload + WhatsApp fallback) */
     const form = document.getElementById("quoteForm");
     const msg = document.getElementById("formMsg");
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

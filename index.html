@@ -1155,7 +1155,7 @@
       font-family: var(--font-display);
       font-size: clamp(5rem, 8.6vw, 7.8rem);
       font-weight: 800;
-      line-height: 0.9;
+      line-height: 1;
       color: var(--bg);
     }
     .proc-roller-track {
@@ -1164,7 +1164,7 @@
       transition: transform 0.55s var(--ease);
       will-change: transform;
     }
-    .proc-roller-track span { display: block; height: 1em; line-height: 0.9; }
+    .proc-roller-track span { display: block; height: 1em; line-height: 1; }
     .proc-of {
       font-family: var(--font-display);
       font-size: 1.5rem;
@@ -2432,7 +2432,7 @@
         if (idx === procIdx) return;
         const prev = procIdx;
         procIdx = idx;
-        if (procRoller) procRoller.style.transform = `translateY(${-idx * 100}%)`;
+        if (procRoller) procRoller.style.transform = `translateY(${-idx}em)`;
         procSlides.forEach((sl, i) => {
           sl.classList.toggle("is-prev", i === prev && i !== idx);
           sl.classList.toggle("is-active", i === idx);

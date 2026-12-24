@@ -1373,81 +1373,301 @@
     .faq-item.open .faq-panel { grid-template-rows: 1fr; opacity: 1; }
     @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 28px; } .faq-side { position: static; } }
 
-    /* QUOTE SECTION */
-    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: stretch; }
-    .quote-left { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-    .quote-left p.sub { margin-top: 12px; color: var(--body); font-size: 1rem; }
-    .contact-card { padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-    .contact-card dl { display: grid; gap: 10px; font-size: 14px; }
-    .contact-card div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .contact-card div:last-child { border-bottom: 0; padding-bottom: 0; }
-    .contact-card dt { color: var(--body); }
-    .contact-card dd { color: var(--ink); font-weight: 600; text-align: right; }
-    .contact-card a:hover { color: var(--accent); }
-    .quote-left .btn { width: 100%; }
+    /* QUOTE SECTION — Dark near-black canvas + grain, sticky left, off-white 3-step form card */
+    #quote {
+      position: relative;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 96px 0;
+      border-top: 1px solid rgba(244, 243, 239, 0.1);
+      border-bottom: 1px solid rgba(244, 243, 239, 0.12);
+      overflow-x: clip;
+    }
+    #quote::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='qg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23qg)'/%3E%3C/svg%3E");
+    }
+    #quote .wrap { position: relative; z-index: 2; }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .quote-left {
+      position: sticky;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .quote-head .eyebrow { color: #A6AF9E; }
+    .quote-head .eyebrow::before { background: #A6AF9E; }
+    .quote-head h2 {
+      color: var(--bg);
+      font-size: clamp(2.9rem, 5.4vw, 4.7rem);
+      line-height: 0.9;
+    }
+    .quote-head p {
+      margin-top: 16px;
+      color: rgba(244, 243, 239, 0.74);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 440px;
+    }
 
+    /* Animated trust ticks */
+    .qt-checks { list-style: none; display: grid; gap: 12px; }
+    .qt-checks li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.96rem; font-weight: 500; color: var(--bg);
+    }
+    .qt-checks svg { width: 20px; height: 20px; flex-shrink: 0; color: #A6AF9E; }
+    .qt-checks path {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+      transition: stroke-dashoffset 0.65s var(--ease);
+    }
+    .qt-checks.in-view li:nth-child(2) path { transition-delay: 0.14s; }
+    .qt-checks.in-view li:nth-child(3) path { transition-delay: 0.28s; }
+    .qt-checks.in-view path { stroke-dashoffset: 0; }
+
+    /* Clickable contact rows with icon & hover arrow */
+    .qt-links { border-top: 1px solid rgba(244, 243, 239, 0.15); }
+    .qt-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 4px;
+      border-bottom: 1px solid rgba(244, 243, 239, 0.15);
+      color: var(--bg);
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+    .qt-row:hover { color: #A6AF9E; }
+    .qt-ico {
+      width: 38px; height: 38px; border-radius: var(--radius);
+      border: 1px solid rgba(244, 243, 239, 0.2);
+      display: grid; place-items: center; color: #A6AF9E;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .qt-row:hover .qt-ico { border-color: var(--accent); background: var(--accent); color: #FFFFFF; }
+    .qt-ico svg { width: 17px; height: 17px; }
+    .qt-row small {
+      display: block; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244, 243, 239, 0.55);
+    }
+    .qt-row strong { display: block; font-size: 0.96rem; font-weight: 600; color: inherit; word-break: break-word; }
+    .qt-arr { font-size: 1.1rem; color: rgba(244, 243, 239, 0.45); transition: transform 0.25s var(--ease), color 0.25s ease; }
+    .qt-row:hover .qt-arr { transform: translateX(4px); color: #A6AF9E; }
+
+    /* Side-by-side Book a Call + Chat on WhatsApp */
+    .qt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-ghost-light {
+      background: transparent; color: var(--bg);
+      border: 1px solid rgba(244, 243, 239, 0.32);
+    }
+    .btn-ghost-light:hover { border-color: var(--accent); background: var(--accent); color: #FFFFFF; }
+
+    /* Clean off-white 3-step form card */
     form.quote {
       display: flex; flex-direction: column;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px;
+      background: var(--bg); color: var(--ink);
+      border: 1px solid rgba(244, 243, 239, 0.18);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: 0 32px 70px -36px rgba(0, 0, 0, 0.65);
     }
-    .form-title { font-family: var(--font-display); font-size: 2rem; text-transform: uppercase; color: var(--ink); margin-bottom: 18px; }
-    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
-    .field label i, .f-more summary i { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--body); font-weight: 400; }
-    .field input, .field select, .field textarea {
-      min-height: 46px; background: #FFFFFF; color: var(--ink);
+    .q-progress { margin-bottom: 26px; }
+    .q-prog-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .q-prog-meta span:last-child { color: var(--body); }
+    .q-prog-track { height: 3px; background: rgba(17, 17, 17, 0.12); border-radius: 2px; overflow: hidden; }
+    .q-prog-fill {
+      height: 100%; background: var(--accent); width: 33.333%;
+      transition: width 0.4s var(--ease);
+    }
+
+    .q-step { display: none; flex-direction: column; gap: 20px; }
+    .q-step.is-active { display: flex; animation: qStepIn 0.32s var(--ease) both; }
+    @keyframes qStepIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .q-step fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .q-legend {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink); margin-bottom: 12px; display: block;
+    }
+
+    /* Step 1: tappable product cards */
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .opt-card { position: relative; display: block; cursor: pointer; }
+    .opt-card input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .opt-card > span {
+      display: flex; align-items: center; gap: 12px; min-height: 54px;
+      padding: 12px 14px; border-radius: var(--radius);
+      background: #FFFFFF; border: 1px solid var(--border);
+      font-size: 14px; font-weight: 600; color: var(--ink);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .opt-card svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+    .opt-card:hover > span { border-color: var(--accent); }
+    .opt-card input:checked + span {
+      border-color: var(--accent); background: rgba(90, 99, 82, 0.1);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .opt-card input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .prod-grid .opt-card:last-child { grid-column: 1 / -1; }
+
+    /* Step 1: quantity pills */
+    .qty-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .qty-pill { position: relative; flex: 1 1 calc(25% - 8px); min-width: 110px; cursor: pointer; }
+    .qty-pill input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .qty-pill span {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 8px 14px; border-radius: 999px;
+      background: #FFFFFF; border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .qty-pill:hover span { border-color: var(--accent); }
+    .qty-pill input:checked + span { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .qty-pill input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Floating-label inputs & textarea */
+    .fl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fl-field { position: relative; }
+    .fl-field.full { grid-column: 1 / -1; }
+    .fl-field input, .fl-field textarea {
+      width: 100%; min-height: 54px; padding: 20px 14px 6px;
+      background: #FFFFFF; color: var(--ink);
       border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 10px 14px; font: inherit; font-size: 15px; width: 100%;
+      font: inherit; font-size: 16px; line-height: 1.4;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .field select {
-      appearance: none; padding-right: 40px; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 12px center;
+    .fl-field textarea { min-height: 112px; resize: vertical; padding-top: 24px; }
+    .fl-field label {
+      position: absolute; left: 14px; top: 16px;
+      font-size: 14px; font-weight: 500; color: #5B5B57;
+      pointer-events: none; transform-origin: left top;
+      transition: transform 0.2s var(--ease), color 0.2s ease, top 0.2s var(--ease), font-size 0.2s var(--ease);
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(90, 99, 82, 0.2);
+    .fl-field input:focus, .fl-field textarea:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(90, 99, 82, 0.18);
     }
-    .field textarea { min-height: 92px; resize: vertical; }
-    .f-hint { font-size: 12px; color: var(--body); margin-top: -4px; }
+    .fl-field input:focus + label,
+    .fl-field input:not(:placeholder-shown) + label,
+    .fl-field textarea:focus + label,
+    .fl-field textarea:not(:placeholder-shown) + label {
+      top: 7px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+    }
+    .fl-field.is-invalid input, .fl-field.is-invalid textarea {
+      border-color: #9E2A1C; box-shadow: 0 0 0 3px rgba(158, 42, 28, 0.12);
+    }
+    .f-err {
+      display: none; font-size: 12px; font-weight: 600; color: #9E2A1C; margin-top: 5px;
+    }
+    .fl-field.is-invalid .f-err { display: block; }
+    .f-hint { font-size: 12px; color: var(--body); }
+
+    /* Dropzone + file preview card */
     .dropzone {
       position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; text-align: center; padding: 18px 14px;
-      background: #FFFFFF; border: 1.5px dashed var(--border); border-radius: var(--radius); cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      gap: 6px; text-align: center; padding: 26px 16px;
+      background: #FFFFFF; border: 1.5px dashed rgba(17, 17, 17, 0.24); border-radius: var(--radius);
+      cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: #FAFBF8; }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent); background: #F1F3EE;
+      box-shadow: 0 0 0 4px rgba(90, 99, 82, 0.14);
+    }
     .dropzone input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-    .dropzone svg { width: 20px; height: 20px; color: var(--accent); }
-    .dropzone strong { font-size: 13px; color: var(--ink); }
+    .dropzone svg { width: 22px; height: 22px; color: var(--accent); }
+    .dropzone strong { font-size: 14px; color: var(--ink); }
     .dropzone small { font-size: 12px; color: var(--body); }
-    .dropzone .dz-name { font-size: 12px; font-weight: 700; color: var(--accent); }
-    .f-more summary {
-      cursor: pointer; min-height: 38px; display: inline-flex; align-items: center;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); list-style: none;
+    .file-prev {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 10px; padding: 12px 14px;
+      background: #FFFFFF; border: 1px solid var(--accent); border-radius: var(--radius);
     }
-    .f-more summary::before { content: "+ "; color: var(--accent); margin-right: 4px; }
-    .f-more[open] summary::before { content: "– "; }
-    .f-more summary::-webkit-details-marker { display: none; }
-    .f-more .fields { margin-top: 10px; }
-    form.quote .btn-submit { width: 100%; margin-top: 18px; }
+    .file-prev.show { display: flex; }
+    .fp-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .fp-info svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+    .fp-info b { display: block; font-size: 13px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fp-info small { display: block; font-size: 11px; color: var(--body); }
+    .fp-rm {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      display: grid; place-items: center; cursor: pointer; font-size: 16px; line-height: 1;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .fp-rm:hover { background: #9E2A1C; border-color: #9E2A1C; color: #FFFFFF; }
+
+    /* Step nav buttons */
+    .q-nav { display: flex; gap: 12px; margin-top: 6px; }
+    .q-nav .btn-next, .q-nav .btn-submit { flex: 1; }
+    .q-nav .btn-back { padding: 0 22px; }
+    .btn .spin {
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #FFFFFF;
+      animation: qSpin 0.7s linear infinite; display: inline-block;
+    }
+    @keyframes qSpin { to { transform: rotate(360deg); } }
+
     .secure {
-      margin-top: 12px; font-size: 12px; color: var(--body);
+      margin-top: 16px; font-size: 12px; color: var(--body);
       display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; text-align: center;
     }
     .secure svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
     .secure a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .form-msg { margin-top: 10px; font-size: 14px; font-weight: 600; color: #8B2618; text-align: center; min-height: 1.2em; }
+    .form-msg { margin-top: 10px; font-size: 14px; font-weight: 600; color: #9E2A1C; text-align: center; min-height: 1.2em; }
     .form-msg a { text-decoration: underline; }
-    .sent { text-align: center; padding: 32px 0; margin: auto 0; }
-    .sent .tick { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: var(--radius); display: grid; place-items: center; background: var(--accent); color: #FFFFFF; }
-    .sent .tick svg { width: 24px; height: 24px; }
-    .sent h3 { font-size: 2rem; color: var(--ink); }
-    .sent p { color: var(--body); margin: 10px auto 20px; max-width: 360px; }
-    @media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr; gap: 30px; } }
-    @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } form.quote { padding: 22px 16px; } .contact-card div { flex-direction: column; gap: 2px; } .contact-card dd { text-align: left; } }
+
+    /* Animated success state */
+    .sent { text-align: center; padding: 36px 12px; margin: auto 0; }
+    .sent-tick { width: 64px; height: 64px; margin: 0 auto 18px; }
+    .sent-tick circle {
+      fill: var(--accent); stroke: var(--accent); stroke-width: 2;
+      transform-origin: center; animation: popIn 0.4s var(--ease) both;
+    }
+    .sent-tick path {
+      fill: none; stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 32; stroke-dashoffset: 32;
+      animation: drawCheck 0.55s var(--ease) 0.25s forwards;
+    }
+    @keyframes popIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    .sent h3 { font-size: 2.3rem; color: var(--ink); margin-bottom: 10px; }
+    .sent p { color: var(--body); margin: 0 auto 22px; max-width: 360px; font-size: 0.98rem; }
+
+    /* Mobile: heading first, form second, info/contact below */
+    @media (max-width: 959px) {
+      #quote { padding: 60px 0; }
+      .quote-grid { display: flex; flex-direction: column; gap: 28px; }
+      .quote-left { display: contents; }
+      .quote-head { order: 1; }
+      form.quote { order: 2; padding: 24px 18px; }
+      .qt-checks { order: 3; }
+      .qt-links { order: 4; }
+      .qt-actions { order: 5; }
+    }
+    @media (max-width: 520px) {
+      .prod-grid, .fl-grid, .qt-actions { grid-template-columns: 1fr; }
+      .prod-grid .opt-card:last-child { grid-column: auto; }
+      .qty-pill { flex: 1 1 calc(50% - 8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .qt-checks path { stroke-dashoffset: 0 !important; }
+      .sent-tick path { stroke-dashoffset: 0 !important; animation: none !important; }
+      .sent-tick circle, .q-step.is-active { animation: none !important; }
+    }
 
     /* FOOTER */
     footer { background: var(--ink); color: var(--bg); padding: 56px 0 40px; }
@@ -2011,65 +2231,141 @@
       </div>
     </section>
 
-    <!-- QUOTE -->
-    <section class="pad" id="quote" style="border-top:1px solid var(--border)">
+    <!-- QUOTE (dark near-black canvas + grain, sticky left, clean off-white 3-step form card) -->
+    <section id="quote">
       <div class="wrap quote-grid">
-        <div class="quote-left reveal">
-          <div>
+        <div class="quote-left">
+          <div class="quote-head">
             <span class="eyebrow">Request a Quote</span>
             <h2>Ready to build your first drop</h2>
-            <p class="sub">Send your mockup, reference photo or tech pack for itemized factory pricing and sample timing within 24 hours.</p>
+            <p>Send your mockup, reference photo or tech pack for itemized factory pricing and sample timing within 24 hours.</p>
           </div>
-          <ul class="check-list" style="margin:0">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>WhatsApp updates from cutting through packed cartons</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Sample remade free if it misses your approved spec</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>100% confidential &mdash; NDA signed on request</span></li>
+          <ul class="qt-checks" id="qtChecks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>WhatsApp updates from cutting through packed cartons</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Sample remade free if it misses your approved spec</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>100% confidential &mdash; NDA signed on request</span></li>
           </ul>
-          <div class="contact-card">
-            <dl>
-              <div><dt>Email</dt><dd><a href="mailto:ethanapparelgroup@gmail.com" class="js-email">ethanapparelgroup@gmail.com</a></dd></div>
-              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/923246574840" class="js-wa">+92 324 6574840</a></dd></div>
-              <div><dt>Factory</dt><dd>Shahabpura, Sialkot 51310, Pakistan</dd></div>
-            </dl>
+          <div class="qt-links">
+            <a href="mailto:ethanapparelgroup@gmail.com" class="qt-row js-email" data-keep-text="1">
+              <span class="qt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span><small>Email</small><strong>ethanapparelgroup@gmail.com</strong></span>
+              <span class="qt-arr" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="https://wa.me/923246574840" class="qt-row js-wa">
+              <span class="qt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg></span>
+              <span><small>WhatsApp</small><strong>+92 324 6574840</strong></span>
+              <span class="qt-arr" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="https://maps.google.com/?q=Shahabpura+Sialkot+51310+Pakistan" target="_blank" rel="noopener" class="qt-row">
+              <span class="qt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <span><small>Factory</small><strong>Shahabpura, Sialkot 51310, Pakistan</strong></span>
+              <span class="qt-arr" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
-          <button type="button" class="btn btn-outline magnetic" data-meeting>Book a Call</button>
+          <div class="qt-actions">
+            <button type="button" class="btn btn-primary magnetic" data-meeting>Book a Call</button>
+            <a href="https://wa.me/923246574840" class="btn btn-ghost-light js-wa">Chat on WhatsApp</a>
+          </div>
         </div>
-        <form class="quote reveal" id="quoteForm" novalidate>
-          <div class="form-title">Start your project</div>
-          <div class="fields">
-            <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name" placeholder="Your name"></div>
-            <div class="field"><label for="f-type">Product type</label>
-              <select id="f-type" name="product">
-                <option>Streetwear</option><option>Sportswear &amp; Uniforms</option><option>Leather Garments</option><option>Workwear</option><option>Not sure yet</option>
-              </select>
+
+        <form class="quote" id="quoteForm" novalidate>
+          <div class="q-progress">
+            <div class="q-prog-meta">
+              <span id="qStepLbl">Step 1 of 3</span>
+              <span id="qStepName">Product &amp; Quantity</span>
             </div>
-            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@yourbrand.com"></div>
-            <div class="field"><label for="f-wa">WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></div>
-            <p class="field full f-hint">* Add an email or WhatsApp number so we can reply.</p>
-            <div class="field full"><label for="f-qty">Quantity per design</label>
-              <select id="f-qty" name="quantity">
-                <option>30–50 pcs</option><option>50–100 pcs</option><option>100–300 pcs</option><option>300+ pcs</option>
-              </select>
+            <div class="q-prog-track"><div class="q-prog-fill" id="qProgFill"></div></div>
+          </div>
+
+          <!-- STEP 1: Product type (tappable cards) & Quantity (pills) -->
+          <div class="q-step is-active" data-qstep="1">
+            <fieldset>
+              <legend class="q-legend">Product type</legend>
+              <div class="prod-grid">
+                <label class="opt-card"><input type="radio" name="product" value="Streetwear" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3a4 4 0 01-8 0z"/></svg>Streetwear</span></label>
+                <label class="opt-card"><input type="radio" name="product" value="Sportswear & Uniforms"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 2h4l4-2 3 4-3 2v10H6V10L3 8l3-4z"/></svg>Sportswear &amp; Uniforms</span></label>
+                <label class="opt-card"><input type="radio" name="product" value="Leather Garments"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l3 5-3 2v11H7V10L4 8l3-5z"/><path d="M12 3v18"/></svg>Leather Garments</span></label>
+                <label class="opt-card"><input type="radio" name="product" value="Workwear"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="12" height="16" rx="1"/><path d="M9 4V2m6 2V2M6 10h12"/></svg>Workwear</span></label>
+                <label class="opt-card"><input type="radio" name="product" value="Not sure yet"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5m0 3.5h.01"/></svg>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="q-legend">Quantity per design</legend>
+              <div class="qty-pills">
+                <label class="qty-pill"><input type="radio" name="quantity" value="30–50 pcs" checked><span>30–50 pcs</span></label>
+                <label class="qty-pill"><input type="radio" name="quantity" value="50–100 pcs"><span>50–100 pcs</span></label>
+                <label class="qty-pill"><input type="radio" name="quantity" value="100–300 pcs"><span>100–300 pcs</span></label>
+                <label class="qty-pill"><input type="radio" name="quantity" value="300+ pcs"><span>300+ pcs</span></label>
+              </div>
+            </fieldset>
+            <div class="q-nav">
+              <button type="button" class="btn btn-primary btn-next" data-qnext="2">Next <span class="arr" aria-hidden="true">&rarr;</span></button>
             </div>
-            <div class="field full"><label for="f-msg">Project details <i>(optional)</i></label><textarea id="f-msg" name="message" placeholder="GSM weight, print/embroidery, colors, launch date"></textarea></div>
-            <div class="field full"><label for="f-file">Design file <i>(optional)</i></label>
+          </div>
+
+          <!-- STEP 2: Design file upload & project details -->
+          <div class="q-step" data-qstep="2">
+            <div>
+              <span class="q-legend">Design file <em style="font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;color:var(--body)">(optional)</em></span>
               <div class="dropzone" id="dropzone">
                 <input id="f-file" name="attachment" type="file" accept="image/*,.pdf,.zip,.ai,.psd,.eps">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-                <strong>Drop file or click to browse</strong>
+                <strong>Drop your file or click to browse</strong>
                 <small>Tech pack, mockup, sketch or photo &middot; max 10 MB</small>
-                <span class="dz-name" id="dzName"></span>
+              </div>
+              <div class="file-prev" id="filePrev">
+                <div class="fp-info">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                  <div style="min-width:0"><b id="fpName"></b><small id="fpSize"></small></div>
+                </div>
+                <button type="button" class="fp-rm" id="fpRm" aria-label="Remove file">&times;</button>
+              </div>
+              <p class="f-err" id="errFile" role="alert"></p>
+            </div>
+            <div class="fl-field">
+              <textarea id="f-msg" name="message" placeholder=" "></textarea>
+              <label for="f-msg">Project details (GSM, print, colors, deadline)</label>
+            </div>
+            <div class="q-nav">
+              <button type="button" class="btn btn-outline btn-back" data-qnext="1">&larr; Back</button>
+              <button type="button" class="btn btn-primary btn-next" data-qnext="3">Next <span class="arr" aria-hidden="true">&rarr;</span></button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Contact details & submit -->
+          <div class="q-step" data-qstep="3">
+            <div class="fl-grid">
+              <div class="fl-field full" id="fw-name">
+                <input id="f-name" name="name" required autocomplete="name" placeholder=" ">
+                <label for="f-name">Your name *</label>
+                <span class="f-err" role="alert">Please add your name.</span>
+              </div>
+              <div class="fl-field" id="fw-email">
+                <input id="f-email" name="email" type="email" autocomplete="email" placeholder=" ">
+                <label for="f-email">Email</label>
+                <span class="f-err" role="alert">Enter a valid email address.</span>
+              </div>
+              <div class="fl-field" id="fw-wa">
+                <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder=" ">
+                <label for="f-wa">WhatsApp</label>
+                <span class="f-err" role="alert">Add email or WhatsApp.</span>
+              </div>
+              <p class="f-hint" style="grid-column:1 / -1">Add either an email address or a WhatsApp number so we can send your quote.</p>
+              <div class="fl-field">
+                <input id="f-brand" name="brand" autocomplete="organization" placeholder=" ">
+                <label for="f-brand">Brand name (optional)</label>
+              </div>
+              <div class="fl-field">
+                <input id="f-country" name="country" autocomplete="country-name" placeholder=" ">
+                <label for="f-country">Country (optional)</label>
               </div>
             </div>
-            <details class="field full f-more">
-              <summary>Add brand &amp; country <i>(optional)</i></summary>
-              <div class="fields">
-                <div class="field"><label for="f-brand">Brand name</label><input id="f-brand" name="brand" autocomplete="organization"></div>
-                <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name"></div>
-              </div>
-            </details>
+            <div class="q-nav">
+              <button type="button" class="btn btn-outline btn-back" data-qnext="2">&larr; Back</button>
+              <button type="submit" class="btn btn-primary btn-submit" id="qSubmit">Request a Quote <span class="arr" aria-hidden="true">&rarr;</span></button>
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-submit magnetic">Request a Quote <span class="arr" aria-hidden="true">&rarr;</span></button>
+
           <p class="secure">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
             <span>Confidential &middot; NDA available &middot; <a href="privacy.html">Privacy policy</a></span>
@@ -2273,43 +2569,113 @@
         });
       });
 
-      /* File dropzone */
+      /* Quote animated trust ticks */
+      const qtChecks = document.getElementById("qtChecks");
+      if (qtChecks) {
+        if (stillPref || !("IntersectionObserver" in window)) qtChecks.classList.add("in-view");
+        else {
+          const qcIO = new IntersectionObserver(([en]) => {
+            if (en.isIntersecting) { qtChecks.classList.add("in-view"); qcIO.disconnect(); }
+          }, { threshold: 0.35 });
+          qcIO.observe(qtChecks);
+        }
+      }
+
+      /* 3-step Quote form navigation, file preview/remove, inline validation & submission */
+      const form = document.getElementById("quoteForm");
+      const msg = document.getElementById("formMsg");
+      const qSteps = [...form.querySelectorAll(".q-step")];
+      const qStepLbl = document.getElementById("qStepLbl");
+      const qStepName = document.getElementById("qStepName");
+      const qProgFill = document.getElementById("qProgFill");
+      const stepLabels = ["Product & Quantity", "Design & Details", "Your Contact Info"];
+      const setQStep = n => {
+        qSteps.forEach(s => s.classList.toggle("is-active", +s.dataset.qstep === n));
+        qStepLbl.textContent = `Step ${n} of 3`;
+        qStepName.textContent = stepLabels[n - 1];
+        qProgFill.style.width = `${(n / 3) * 100}%`;
+        msg.textContent = "";
+      };
+      form.querySelectorAll("[data-qnext]").forEach(b => b.addEventListener("click", () => {
+        const next = +b.dataset.qnext;
+        const f = fileInput.files && fileInput.files[0];
+        if (next === 3 && f && f.size > 10 * 1024 * 1024) {
+          errFile.style.display = "block";
+          errFile.textContent = "File is over 10 MB — please remove it or share via WhatsApp.";
+          return;
+        }
+        setQStep(next);
+      }));
+
+      /* File dropzone + preview + remove */
       const dz = document.getElementById("dropzone");
       const fileInput = document.getElementById("f-file");
-      const dzName = document.getElementById("dzName");
-      fileInput.addEventListener("change", () => {
+      const filePrev = document.getElementById("filePrev");
+      const fpName = document.getElementById("fpName");
+      const fpSize = document.getElementById("fpSize");
+      const fpRm = document.getElementById("fpRm");
+      const errFile = document.getElementById("errFile");
+      const renderFile = () => {
         const f = fileInput.files && fileInput.files[0];
-        dzName.textContent = f ? f.name + " (" + (f.size / (1024 * 1024)).toFixed(2) + " MB)" : "";
-      });
+        errFile.style.display = "none"; errFile.textContent = "";
+        if (!f) { filePrev.classList.remove("show"); return; }
+        fpName.textContent = f.name;
+        fpSize.textContent = (f.size / (1024 * 1024)).toFixed(2) + " MB";
+        filePrev.classList.add("show");
+        if (f.size > 10 * 1024 * 1024) {
+          errFile.style.display = "block";
+          errFile.textContent = "File exceeds 10 MB — remove it or share it directly on WhatsApp.";
+        }
+      };
+      fileInput.addEventListener("change", renderFile);
+      fpRm.addEventListener("click", () => { fileInput.value = ""; renderFile(); });
       ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("dragover"); }));
       ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, () => dz.classList.remove("dragover")));
 
-      /* Quote form submission (preserved FormSubmit AJAX + file upload + WhatsApp fallback) */
-      const form = document.getElementById("quoteForm");
-      const msg = document.getElementById("formMsg");
+      /* Clear inline errors on input */
+      ["name", "email", "wa"].forEach(k => {
+        const w = document.getElementById("fw-" + k);
+        const inp = w && w.querySelector("input");
+        if (inp) inp.addEventListener("input", () => {
+          document.getElementById("fw-name").classList.remove("is-invalid");
+          document.getElementById("fw-email").classList.remove("is-invalid");
+          document.getElementById("fw-wa").classList.remove("is-invalid");
+          msg.textContent = "";
+        });
+      });
+
       const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       form.addEventListener("submit", async e => {
         e.preventDefault();
         const d = Object.fromEntries(new FormData(form));
         const name = (d.name || "").trim(), email = (d.email || "").trim(), wa = (d.whatsapp || "").trim();
         const file = form.attachment.files[0];
-        if (!name) { msg.textContent = "Please add your name."; form.name.focus(); return; }
-        if (!email && !wa) { msg.textContent = "Please add an email or a WhatsApp number so we can reply."; form.email.focus(); return; }
-        if (email && !form.email.checkValidity()) { msg.textContent = "That email address doesn't look right — please check it."; form.email.focus(); return; }
-        if (file && file.size > 10 * 1024 * 1024) { msg.textContent = "File is over 10 MB — please upload a smaller file or share it on WhatsApp."; return; }
+        let bad = false;
+        if (!name) { document.getElementById("fw-name").classList.add("is-invalid"); form.name.focus(); bad = true; }
+        if (!email && !wa) {
+          document.getElementById("fw-email").classList.add("is-invalid");
+          document.getElementById("fw-wa").classList.add("is-invalid");
+          if (!bad) form.email.focus();
+          bad = true;
+        } else if (email && !form.email.checkValidity()) {
+          document.getElementById("fw-email").classList.add("is-invalid");
+          if (!bad) form.email.focus();
+          bad = true;
+        }
+        if (bad) return;
+        if (file && file.size > 10 * 1024 * 1024) { setQStep(2); errFile.style.display = "block"; errFile.textContent = "File is over 10 MB — please upload a smaller file or share it on WhatsApp."; return; }
+        const btn = document.getElementById("qSubmit");
         if (file) {
           const hidden = { _subject: "New quote request — " + ((d.brand || "").trim() || name), _template: "table", _captcha: "false", _next: new URL("thanks.html", location.href).href, "Sent from": location.href };
           Object.entries(hidden).forEach(([k, v]) => form.insertAdjacentHTML("beforeend", `<input type="hidden" name="${k}" value="${esc(v)}">`));
           form.action = PO.formEndpoint.replace("/ajax/", "/");
           form.method = "POST";
           form.enctype = "multipart/form-data";
-          const b = form.querySelector("button[type=submit]");
-          b.disabled = true; b.textContent = "Uploading…";
+          btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span> Uploading…';
           HTMLFormElement.prototype.submit.call(form);
           return;
         }
-        const btn = form.querySelector("button[type=submit]");
-        btn.disabled = true; btn.textContent = "Sending…"; msg.textContent = "";
+        btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span> Sending…'; msg.textContent = "";
         const ok = await PO.sendLead("New quote request — " + ((d.brand || "").trim() || name), {
           Name: name, Brand: (d.brand || "").trim(), email, WhatsApp: wa,
           Country: (d.country || "").trim(), Product: d.product,
@@ -2318,7 +2684,7 @@
         });
         if (ok) {
           const waUrl = PO.waLink("Hi " + PO.brand + ", I just sent a quote request from your website (" + ((d.brand || "").trim() || name) + "). Here is my tech pack / mockup:");
-          form.innerHTML = `<div class="sent"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div><h3>Request received</h3><p>Thanks, ${esc(name)}. We'll reply ${email ? `to <b>${esc(email)}</b>` : `on WhatsApp at <b>${esc(wa)}</b>`} within 24 hours.</p><a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener">Send Tech Pack on WhatsApp</a></div>`;
+          form.innerHTML = `<div class="sent"><svg class="sent-tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-17"/></svg><h3>Request received</h3><p>Thanks, ${esc(name)}. <b>We reply within 24 hours</b> ${email ? `at <b>${esc(email)}</b>` : `on WhatsApp at <b>${esc(wa)}</b>`}.</p><a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener">Send Tech Pack on WhatsApp</a></div>`;
         } else {
           btn.disabled = false; btn.innerHTML = 'Request a Quote <span class="arr" aria-hidden="true">&rarr;</span>';
           msg.innerHTML = `Couldn't send right now — please <a href="${PO.waLink("Hi " + PO.brand + ", I'd like a quote for my brand.")}" target="_blank" rel="noopener">message us on WhatsApp</a> or email ${PO.email}.`;

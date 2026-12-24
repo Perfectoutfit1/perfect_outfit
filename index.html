@@ -315,7 +315,7 @@
       .cursor-target { cursor: none; }
     }
 
-    /* Navbar: transparent at top -> blurred on scroll, hides on scroll down */
+    /* Navbar: wider container, transparent at top -> frosted blurred glass on scroll, hides on scroll down */
     header.site {
       position: fixed;
       top: 0;
@@ -325,13 +325,14 @@
       height: 74px;
       background: transparent;
       border-bottom: 1px solid transparent;
-      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease), transform 0.35s var(--ease);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s var(--ease), transform 0.35s var(--ease);
     }
+    header.site .wrap { max-width: 1480px; }
     header.site.scrolled {
-      background: rgba(244, 243, 239, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom-color: var(--border);
+      background: rgba(244, 243, 239, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom-color: rgba(17, 17, 17, 0.12);
     }
     header.site.nav-hidden { transform: translateY(-102%); }
     .nav {
@@ -404,27 +405,64 @@
       .nav-cta .btn { display: none; }
     }
 
-    /* HERO: huge condensed headline + slow-zoom framed studio garment */
+    /* HERO: 100svh streetwear editorial stage with floating transparent hoodie cutout */
     .hero {
-      padding: 112px 0 64px;
+      position: relative;
+      min-height: 100svh;
       background: var(--bg);
-      min-height: min(92svh, 860px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 88px;
+      overflow: hidden;
     }
-    .hero-grid {
+    .hero-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 24px 16px;
+      flex: 1;
       display: grid;
-      grid-template-columns: 1.24fr 0.76fr;
-      gap: 48px;
+      grid-template-columns: 1.08fr 0.92fr;
       align-items: center;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .hero-wrap { padding: 16px 48px 24px; } }
+
+    /* Giant faint outlined SIALKOT behind hoodie */
+    .hero-bg-word {
+      position: absolute;
+      right: -2%;
+      top: 50%;
+      transform: translateY(-54%);
+      font-family: var(--font-display);
+      font-size: clamp(7rem, 21vw, 22rem);
+      font-weight: 800;
+      line-height: 0.82;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1.25px rgba(17, 17, 17, 0.09);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      will-change: transform;
     }
     .hero h1 {
-      font-size: clamp(4rem, 10.8vw, 9.2rem);
+      font-size: clamp(4.1rem, 10.6vw, 9.8rem);
       font-weight: 800;
-      line-height: 0.87;
+      line-height: 0.86;
       letter-spacing: -0.015em;
       color: var(--ink);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .hero h1 .olive { color: var(--accent); }
     .hero h1 .line-mask { display: block; overflow: hidden; padding-bottom: 0.04em; }
@@ -439,51 +477,214 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .hero-sub {
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      line-height: 1.6;
+      font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+      line-height: 1.58;
       color: var(--body);
-      max-width: 490px;
+      max-width: 440px;
+      animation: heroSubIn 0.7s var(--ease) 0.25s both;
     }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .hero-rule { height: 1px; background: var(--border); margin: 28px 0 18px; }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      animation: heroSubIn 0.7s var(--ease) 0.35s both;
+    }
+    @keyframes heroSubIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 28px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      animation: heroSubIn 0.7s var(--ease) 0.45s both;
+    }
     .hero-trust {
-      display: flex; flex-wrap: wrap; gap: 10px 26px;
+      display: flex; flex-wrap: wrap; gap: 8px 22px;
       list-style: none; font-size: 13px; font-weight: 500; color: var(--ink);
     }
-    .hero-trust li { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-trust li { display: inline-flex; align-items: center; gap: 7px; }
     .hero-trust svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
 
-    .hero-media {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      width: 100%;
-      max-height: 600px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
+    /* Small round stitching-floor preview */
+    .hero-watch {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: color 0.25s ease;
     }
-    .hero-media img {
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: center;
-      transform: scale(1.06);
-      animation: slowHeroZoom 14s ease-out forwards;
+    .hero-watch:hover { color: var(--accent); }
+    .hw-orb {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease), border-color 0.3s ease;
+    }
+    .hero-watch:hover .hw-orb { transform: scale(1.06); border-color: var(--accent); }
+    .hw-orb video { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) contrast(1.06); }
+    .hw-orb::after {
+      content: ""; position: absolute; inset: 0; background: rgba(17, 17, 17, 0.3);
+    }
+    .hw-orb svg {
+      position: absolute; top: 50%; left: 50%; transform: translate(-45%, -50%);
+      width: 16px; height: 16px; color: #FFFFFF; z-index: 2;
+    }
+
+    /* Right floating transparent hoodie stage (no box!) */
+    .hero-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: clamp(320px, 66svh, 640px);
+      margin-left: -12%;
+      perspective: 1100px;
+      pointer-events: none;
       will-change: transform;
     }
-    @keyframes slowHeroZoom { from { transform: scale(1.09); } to { transform: scale(1); } }
-    .hero-tag {
-      position: absolute; left: 16px; bottom: 16px; z-index: 2;
-      padding: 7px 12px; border-radius: var(--radius);
-      background: var(--ink); color: var(--bg);
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    .hero-garment {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      aspect-ratio: 1 / 1;
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: heroGarmentRise 1s var(--ease) 0.22s both;
     }
-    @media (max-width: 960px) {
-      .hero { min-height: auto; padding: 96px 0 44px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .hero h1 { font-size: clamp(3.6rem, 15vw, 5.4rem); margin-bottom: 16px; }
-      .hero-media { aspect-ratio: 4 / 3; max-height: 360px; }
+    @keyframes heroGarmentRise {
+      from { opacity: 0; transform: translateY(44px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @media (max-width: 480px) {
-      .hero-btns .btn { width: 100%; }
+    .hero-cutout {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0;
+      transform: scale(0.96);
+      filter: drop-shadow(0 28px 34px rgba(17, 17, 17, 0.16));
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+    .hero-cutout.is-active { opacity: 1; transform: scale(1); }
+
+    /* Soft realistic floor shadow beneath floating hoodie */
+    .hero-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 4%;
+      transform: translateX(-50%);
+      width: 62%;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.28) 0%, rgba(17, 17, 17, 0) 72%);
+      filter: blur(8px);
+      z-index: 0;
+    }
+
+    /* Floating spec tags with thin leader lines pointing to hoodie */
+    .spec-pin {
+      position: absolute;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .spec-pin span {
+      padding: 5px 10px;
+      background: rgba(244, 243, 239, 0.92);
+      border: 1px solid rgba(17, 17, 17, 0.18);
+      border-radius: var(--radius);
+      backdrop-filter: blur(6px);
+    }
+    .spec-pin i {
+      display: block;
+      height: 1px;
+      width: 44px;
+      background: var(--accent);
+      position: relative;
+    }
+    .spec-pin i::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateY(-50%);
+    }
+    .sp-gsm { top: 20%; right: 2%; }
+    .sp-gsm i::after { left: -2px; }
+    .sp-moq { top: 54%; left: 6%; }
+    .sp-moq i::after { right: -2px; }
+    .sp-sample { bottom: 16%; right: 4%; }
+    .sp-sample i::after { left: -2px; }
+
+    /* Bottom hero slim marquee strip */
+    .hero .ticker { position: relative; z-index: 4; flex-shrink: 0; height: 40px; }
+    .hero .ticker-group { font-size: 16px; }
+
+    /* Mobile hero: Headline -> Hoodie -> Full-width buttons (CTA visible above fold!) */
+    @media (max-width: 959px) {
+      .hero { min-height: 100svh; padding-top: 76px; }
+      .hero-wrap {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px 20px 18px;
+        align-content: start;
+      }
+      .hero-copy { display: contents; }
+      .hero-copy-top { order: 1; text-align: left; }
+      .hero h1 { font-size: clamp(3.3rem, 14.5vw, 5.2rem); margin-bottom: 8px; line-height: 0.86; }
+      .hero-sub { font-size: 0.92rem; line-height: 1.45; max-width: none; }
+      .hero-stage {
+        order: 2;
+        margin: -6px auto 0;
+        min-height: 0;
+        width: 100%;
+        max-width: 310px;
+      }
+      .hero-garment { aspect-ratio: 1 / 0.9; }
+      .hero-bg-word {
+        top: 38%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        font-size: 32vw;
+      }
+      .hero-btns { order: 3; margin-top: 6px; gap: 8px; }
+      .hero-btns .btn { width: 100%; height: 48px; }
+      .hero-meta { order: 4; margin-top: 14px; padding-top: 12px; gap: 10px 16px; }
+      .hero-trust { font-size: 12px; gap: 6px 14px; }
+      .hw-orb { width: 46px; height: 46px; }
+      .sp-gsm { top: 8%; right: -6%; }
+      .sp-moq { bottom: 14%; left: -4%; top: auto; }
+      .sp-sample { display: none; }
+      .spec-pin i { width: 22px; }
+      .spec-pin span { font-size: 9px; padding: 4px 7px; }
     }
 
     /* MARQUEE */
@@ -1133,7 +1334,8 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .preloader, .img-cursor { display: none !important; }
-      .hero h1 .ln, .hero-media img, .ticker-track { animation: none !important; transform: none !important; opacity: 1 !important; }
+      .hero h1 .ln, .hero-sub, .hero-btns, .hero-meta, .hero-garment, .hero-cutout, .ticker-track { animation: none !important; transform: none !important; opacity: 1 !important; }
+      .hero-cutout:not(.is-active) { opacity: 0 !important; }
       .reveal, .reveal.will-anim { opacity: 1 !important; transform: none !important; }
     }
   </style>
@@ -1181,58 +1383,77 @@
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero" aria-label="Hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">Sialkot, Pakistan &middot; Private Label</span>
-          <h1>
-            <span class="line-mask"><span class="ln">Your <span class="olive">brand.</span></span></span>
-            <span class="line-mask"><span class="ln">Our factory.</span></span>
-          </h1>
-          <p class="hero-sub">Heavyweight streetwear cut &amp; sewn under your label from 30 pieces per design — built for overseas brands and team buyers.</p>
+    <section class="hero" id="hero" aria-label="Hero">
+      <div class="hero-wrap">
+        <span class="hero-bg-word" id="heroBgWord" aria-hidden="true">SIALKOT</span>
+        <div class="hero-copy" id="heroCopy">
+          <div class="hero-copy-top">
+            <span class="eyebrow">Sialkot, Pakistan &middot; Private Label</span>
+            <h1>
+              <span class="line-mask"><span class="ln">Your <span class="olive">brand.</span></span></span>
+              <span class="line-mask"><span class="ln">Our factory.</span></span>
+            </h1>
+            <p class="hero-sub">Heavyweight streetwear cut &amp; sewn under your label from 30 pieces per design — built for overseas brands and team buyers.</p>
+          </div>
           <div class="hero-btns">
             <a href="#quote" class="btn btn-primary magnetic">Request a Quote <span class="arr" aria-hidden="true">&rarr;</span></a>
             <button type="button" class="btn btn-outline magnetic" data-meeting>Book a Meeting</button>
           </div>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <ul class="hero-trust">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Free quote in 24h</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>NDA available</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No tech pack needed</li>
-          </ul>
+          <div class="hero-meta">
+            <ul class="hero-trust">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Free quote in 24h</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>NDA available</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No tech pack needed</li>
+            </ul>
+            <a href="#workshop" class="hero-watch">
+              <span class="hw-orb" aria-hidden="true">
+                <video muted loop autoplay playsinline preload="metadata" poster="images/workshop/clip-6.jpg"><source src="images/workshop/clip-6.mp4" type="video/mp4"></video>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>
+              </span>
+              <span>Watch our factory</span>
+            </a>
+          </div>
         </div>
-        <div class="hero-media media-bg">
-          <img class="grade" src="images/showcase/studio/hoodies-06.webp" alt="Heavyweight custom hoodie manufactured by ETHAN Apparel Group" width="700" height="875" fetchpriority="high" decoding="async">
-          <span class="hero-tag">Low MOQ &middot; 30 PCS</span>
+        <div class="hero-stage" id="heroStage" aria-hidden="true">
+          <div class="hero-garment" id="heroGarment">
+            <img class="hero-cutout is-active" src="images/hero-cutouts/hero-hoodie-1.webp" alt="" width="490" height="440" fetchpriority="high" decoding="async">
+            <img class="hero-cutout" src="images/hero-cutouts/hero-hoodie-3.webp" alt="" width="306" height="331" loading="lazy" decoding="async">
+            <img class="hero-cutout" src="images/hero-cutouts/hero-hoodie-4.webp" alt="" width="494" height="458" loading="lazy" decoding="async">
+            <img class="hero-cutout" src="images/hero-cutouts/hero-hoodie-2.webp" alt="" width="496" height="568" loading="lazy" decoding="async">
+            <div class="hero-shadow"></div>
+          </div>
+          <div class="spec-pin sp-gsm"><i></i><span>240–500+ GSM</span></div>
+          <div class="spec-pin sp-moq"><span>MOQ 30 PCS</span><i></i></div>
+          <div class="spec-pin sp-sample"><i></i><span>7–10 Day Samples</span></div>
+        </div>
+      </div>
+
+      <!-- Bottom moving strip -->
+      <div class="ticker" role="region" aria-label="Company highlights">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>EST. 2015</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+            <span>DHL &amp; FEDEX</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+            <span>NDA</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+            <span>PRIVATE LABEL</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+            <span>EST. 2015</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+            <span>DHL &amp; FEDEX</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+            <span>NDA</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+            <span>PRIVATE LABEL</span><span class="dot-sep" aria-hidden="true">&bull;</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>EST. 2015</span><span class="dot-sep">&bull;</span>
+            <span>DHL &amp; FEDEX</span><span class="dot-sep">&bull;</span>
+            <span>NDA</span><span class="dot-sep">&bull;</span>
+            <span>PRIVATE LABEL</span><span class="dot-sep">&bull;</span>
+            <span>EST. 2015</span><span class="dot-sep">&bull;</span>
+            <span>DHL &amp; FEDEX</span><span class="dot-sep">&bull;</span>
+            <span>NDA</span><span class="dot-sep">&bull;</span>
+            <span>PRIVATE LABEL</span><span class="dot-sep">&bull;</span>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- MARQUEE -->
-    <div class="ticker" role="region" aria-label="Company highlights">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span>EST. 2015</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-          <span>DHL &amp; FEDEX</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-          <span>NDA</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-          <span>PRIVATE LABEL</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-          <span>EST. 2015</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-          <span>DHL &amp; FEDEX</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-          <span>NDA</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-          <span>PRIVATE LABEL</span><span class="dot-sep" aria-hidden="true">&bull;</span>
-        </div>
-        <div class="ticker-group" aria-hidden="true">
-          <span>EST. 2015</span><span class="dot-sep">&bull;</span>
-          <span>DHL &amp; FEDEX</span><span class="dot-sep">&bull;</span>
-          <span>NDA</span><span class="dot-sep">&bull;</span>
-          <span>PRIVATE LABEL</span><span class="dot-sep">&bull;</span>
-          <span>EST. 2015</span><span class="dot-sep">&bull;</span>
-          <span>DHL &amp; FEDEX</span><span class="dot-sep">&bull;</span>
-          <span>NDA</span><span class="dot-sep">&bull;</span>
-          <span>PRIVATE LABEL</span><span class="dot-sep">&bull;</span>
-        </div>
-      </div>
-    </div>
 
     <!-- STATS (exact values in markup, count-up on scroll) -->
     <div class="stats" id="stats" aria-label="Production specs">
@@ -1935,9 +2156,48 @@
         }
       });
 
-      /* Desktop-only enhancements: custom image cursor + magnetic CTA buttons */
+      /* Hero hoodie cutout crossfade (every 4s) */
+      const heroCutouts = [...document.querySelectorAll(".hero-cutout")];
+      if (heroCutouts.length > 1 && !stillPref) {
+        let hIdx = 0;
+        setInterval(() => {
+          heroCutouts[hIdx].classList.remove("is-active");
+          hIdx = (hIdx + 1) % heroCutouts.length;
+          heroCutouts[hIdx].classList.add("is-active");
+        }, 4000);
+      }
+
+      /* Desktop-only enhancements: custom image cursor + magnetic CTA buttons + hero float/tilt */
       const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 960px)").matches;
       if (isDesktop && !stillPref) {
+        const heroEl = document.getElementById("hero");
+        const heroGarment = document.getElementById("heroGarment");
+        if (heroEl && heroGarment) {
+          let gx = 0, gy = 0, rx = 0, ry = 0, trx = 0, try_ = 0, tStart = performance.now();
+          const animateGarment = now => {
+            const floatY = Math.sin((now - tStart) * 0.0014) * 9;
+            rx += (trx - rx) * 0.08;
+            ry += (try_ - ry) * 0.08;
+            heroGarment.style.transform = `translate3d(${gx.toFixed(1)}px, ${(gy + floatY).toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            requestAnimationFrame(animateGarment);
+          };
+          setTimeout(() => {
+            heroGarment.style.animation = "none";
+            heroGarment.style.opacity = "1";
+            tStart = performance.now();
+            requestAnimationFrame(animateGarment);
+          }, 1260);
+          heroEl.addEventListener("pointermove", e => {
+            const r = heroEl.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            try_ = nx * 12;
+            trx = ny * -8;
+            gx = nx * 14;
+            gy = ny * 10;
+          });
+          heroEl.addEventListener("pointerleave", () => { try_ = 0; trx = 0; gx = 0; gy = 0; });
+        }
         const cursor = document.getElementById("imgCursor");
         let cx = -100, cy = -100, tx = -100, ty = -100, curOn = false;
         const loopCursor = () => {
@@ -2045,6 +2305,14 @@
                 }
               });
             });
+          }
+
+          /* Hero scroll parallax: headline, hoodie and SIALKOT word move at different speeds */
+          if (isDesktop) {
+            const pTrigger = { trigger: "#hero", start: "top top", end: "bottom top", scrub: 0.6 };
+            gsap.to("#heroCopy", { y: -46, ease: "none", scrollTrigger: pTrigger });
+            gsap.to("#heroStage", { y: -96, ease: "none", scrollTrigger: pTrigger });
+            gsap.to("#heroBgWord", { y: 68, ease: "none", scrollTrigger: pTrigger });
           }
 
           /* Fade-up section reveals (safe: refreshes immediately so nothing stays hidden on anchor jumps) */

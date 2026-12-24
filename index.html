@@ -669,39 +669,265 @@
       .cust-step .cs-img-mob img.pos-print { object-position: center 68%; }
     }
 
-    /* 5-STEP PROCESS with scroll-drawn timeline line */
-    .proc-wrap { position: relative; }
-    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; list-style: none; position: relative; }
-    .rail {
-      position: absolute; top: 23px; left: 24px; right: 24px; height: 2px;
-      background: var(--border); overflow: hidden; pointer-events: none;
+    /* 5-STEP PROCESS — Dark pinned showcase (desktop) / Vertical timeline cards (mobile & no-JS) */
+    #process {
+      position: relative;
+      background: var(--ink);
+      color: var(--bg);
+      overflow: hidden;
+      border-top: 1px solid rgba(244, 243, 239, 0.1);
+      border-bottom: 1px solid rgba(244, 243, 239, 0.1);
     }
-    .rail-fill {
+    #process::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='pg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pg)'/%3E%3C/svg%3E");
+    }
+    #process .wrap { position: relative; z-index: 2; }
+    #process .eyebrow { color: #A6AF9E; }
+    #process .eyebrow::before { background: #A6AF9E; }
+    #process h2 { color: var(--bg); }
+    .proc-sub { margin-top: 12px; color: rgba(244, 243, 239, 0.72); font-size: 0.98rem; max-width: 440px; }
+
+    /* Desktop pinned layout (enabled only with JS >= 960px & motion allowed) */
+    .proc-stage { display: none; }
+    .proc-mob { position: relative; padding-left: 34px; margin-top: 40px; }
+    .proc-mob-line {
+      position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px;
+      background: rgba(244, 243, 239, 0.16); overflow: hidden;
+    }
+    .proc-mob-fill {
       width: 100%; height: 100%; background: var(--accent);
-      transform-origin: left center; transform: scaleX(0); will-change: transform;
+      transform-origin: top center; transform: scaleY(1);
     }
-    .step { position: relative; z-index: 1; }
-    .step-num {
-      width: 48px; height: 48px; border-radius: var(--radius);
-      background: var(--bg); border: 1.5px solid var(--ink);
-      display: grid; place-items: center;
-      font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--ink);
-      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+    .proc-mob-list { display: grid; gap: 20px; list-style: none; }
+    .pm-card {
+      position: relative;
+      background: rgba(244, 243, 239, 0.04);
+      border: 1px solid rgba(244, 243, 239, 0.14);
+      border-radius: var(--radius);
+      overflow: hidden;
     }
-    .step.reached .step-num { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-    .step-time { display: inline-block; margin-top: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-    .step h3 { font-size: 1.6rem; margin: 6px 0 8px; }
-    .step p { font-size: 0.92rem; line-height: 1.55; color: var(--body); }
-    .proc-cta { text-align: center; margin-top: 44px; }
-    @media (max-width: 960px) {
-      .steps { grid-template-columns: 1fr; gap: 24px; }
-      .rail { top: 24px; bottom: 24px; left: 23px; right: auto; width: 2px; height: auto; }
-      .rail-fill { transform-origin: top center; transform: scaleY(0); }
-      .step { display: grid; grid-template-columns: 48px 1fr; gap: 2px 16px; align-items: start; }
-      .step-num { grid-row: span 3; }
-      .step-time { margin-top: 2px; }
-      .step h3 { margin: 2px 0 4px; }
-      .step p { grid-column: 2; }
+    .pm-card::before {
+      content: "";
+      position: absolute; left: -30px; top: 24px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(90, 99, 82, 0.28);
+    }
+    .pm-media { aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: #191919; }
+    .pm-media img, .pm-media video { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.86) contrast(1.06) sepia(0.06); }
+    .pm-body { padding: 20px; }
+    .pm-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .pm-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #A6AF9E; line-height: 1; }
+    .pm-time { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #A6AF9E; }
+    .pm-body h3 { color: var(--bg); font-size: 1.7rem; margin-bottom: 6px; }
+    .pm-body p { color: rgba(244, 243, 239, 0.74); font-size: 0.94rem; line-height: 1.55; }
+    .proc-mob-cta { margin-top: 28px; }
+
+    /* Typographic cards for steps 01 & 02 (no fake stock images) */
+    .typo-card {
+      width: 100%; height: 100%;
+      padding: 28px;
+      background:
+        linear-gradient(rgba(244, 243, 239, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 243, 239, 0.04) 1px, transparent 1px),
+        #161614;
+      background-size: 32px 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: var(--bg);
+    }
+    .tc-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #A6AF9E; padding-bottom: 14px; border-bottom: 1px solid rgba(244, 243, 239, 0.14);
+    }
+    .tc-mid strong {
+      display: block; font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 800; line-height: 0.92;
+      text-transform: uppercase; color: var(--bg); margin-bottom: 14px;
+    }
+    .tc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tc-tags span {
+      padding: 5px 10px; border: 1px solid rgba(244, 243, 239, 0.2); border-radius: var(--radius);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #DCDAD2;
+    }
+    .tc-rows { list-style: none; display: grid; gap: 10px; }
+    .tc-rows li {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid rgba(244, 243, 239, 0.12);
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .tc-rows li span { color: rgba(244, 243, 239, 0.65); }
+    .tc-rows li b { color: var(--bg); font-weight: 700; }
+    .tc-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-top: 14px; border-top: 1px solid rgba(244, 243, 239, 0.14);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #A6AF9E;
+    }
+
+    @media (min-width: 960px) {
+      .js.proc-pin-ok #process { padding: 0; }
+      .js.proc-pin-ok .proc-mob { display: none; }
+      .js.proc-pin-ok .proc-stage {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100vh;
+        padding: 92px 0 42px;
+      }
+    }
+    .proc-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 64px;
+      align-items: center;
+      flex: 1;
+    }
+    .proc-left { display: flex; flex-direction: column; gap: 18px; }
+    .proc-left h2 { font-size: clamp(2.4rem, 4.2vw, 3.8rem); line-height: 0.94; }
+
+    /* Giant odometer rolling step counter */
+    .proc-counter {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0 2px;
+    }
+    .proc-roller {
+      height: 1em;
+      overflow: hidden;
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 8.6vw, 7.8rem);
+      font-weight: 800;
+      line-height: 0.9;
+      color: var(--bg);
+    }
+    .proc-roller-track {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.55s var(--ease);
+      will-change: transform;
+    }
+    .proc-roller-track span { display: block; height: 1em; line-height: 0.9; }
+    .proc-of {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: rgba(244, 243, 239, 0.35);
+      padding-top: 0.4em;
+    }
+
+    /* Active text with line-by-line slide up */
+    .proc-copy { min-height: 132px; }
+    .proc-line-mask { overflow: hidden; }
+    .proc-line {
+      display: block;
+      transition: transform 0.48s var(--ease), opacity 0.4s ease;
+    }
+    .proc-copy.is-swap .proc-line { transform: translateY(100%); opacity: 0; }
+    .proc-time {
+      display: inline-block;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #A6AF9E; margin-bottom: 6px;
+    }
+    .proc-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 3.2vw, 2.9rem);
+      font-weight: 800; text-transform: uppercase; line-height: 0.95; color: var(--bg); margin-bottom: 10px;
+    }
+    .proc-desc { font-size: 1rem; line-height: 1.6; color: rgba(244, 243, 239, 0.78); max-width: 440px; }
+    .proc-action { margin-top: 4px; }
+
+    /* Right large media frame with clip-path wipe + zoom */
+    .proc-media-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      max-height: 500px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      background: #161614;
+    }
+    .proc-slide {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      clip-path: inset(100% 0 0 0);
+      opacity: 0;
+      transition: clip-path 0.7s var(--ease), opacity 0.45s ease;
+      pointer-events: none;
+    }
+    .proc-slide.is-prev { clip-path: inset(0 0 0 0); opacity: 1; z-index: 1; }
+    .proc-slide.is-active { clip-path: inset(0 0 0 0); opacity: 1; z-index: 2; }
+    .proc-slide img, .proc-slide video {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(0.86) contrast(1.06) sepia(0.06);
+      transform: scale(1.08);
+      transition: transform 0.85s var(--ease);
+    }
+    .proc-slide.is-active img, .proc-slide.is-active video { transform: scale(1); }
+    .proc-slide .typo-card { padding: 36px; transform: scale(1.03); transition: transform 0.75s var(--ease); }
+    .proc-slide.is-active .typo-card { transform: scale(1); }
+
+    /* Bottom progress line + 5 clickable steps */
+    .proc-bottom { margin-top: 34px; padding-top: 18px; }
+    .proc-bar {
+      position: relative;
+      height: 2px;
+      background: rgba(244, 243, 239, 0.16);
+      margin-bottom: 18px;
+    }
+    .proc-bar-fill {
+      position: absolute; inset: 0;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .proc-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .proc-tab {
+      background: transparent;
+      border: 0;
+      padding: 6px 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(244, 243, 239, 0.4);
+      transition: color 0.25s ease;
+    }
+    .proc-tab:hover { color: rgba(244, 243, 239, 0.85); }
+    .proc-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(244, 243, 239, 0.24);
+      transition: background 0.25s ease, box-shadow 0.35s ease, transform 0.25s ease;
+    }
+    .proc-tab.is-done { color: rgba(244, 243, 239, 0.82); }
+    .proc-tab.is-done .proc-dot { background: var(--accent); }
+    .proc-tab.is-active { color: var(--bg); }
+    .proc-tab.is-active .proc-dot {
+      background: #8F9B83;
+      transform: scale(1.2);
+      box-shadow: 0 0 0 5px rgba(90, 99, 82, 0.32), 0 0 18px rgba(143, 155, 131, 0.7);
+    }
+    .proc-tab small { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #A6AF9E; }
+    .proc-tab b {
+      display: block; font-family: var(--font-display); font-size: 1.08rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .proc-stage { display: none !important; }
+      .proc-mob { display: block !important; }
+      .proc-mob-fill { transform: scaleY(1) !important; }
     }
 
     /* WORKSHOP HORIZONTAL SCROLL GALLERY (pinned on desktop, native swipe on mobile) */
@@ -1225,53 +1451,125 @@
       </div>
     </section>
 
-    <!-- 5-STEP PROCESS -->
+    <!-- 5-STEP PROCESS (Dark pinned showcase on desktop / Vertical timeline cards on mobile & no-JS) -->
     <section class="pad" id="process">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <span class="eyebrow">How It Works</span>
-            <h2>Concept to doorstep in 5 steps</h2>
+      <!-- Desktop pinned stage -->
+      <div class="proc-stage" id="procStage">
+        <div class="wrap" style="display:flex;flex-direction:column;flex:1;justify-content:space-between">
+          <div class="proc-grid">
+            <div class="proc-left">
+              <div>
+                <span class="eyebrow">How It Works</span>
+                <h2>Concept to doorstep in 5 steps</h2>
+                <p class="proc-sub">Scroll down to trace every milestone from your first sketch to tracked DHL &amp; FedEx delivery.</p>
+              </div>
+              <div class="proc-counter" aria-hidden="true">
+                <div class="proc-roller">
+                  <div class="proc-roller-track" id="procRoller">
+                    <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+                  </div>
+                </div>
+                <span class="proc-of">/ 05</span>
+              </div>
+              <div class="proc-copy" id="procCopy">
+                <div class="proc-line-mask"><span class="proc-line proc-time" id="procTime">Day 0</span></div>
+                <div class="proc-line-mask"><h3 class="proc-line proc-title" id="procTitle">Send Design</h3></div>
+                <div class="proc-line-mask"><p class="proc-line proc-desc" id="procDesc">Upload a tech pack, mockup or sketch. No tech pack required.</p></div>
+              </div>
+              <div class="proc-action">
+                <a href="#quote" class="btn btn-primary magnetic">Start Step 1 <span class="arr" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+            <div class="proc-media-frame" id="procMedia" aria-hidden="true">
+              <div class="proc-slide is-active" data-ps="0">
+                <div class="typo-card">
+                  <div class="tc-top"><span>Step 01 &middot; Intake</span><span>Day 0</span></div>
+                  <div class="tc-mid">
+                    <strong>Send your<br>design</strong>
+                    <div class="tc-tags"><span>Tech Pack</span><span>Mockup</span><span>Reference Photo</span><span>Sketch</span></div>
+                  </div>
+                  <div class="tc-foot"><span>PDF &middot; AI &middot; PSD &middot; PNG &middot; ZIP</span><span>No tech pack needed</span></div>
+                </div>
+              </div>
+              <div class="proc-slide" data-ps="1">
+                <div class="typo-card">
+                  <div class="tc-top"><span>Step 02 &middot; Quotation</span><span>Within 24h</span></div>
+                  <ul class="tc-rows">
+                    <li><span>Minimum Order</span><b>30 pcs / design</b></li>
+                    <li><span>Fabric Weights</span><b>240–500+ GSM</b></li>
+                    <li><span>Sample Cost</span><b>Itemized in quote</b></li>
+                    <li><span>Delivery Schedule</span><b>Confirmed upfront</b></li>
+                  </ul>
+                  <div class="tc-foot"><span>Email or WhatsApp</span><span>Free Quote &middot; NDA</span></div>
+                </div>
+              </div>
+              <div class="proc-slide" data-ps="2">
+                <img src="images/cust-construction.jpg" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="proc-slide" data-ps="3">
+                <video muted loop playsinline preload="none" poster="images/workshop/clip-6.jpg"><source src="images/workshop/clip-6.mp4" type="video/mp4"></video>
+              </div>
+              <div class="proc-slide" data-ps="4">
+                <video muted loop playsinline preload="none" poster="images/workshop/clip-4.jpg"><source src="images/workshop/clip-4.mp4" type="video/mp4"></video>
+              </div>
+            </div>
           </div>
-          <p>Scroll down to trace every milestone from your first sketch to tracked DHL &amp; FedEx delivery.</p>
+
+          <div class="proc-bottom">
+            <div class="proc-bar" aria-hidden="true"><div class="proc-bar-fill" id="procBarFill"></div></div>
+            <div class="proc-nav" role="tablist" aria-label="Process steps">
+              <button type="button" class="proc-tab is-active" data-goto="0"><span class="proc-dot"></span><span><small>01</small><b>Send Design</b></span></button>
+              <button type="button" class="proc-tab" data-goto="1"><span class="proc-dot"></span><span><small>02</small><b>Free Quote</b></span></button>
+              <button type="button" class="proc-tab" data-goto="2"><span class="proc-dot"></span><span><small>03</small><b>Approve Sample</b></span></button>
+              <button type="button" class="proc-tab" data-goto="3"><span class="proc-dot"></span><span><small>04</small><b>Bulk Production</b></span></button>
+              <button type="button" class="proc-tab" data-goto="4"><span class="proc-dot"></span><span><small>05</small><b>Delivered</b></span></button>
+            </div>
+          </div>
         </div>
-        <div class="proc-wrap" id="procWrap">
-          <div class="rail" aria-hidden="true"><div class="rail-fill" id="railFill"></div></div>
-          <ol class="steps" id="steps">
-            <li class="step reached">
-              <div class="step-num">01</div>
-              <span class="step-time">Day 0</span>
-              <h3>Send Design</h3>
-              <p>Upload a tech pack, mockup or sketch. No tech pack required.</p>
+      </div>
+
+      <!-- Mobile / reduced-motion / no-JS vertical timeline (always visible without JS) -->
+      <div class="wrap proc-mob" id="procMob">
+        <span class="eyebrow">How It Works</span>
+        <h2>Concept to doorstep in 5 steps</h2>
+        <p class="proc-sub">Scroll down to trace every milestone from your first sketch to tracked DHL &amp; FedEx delivery.</p>
+        <div style="position:relative;margin-top:32px">
+          <div class="proc-mob-line" aria-hidden="true"><div class="proc-mob-fill" id="procMobFill"></div></div>
+          <ol class="proc-mob-list">
+            <li class="pm-card">
+              <div class="pm-media">
+                <div class="typo-card" style="padding:20px">
+                  <div class="tc-top"><span>Intake</span><span>Day 0</span></div>
+                  <div class="tc-mid"><strong style="font-size:2rem;margin-bottom:10px">Send your design</strong><div class="tc-tags"><span>Tech Pack</span><span>Mockup</span><span>Sketch</span></div></div>
+                </div>
+              </div>
+              <div class="pm-body"><div class="pm-meta"><span class="pm-num">01</span><span class="pm-time">Day 0</span></div><h3>Send Design</h3><p>Upload a tech pack, mockup or sketch. No tech pack required.</p></div>
             </li>
-            <li class="step">
-              <div class="step-num">02</div>
-              <span class="step-time">Within 24h</span>
-              <h3>Free Quote</h3>
-              <p>Itemized pricing, GSM options, sample cost and delivery schedule.</p>
+            <li class="pm-card">
+              <div class="pm-media">
+                <div class="typo-card" style="padding:20px">
+                  <div class="tc-top"><span>Quotation</span><span>Within 24h</span></div>
+                  <ul class="tc-rows" style="gap:6px"><li><span>MOQ</span><b>30 pcs / design</b></li><li><span>Weights</span><b>240–500+ GSM</b></li><li><span>Quote</span><b>Itemized &amp; free</b></li></ul>
+                </div>
+              </div>
+              <div class="pm-body"><div class="pm-meta"><span class="pm-num">02</span><span class="pm-time">Within 24h</span></div><h3>Free Quote</h3><p>Itemized pricing, GSM options, sample cost and delivery schedule.</p></div>
             </li>
-            <li class="step">
-              <div class="step-num">03</div>
-              <span class="step-time">7–10 Days</span>
-              <h3>Approve Sample</h3>
-              <p>Custom sample cut, finished and shipped for fit sign-off.</p>
+            <li class="pm-card">
+              <div class="pm-media"><img src="images/cust-construction.jpg" alt="Custom garment sample construction" loading="lazy" decoding="async"></div>
+              <div class="pm-body"><div class="pm-meta"><span class="pm-num">03</span><span class="pm-time">7–10 Days</span></div><h3>Approve Sample</h3><p>Custom sample cut, finished and shipped for fit sign-off.</p></div>
             </li>
-            <li class="step">
-              <div class="step-num">04</div>
-              <span class="step-time">7–14 Days</span>
-              <h3>Bulk Production</h3>
-              <p>Manufactured to your approved sample with QC photo updates.</p>
+            <li class="pm-card">
+              <div class="pm-media"><video muted loop playsinline preload="none" poster="images/workshop/clip-6.jpg" aria-label="Bulk stitching floor in Sialkot"><source src="images/workshop/clip-6.mp4" type="video/mp4"></video></div>
+              <div class="pm-body"><div class="pm-meta"><span class="pm-num">04</span><span class="pm-time">7–14 Days</span></div><h3>Bulk Production</h3><p>Manufactured to your approved sample with QC photo updates.</p></div>
             </li>
-            <li class="step">
-              <div class="step-num">05</div>
-              <span class="step-time">Worldwide</span>
-              <h3>Delivered</h3>
-              <p>Branded, packed and shipped door-to-door by DHL or FedEx.</p>
+            <li class="pm-card">
+              <div class="pm-media"><video muted loop playsinline preload="none" poster="images/workshop/clip-4.jpg" aria-label="Boxed and ready to ship worldwide"><source src="images/workshop/clip-4.mp4" type="video/mp4"></video></div>
+              <div class="pm-body"><div class="pm-meta"><span class="pm-num">05</span><span class="pm-time">Worldwide</span></div><h3>Delivered</h3><p>Branded, packed and shipped door-to-door by DHL or FedEx.</p></div>
             </li>
           </ol>
         </div>
-        <div class="proc-cta">
-          <a href="#quote" class="btn btn-primary magnetic">Start Step 1 <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <div class="proc-mob-cta">
+          <a href="#quote" class="btn btn-primary magnetic" style="width:100%">Start Step 1 <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -1664,36 +1962,86 @@
         });
       }
 
-      /* Native fallback for process rail if GSAP fails */
-      const procWrap = document.getElementById("procWrap");
-      const railFill = document.getElementById("railFill");
-      const stepItems = [...document.querySelectorAll("#steps .step")];
-      const syncSteps = p => {
-        const vert = window.matchMedia("(max-width: 960px)").matches;
-        railFill.style.transform = vert ? `scaleY(${p})` : `scaleX(${p})`;
-        const count = p >= 0.9 ? stepItems.length : Math.max(1, Math.ceil(p * stepItems.length));
-        stepItems.forEach((s, i) => s.classList.toggle("reached", i < count));
+      /* Process 5-step data & controller */
+      const procSteps = [
+        { time: "Day 0", title: "Send Design", desc: "Upload a tech pack, mockup or sketch. No tech pack required." },
+        { time: "Within 24h", title: "Free Quote", desc: "Itemized pricing, GSM options, sample cost and delivery schedule." },
+        { time: "7–10 Days", title: "Approve Sample", desc: "Custom sample cut, finished and shipped for fit sign-off." },
+        { time: "7–14 Days", title: "Bulk Production", desc: "Manufactured to your approved sample with QC photo updates." },
+        { time: "Worldwide", title: "Delivered", desc: "Branded, packed and shipped door-to-door by DHL or FedEx." }
+      ];
+      const procRoller = document.getElementById("procRoller");
+      const procCopy = document.getElementById("procCopy");
+      const procTime = document.getElementById("procTime");
+      const procTitle = document.getElementById("procTitle");
+      const procDesc = document.getElementById("procDesc");
+      const procSlides = [...document.querySelectorAll(".proc-slide")];
+      const procTabs = [...document.querySelectorAll(".proc-tab")];
+      const procBarFill = document.getElementById("procBarFill");
+      const procMobFill = document.getElementById("procMobFill");
+      let procIdx = 0, procTextTimer = null;
+
+      const setProcStep = idx => {
+        if (idx === procIdx) return;
+        const prev = procIdx;
+        procIdx = idx;
+        if (procRoller) procRoller.style.transform = `translateY(${-idx * 100}%)`;
+        procSlides.forEach((sl, i) => {
+          sl.classList.toggle("is-prev", i === prev && i !== idx);
+          sl.classList.toggle("is-active", i === idx);
+          const v = sl.querySelector("video");
+          if (v) {
+            if (i === idx && !stillPref) v.play().catch(() => {});
+            else v.pause();
+          }
+        });
+        procTabs.forEach((t, i) => {
+          t.classList.toggle("is-done", i < idx);
+          t.classList.toggle("is-active", i === idx);
+        });
+        if (procCopy) {
+          clearTimeout(procTextTimer);
+          procCopy.classList.add("is-swap");
+          procTextTimer = setTimeout(() => {
+            const s = procSteps[idx];
+            if (procTime) procTime.textContent = s.time;
+            if (procTitle) procTitle.textContent = s.title;
+            if (procDesc) procDesc.textContent = s.desc;
+            procCopy.classList.remove("is-swap");
+          }, stillPref ? 0 : 180);
+        }
       };
+
+      /* Boot mobile videos lazily only while visible */
+      const pmVids = document.querySelectorAll("#procMob video");
+      if (pmVids.length && !stillPref && "IntersectionObserver" in window) {
+        const pmIO = new IntersectionObserver(entries => entries.forEach(en => {
+          if (en.isIntersecting) en.target.play().catch(() => {});
+          else en.target.pause();
+        }), { threshold: 0.3 });
+        pmVids.forEach(v => pmIO.observe(v));
+      }
 
       /* Boot GSAP + ScrollTrigger + Lenis (after defer scripts load) */
       window.addEventListener("load", () => {
-        if (stillPref) { syncSteps(1); return; }
+        if (stillPref) return;
 
+        let activeLenis = null;
         if (window.gsap && window.ScrollTrigger) {
           gsap.registerPlugin(ScrollTrigger);
 
           /* Smooth scroll via Lenis on desktop only (no scroll hijacking on phones) */
           if (isDesktop && window.Lenis) {
-            const lenis = new Lenis({ duration: 1.05, smoothWheel: true, lerp: 0.09 });
-            lenis.on("scroll", ScrollTrigger.update);
-            gsap.ticker.add(t => lenis.raf(t * 1000));
+            activeLenis = new Lenis({ duration: 1.05, smoothWheel: true, lerp: 0.09 });
+            activeLenis.on("scroll", ScrollTrigger.update);
+            gsap.ticker.add(t => activeLenis.raf(t * 1000));
             gsap.ticker.lagSmoothing(0);
             document.querySelectorAll('a[href^="#"]').forEach(a => {
               a.addEventListener("click", e => {
                 const id = a.getAttribute("href");
                 if (id.length > 1) {
                   const target = document.querySelector(id);
-                  if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -74 }); }
+                  if (target) { e.preventDefault(); activeLenis.scrollTo(target, { offset: -74 }); }
                 }
               });
             });
@@ -1725,14 +2073,34 @@
             });
           });
 
-          /* 5-step process timeline draw on scroll */
-          ScrollTrigger.create({
-            trigger: procWrap,
-            start: "top 80%",
-            end: "bottom 55%",
-            scrub: 0.4,
-            onUpdate: self => syncSteps(self.progress)
-          });
+          /* 5-step process: desktop pinned showcase / mobile vertical timeline draw */
+          if (window.matchMedia("(min-width: 960px)").matches) {
+            document.documentElement.classList.add("proc-pin-ok");
+            const procST = ScrollTrigger.create({
+              trigger: "#process",
+              start: "top top",
+              end: "+=320%",
+              pin: true,
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+              onUpdate: self => {
+                const p = self.progress;
+                if (procBarFill) procBarFill.style.transform = `scaleX(${p})`;
+                const idx = Math.min(4, Math.floor(p * 5));
+                setProcStep(idx);
+              }
+            });
+            procTabs.forEach((btn, i) => btn.addEventListener("click", () => {
+              const targetY = procST.start + (procST.end - procST.start) * ((i + 0.1) / 5);
+              if (activeLenis) activeLenis.scrollTo(targetY, { duration: 0.7 });
+              else window.scrollTo({ top: targetY, behavior: "smooth" });
+            }));
+          } else if (procMobFill) {
+            gsap.fromTo(procMobFill, { scaleY: 0 }, {
+              scaleY: 1, ease: "none",
+              scrollTrigger: { trigger: "#procMob", start: "top 75%", end: "bottom 65%", scrub: 0.4 }
+            });
+          }
 
           /* Workshop pinned horizontal scroll gallery on desktop only */
           if (window.matchMedia("(min-width: 960px)").matches) {
@@ -1752,15 +2120,16 @@
               });
             }
           }
-        } else {
-          /* Native scroll fallback for process rail if CDN blocked */
-          const nativeRail = () => {
-            const r = procWrap.getBoundingClientRect();
+        } else if (procMobFill) {
+          /* Native fallback if GSAP CDN blocked */
+          const nativeMob = () => {
+            const r = document.getElementById("procMob").getBoundingClientRect();
             const vh = window.innerHeight || 800;
-            syncSteps(Math.max(0, Math.min(1, (vh * 0.82 - r.top) / Math.max(r.height + vh * 0.12, 1))));
+            const p = Math.max(0, Math.min(1, (vh * 0.8 - r.top) / Math.max(r.height, 1)));
+            procMobFill.style.transform = `scaleY(${p})`;
           };
-          nativeRail();
-          window.addEventListener("scroll", nativeRail, { passive: true });
+          nativeMob();
+          window.addEventListener("scroll", nativeMob, { passive: true });
         }
       });
     })();

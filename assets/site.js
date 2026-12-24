@@ -1,14 +1,14 @@
-// Shared across all pages: brand config, lead delivery, Instagram hydration, workshop clips, header scroll & meeting dialog.
+// Shared across all pages: brand config, lead delivery, Instagram/email hydration, workshop clips, header scroll & meeting dialog.
 (function () {
   const PO = window.PO = window.ETHAN = {
     brand: "ETHAN Apparel Group",
     instagramHandle: "@ethanapparelgroup",
     instagramUrl: "https://www.instagram.com/ethanapparelgroup/",
-    email: "perfectoutfitintl@gmail.com",
+    email: "ethanapparelgroup@gmail.com",
     whatsapp: "923246574840",          // international format, digits only
     whatsappDisplay: "+92 324 6574840",
-    // FormSubmit relays form posts to the inbox above. Kept intact for existing lead delivery.
-    formEndpoint: "https://formsubmit.co/ajax/perfectoutfitintl@gmail.com"
+    // FormSubmit relays form posts to the inbox above. First submission to a new inbox triggers a one-time activation email.
+    formEndpoint: "https://formsubmit.co/ajax/ethanapparelgroup@gmail.com"
   };
 
   PO.waLink = text => "https://wa.me/" + PO.whatsapp + "?text=" + encodeURIComponent(text);
@@ -37,7 +37,7 @@
       .then(j => String(j.success) === "true")
       .catch(() => false);
 
-  /* ---------- Hydrate Instagram links from the single config constant ---------- */
+  /* ---------- Hydrate Instagram & email links from single config constants ---------- */
   document.querySelectorAll(".js-ig").forEach(a => {
     a.href = PO.instagramUrl;
     a.target = "_blank";
@@ -46,16 +46,20 @@
     else if (a.dataset.igLabel === "handle") a.textContent = PO.instagramHandle;
   });
 
-  /* ---------- Header scroll state (transparent over hero -> solid #0A0A0A) ---------- */
+  document.querySelectorAll(".js-email").forEach(a => {
+    a.href = "mailto:" + PO.email;
+    if (!a.dataset.keepText) a.textContent = PO.email;
+  });
+
+  /* ---------- Header scroll state ---------- */
   const siteHeader = document.querySelector("header.site");
   if (siteHeader) {
-    const syncHeader = () => siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+    const syncHeader = () => siteHeader.classList.toggle("scrolled", window.scrollY > 24);
     syncHeader();
     window.addEventListener("scroll", syncHeader, { passive: true });
   }
 
   /* ---------- Workshop videos ---------- */
-  // Muted clips load lazily; clear play button always shown for tactile factory-film feel.
   const clips = document.querySelectorAll(".wk");
   if (clips.length) {
     const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>';

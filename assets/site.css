@@ -1,17 +1,22 @@
-/* Shared across all pages — ETHAN Apparel Group tokens, marquee ticker, meeting dialog, workshop film cards & mobile CTA bar. */
-
-/* Warm full-color editorial grade applied uniformly across product and workshop photography */
-.warm-media {
-  filter: saturate(1.06) contrast(1.04) sepia(0.06);
+/* Global 60-30-10 theme tokens & shared components — ETHAN Apparel Group */
+:root {
+  --bg: #F4F3EF;
+  --surface: #EAE8E1;
+  --ink: #1A1A1A;
+  --body: #333333;
+  --accent: #5A6352;
+  --accent-text: #FFFFFF;
+  --border: rgba(26, 26, 26, 0.15);
+  --radius: 2px;
 }
 
-/* Marquee ticker */
+/* Marquee ticker — charcoal strip with off-white text + hairline border */
 .ticker {
   position: relative;
   z-index: 60;
   overflow: hidden;
-  background: #0A0A0A;
-  border-bottom: 1px solid #262626;
+  background: var(--ink);
+  border-bottom: 1px solid var(--border);
   height: 36px;
   display: flex;
   align-items: center;
@@ -32,14 +37,14 @@
   gap: 28px;
   padding-right: 28px;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--bg);
 }
 .ticker-group .dot-sep {
-  color: #FFD400;
+  color: #9DA695;
   font-weight: 700;
 }
 @keyframes tickerScroll {
@@ -47,121 +52,127 @@
   to { transform: translateX(-50%); }
 }
 
-/* Book a meeting dialog */
+/* Book a meeting dialog (light surface matching 60-30-10 palette) */
 dialog.meet {
   width: min(520px, calc(100% - 24px));
   max-height: calc(100% - 24px);
   margin: auto;
   padding: 0;
-  border: 1px solid #262626;
-  border-top: 3px solid #FFD400;
-  background: #0A0A0A;
-  color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
 }
-dialog.meet::backdrop { background: rgba(0, 0, 0, 0.82); }
-dialog.meet[open] { animation: meetIn 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes meetIn { from { opacity: 0; transform: translateY(16px); } }
+dialog.meet::backdrop { background: rgba(26, 26, 26, 0.65); }
+dialog.meet[open] { animation: meetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes meetIn { from { opacity: 0; transform: translateY(14px); } }
 .meet-form { position: relative; padding: 32px 28px 26px; }
 .meet-x {
-  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+  position: absolute; top: 14px; right: 14px; width: 38px; height: 38px;
   display: grid; place-items: center;
-  background: #161616; border: 1px solid #262626; color: #FFFFFF;
-  cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--ink); cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
 }
-.meet-x:hover { border-color: #FFD400; color: #FFD400; }
+.meet-x:hover { border-color: var(--accent); color: var(--accent); }
 .meet-x svg { width: 18px; height: 18px; }
 .meet-eyebrow {
-  font-size: 12px; font-weight: 700; letter-spacing: 0.2em;
-  text-transform: uppercase; color: #FFD400;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent);
 }
 .meet h3 {
-  font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase;
-  font-size: 2rem; line-height: 1.02; margin-top: 8px;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 800; letter-spacing: -0.02em;
+  font-size: 1.7rem; line-height: 1.1; margin-top: 8px; color: var(--ink);
 }
-.meet h3 span { color: #FFD400; }
-.meet-sub { color: #A3A3A3; font-size: 0.95rem; margin-top: 8px; line-height: 1.5; }
+.meet h3 span { color: var(--accent); }
+.meet-sub { color: var(--body); font-size: 0.94rem; margin-top: 8px; line-height: 1.5; }
 .meet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
 .meet-grid label {
   display: flex; flex-direction: column; gap: 6px;
   font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; color: #A3A3A3;
+  text-transform: uppercase; color: var(--ink);
 }
 .meet-grid .meet-full { grid-column: 1 / -1; }
 .meet-grid input, .meet-grid select {
-  background: #161616; color: #FFFFFF; border: 1px solid #262626; border-radius: 0;
-  padding: 12px 14px; font: inherit; font-size: 0.95rem; letter-spacing: normal;
-  text-transform: none; color-scheme: dark; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #FFFFFF; color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; font: inherit; font-size: 0.94rem; letter-spacing: normal;
+  text-transform: none; color-scheme: light; transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .meet-grid select {
   appearance: none;
   padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FFD400' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   cursor: pointer;
 }
 .meet-grid input:focus, .meet-grid select:focus {
-  border-color: #FFD400; outline: none; box-shadow: 0 0 0 3px rgba(255, 212, 0, 0.2);
+  border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(90, 99, 82, 0.2);
 }
 dialog.meet .meet-go {
-  width: 100%; margin-top: 20px; background: #FFD400; border-color: #FFD400; color: #0A0A0A;
+  width: 100%; margin-top: 20px; background: var(--accent); border-color: var(--accent); color: var(--accent-text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border-radius: var(--radius); cursor: pointer; border: 1.5px solid var(--accent);
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 dialog.meet .meet-go:hover { filter: brightness(1.08); transform: translateY(-2px); }
-.meet-go svg { width: 18px; height: 18px; }
-.meet-msg { margin-top: 12px; font-size: 0.875rem; color: #FFD400; min-height: 1.2em; }
-.meet-note { font-size: 0.8rem; color: #A3A3A3; margin-top: 4px; }
+.meet-go svg { width: 17px; height: 17px; }
+.meet-msg { margin-top: 12px; font-size: 0.875rem; color: var(--accent); font-weight: 600; min-height: 1.2em; }
+.meet-note { font-size: 0.8rem; color: var(--body); margin-top: 4px; }
 @media (max-width: 480px) {
   .meet-grid { grid-template-columns: 1fr; }
   .meet-form { padding: 28px 18px 22px; }
 }
 
-/* Workshop videos — factory film frames with always-visible play buttons */
-.wk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+/* Workshop video cards — clean framed factory clips */
+.wk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
 .wk {
   position: relative; overflow: hidden; aspect-ratio: 9 / 16;
-  border: 1px solid #262626; background: #161616; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
 }
 .wk:hover {
-  border-color: rgba(255, 212, 0, 0.45);
+  border-color: var(--accent);
   transform: translateY(-4px);
 }
 .wk video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  filter: saturate(1.06) contrast(1.04) sepia(0.06);
   transition: transform 0.6s ease;
 }
 .wk:hover video { transform: scale(1.05); }
 .wk::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(0deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.15) 45%, rgba(10, 10, 10, 0.25) 100%);
+  background: linear-gradient(0deg, rgba(26, 26, 26, 0.86) 0%, rgba(26, 26, 26, 0.08) 44%, rgba(26, 26, 26, 0.14) 100%);
 }
 .wk-meta {
-  position: absolute; top: 14px; left: 14px; z-index: 2;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-  color: #FFFFFF; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 4px 8px;
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--bg); background: rgba(26, 26, 26, 0.78);
+  padding: 4px 8px; border-radius: var(--radius);
 }
 .wk figcaption {
   position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2;
-  font-family: "Anton", Impact, sans-serif; font-size: 1.35rem; line-height: 1.05;
-  text-transform: uppercase; color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-weight: 700;
+  font-size: 1.05rem; line-height: 1.25; color: #FFFFFF;
 }
 .wk figcaption small {
-  display: block; font-family: "Inter", sans-serif; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.2em; color: #FFD400; margin-bottom: 4px;
+  display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #DCE0D8; margin-bottom: 4px;
 }
 .wk-play {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
-  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(10, 10, 10, 0.78); border: 1.5px solid #FFD400; color: #FFD400;
-  opacity: 1; transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); border: 1.5px solid #FFFFFF; color: #FFFFFF;
+  opacity: 1; transition: transform 0.25s ease, background 0.25s ease, opacity 0.25s ease;
 }
-.wk:hover .wk-play { background: #FFD400; color: #0A0A0A; transform: translate(-50%, -50%) scale(1.08); }
-.wk.is-playing .wk-play { opacity: 0.45; }
+.wk:hover .wk-play { background: var(--ink); transform: translate(-50%, -50%) scale(1.07); }
+.wk.is-playing .wk-play { opacity: 0.4; }
 .wk.is-playing:hover .wk-play { opacity: 1; }
-.wk-play svg { width: 20px; height: 20px; }
-.wk-note { margin-top: 18px; font-size: 0.9rem; color: #A3A3A3; }
+.wk-play svg { width: 18px; height: 18px; }
+.wk-note { margin-top: 18px; font-size: 0.9rem; color: var(--body); }
 
 @media (max-width: 900px) {
   .wk-grid {
@@ -174,29 +185,27 @@ dialog.meet .meet-go:hover { filter: brightness(1.08); transform: translateY(-2p
   .wk-grid { grid-auto-columns: 78%; }
 }
 
-/* Sticky mobile CTA bar (never overlaps content/form submit thanks to body bottom padding) */
-.mobile-cta {
-  display: none;
-}
+/* Sticky mobile CTA bar */
+.mobile-cta { display: none; }
 @media (max-width: 767px) {
   body.has-mobile-cta { padding-bottom: 72px; }
   .mobile-cta {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: rgba(10, 10, 10, 0.96);
-    border-top: 1px solid #262626;
+    background: rgba(244, 243, 239, 0.97);
+    border-top: 1px solid var(--border);
     backdrop-filter: blur(10px);
   }
   .mobile-cta a {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 46px; padding: 10px 12px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    min-height: 44px; padding: 10px 12px; border-radius: var(--radius);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     text-decoration: none;
   }
-  .mobile-cta .mc-quote { background: #FFD400; color: #0A0A0A; }
-  .mobile-cta .mc-wa { background: #161616; color: #FFFFFF; border: 1px solid #262626; }
-  .mobile-cta svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .mobile-cta .mc-quote { background: var(--accent); color: var(--accent-text); }
+  .mobile-cta .mc-wa { background: var(--ink); color: var(--bg); }
+  .mobile-cta svg { width: 15px; height: 15px; flex-shrink: 0; }
   .wa-desktop { display: none !important; }
 }
 

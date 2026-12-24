@@ -1002,6 +1002,7 @@
       transition: opacity 0.5s var(--ease), transform 0.7s var(--ease);
     }
     .cust-stage img.pos-print { object-position: center 68%; }
+    .cust-stage img.wash-contain { object-fit: contain; padding: 28px; mix-blend-mode: multiply; filter: none; }
     .cust-stage img.is-active { opacity: 1; transform: scale(1); z-index: 2; }
     .cust-caption {
       position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3;
@@ -1020,6 +1021,7 @@
       }
       .cust-step .cs-img-mob img { width: 100%; height: 100%; object-fit: cover; }
       .cust-step .cs-img-mob img.pos-print { object-position: center 68%; }
+      .cust-step .cs-img-mob img.wash-contain { object-fit: contain; padding: 16px; mix-blend-mode: multiply; filter: none; }
     }
 
     /* 5-STEP PROCESS — Dark pinned showcase (desktop) / Vertical timeline cards (mobile & no-JS) */
@@ -1797,14 +1799,14 @@
               <div class="chips"><span>3D Puff</span><span>High-Density Screen</span><span>Sublimation</span><span>DTG</span></div>
             </article>
             <article class="cust-step" data-tech="1">
-              <div class="cs-img-mob media-bg"><img class="grade" src="images/showcase/studio/varsity-jackets-01.webp" alt="In-house embroidery and chenille varsity patch work" loading="lazy" decoding="async"></div>
+              <div class="cs-img-mob media-bg"><img class="grade" src="images/cust-embroidery.jpg" alt="Close-up embroidery machine stitching on heavyweight fleece" loading="lazy" decoding="async"></div>
               <span class="kicker">02 &middot; Technique</span>
               <h3>Embroidery</h3>
               <p>High-density chest marks, raised puff lettering and chenille varsity patches stitched in-house with tight stitch counts.</p>
               <div class="chips"><span>Flat</span><span>3D Puff</span><span>Chenille</span><span>Towel Patches</span></div>
             </article>
             <article class="cust-step" data-tech="2">
-              <div class="cs-img-mob media-bg"><img class="grade" src="images/cust-washes.jpg" alt="Acid wash and vintage garment finishes" loading="lazy" decoding="async"></div>
+              <div class="cs-img-mob media-bg"><img class="wash-contain" src="images/cust-washes.jpg" alt="Acid wash heavyweight blank hoodie finish" loading="lazy" decoding="async"></div>
               <span class="kicker">03 &middot; Technique</span>
               <h3>Washes</h3>
               <p>Garment-dyed and lived-in finishes processed inside our dedicated Sialkot wash and enzyme finishing unit.</p>
@@ -1828,8 +1830,8 @@
           <div class="cust-sticky-col" aria-hidden="true">
             <div class="cust-stage" id="custStage">
               <img class="grade pos-print is-active" data-tech-img="0" src="images/cust-printing.jpg" alt="" loading="lazy" decoding="async">
-              <img class="grade" data-tech-img="1" src="images/showcase/studio/varsity-jackets-01.webp" alt="" loading="lazy" decoding="async">
-              <img class="grade" data-tech-img="2" src="images/cust-washes.jpg" alt="" loading="lazy" decoding="async">
+              <img class="grade" data-tech-img="1" src="images/cust-embroidery.jpg" alt="" loading="lazy" decoding="async">
+              <img class="wash-contain" data-tech-img="2" src="images/cust-washes.jpg" alt="" loading="lazy" decoding="async">
               <img class="grade" data-tech-img="3" src="images/cust-construction.jpg" alt="" loading="lazy" decoding="async">
               <img class="grade" data-tech-img="4" src="images/cust-branding.jpg" alt="" loading="lazy" decoding="async">
               <div class="cust-caption"><span id="custCapIdx">01 / 05</span><span id="custCapName">Printing</span></div>

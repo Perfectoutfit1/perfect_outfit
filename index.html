@@ -2033,11 +2033,101 @@
     .pfv-zoom.is-zoomed .pfv-pin:not(.is-active) { opacity: 0.35; }
     .pfv-zoom.is-zoomed .pfv-pin { transform: translate(-50%, -50%) scale(0.58); }
 
+    /* Large left / right navigation arrows around garment */
+    .pfv-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 8;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 243, 239, 0.34);
+      background: rgba(17, 17, 17, 0.56);
+      color: #F4F3EF;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+    .pfv-nav svg { width: 22px; height: 22px; }
+    .pfv-prev { left: 26px; }
+    .pfv-next { right: 26px; }
+    .pfv-nav:hover,
+    .pfv-nav:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+      outline: none;
+    }
+    .pfv-nav:disabled { opacity: 0.45; cursor: default; }
+
+    /* Small thumbnail strip of all 5 pieces below garment */
+    .pfv-thumbs {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 7;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(17, 17, 17, 0.44);
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .pfv-thumb {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      padding: 5px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(244, 243, 239, 0.2);
+      background: rgba(244, 243, 239, 0.1);
+      cursor: pointer;
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
+      opacity: 0.72;
+    }
+    .pfv-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .pfv-thumb:hover,
+    .pfv-thumb:focus-visible { opacity: 1; border-color: rgba(244, 243, 239, 0.65); outline: none; }
+    .pfv-thumb.is-active {
+      opacity: 1;
+      border-color: var(--accent);
+      background: rgba(244, 243, 239, 0.92);
+      transform: translateY(-2px);
+    }
+
+    /* Drawer "About this style" block */
+    .pfv-about {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--body);
+      margin: 0;
+    }
+    .pfv-about-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     /* Floating note when zoomed into a hotspot */
     .pfv-note {
       position: absolute;
       left: 50%;
-      bottom: 24px;
+      bottom: 96px;
       z-index: 6;
       transform: translate(-50%, 14px);
       display: inline-flex;
@@ -2279,10 +2369,16 @@
         right: 0;
         bottom: auto;
         height: 46svh;
-        padding: 16px 20px 8px;
+        padding: 12px 46px 64px;
       }
-      .pfv-zoom-wrap { width: min(38svh, 300px, 84vw); }
-      .pfv-note { bottom: 6px; padding: 8px 12px; }
+      .pfv-zoom-wrap { width: min(32svh, 250px, 76vw); }
+      .pfv-nav { width: 40px; height: 40px; top: calc(50% - 24px); }
+      .pfv-nav svg { width: 18px; height: 18px; }
+      .pfv-prev { left: 10px; }
+      .pfv-next { right: 10px; }
+      .pfv-thumbs { bottom: 10px; gap: 6px; padding: 4px 6px; }
+      .pfv-thumb { width: 40px; height: 40px; padding: 3px; }
+      .pfv-note { bottom: 60px; padding: 8px 12px; }
       .pfv-drawer {
         width: 100%;
         height: 56svh;
@@ -2328,7 +2424,7 @@
         .sw-card:hover .sw-name::after { transform: scaleX(1) !important; }
       .hero h1 .ln, .hero-sub, .hero-btns, .hero-meta, .hero-garment, .hero-cutout, .ticker-track { animation: none !important; transform: none !important; opacity: 1 !important; }
       .hero-cutout:not(.is-active) { opacity: 0 !important; }
-      .pfv-backdrop, .pfv-drawer, .pfv-zoom, .pfv-hotspots, .pfv-note, [data-pfv-stagger] { transition: none !important; }
+      .pfv-backdrop, .pfv-drawer, .pfv-zoom, .pfv-hotspots, .pfv-note, .pfv-nav, .pfv-thumb, [data-pfv-stagger] { transition: none !important; }
       .pfv-pin::before { animation: none !important; display: none; }
       [data-pfv-stagger] { opacity: 1 !important; transform: none !important; }
       .reveal, .reveal.will-anim { opacity: 1 !important; transform: none !important; }
@@ -3154,11 +3250,17 @@
   <div class="pfv" id="pfv" role="dialog" aria-modal="true" aria-labelledby="pfvTitle" aria-hidden="true">
     <div class="pfv-backdrop" id="pfvBackdrop"></div>
     <div class="pfv-stage" id="pfvStage">
+      <button type="button" class="pfv-nav pfv-prev" id="pfvPrev" aria-label="Previous style">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
       <div class="pfv-zoom-wrap" id="pfvZoomWrap">
         <div class="pfv-zoom" id="pfvZoom">
           <div class="pfv-hotspots" id="pfvHotspots"></div>
         </div>
       </div>
+      <button type="button" class="pfv-nav pfv-next" id="pfvNext" aria-label="Next style">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
       <div class="pfv-note" id="pfvNote" role="status" aria-live="polite">
         <div>
           <strong id="pfvNoteTitle"></strong>
@@ -3166,6 +3268,7 @@
         </div>
         <button type="button" class="pfv-reset" id="pfvReset">Reset</button>
       </div>
+      <div class="pfv-thumbs" id="pfvThumbs" role="tablist" aria-label="Browse hero styles"></div>
     </div>
     <aside class="pfv-drawer" id="pfvDrawer" aria-label="Product details">
       <div class="pfv-handle-wrap" id="pfvHandle" aria-hidden="true"><span class="pfv-handle"></span></div>
@@ -3570,12 +3673,80 @@
       const pfvBody = document.getElementById("pfvBody");
       const pfvClose = document.getElementById("pfvClose");
       const pfvCta = document.getElementById("pfvCta");
+      const pfvPrev = document.getElementById("pfvPrev");
+      const pfvNext = document.getElementById("pfvNext");
+      const pfvThumbs = document.getElementById("pfvThumbs");
       const pfvHandle = document.getElementById("pfvHandle");
       const pfvDHead = document.getElementById("pfvDHead");
       const heroProducts = Array.isArray(window.HERO_PRODUCTS) ? window.HERO_PRODUCTS : [];
-      let pfvImg = null, pfvHomeParent = null, pfvHomeNext = null, pfvCurrent = null;
+      const pfvHomeSlots = new Map();
+      heroCutouts.forEach(el => pfvHomeSlots.set(el, { parent: el.parentNode, next: el.nextSibling }));
+      const pfvPreloaded = new Set();
+      let pfvImg = null, pfvCurrent = null, pfvIdxNum = 0;
       let pfvBusy = false, activeHotspotBtn = null, pfvPrevFocus = null;
       let pfvStaggerTimers = [];
+
+      const restoreImgHome = el => {
+        const slot = pfvHomeSlots.get(el);
+        if (!slot || !slot.parent) return;
+        if (window.gsap) window.gsap.set(el, { clearProps: "x,y,rotation,scale,opacity,transform" });
+        el.classList.remove("is-flipping");
+        el.style.transform = "";
+        el.style.opacity = "";
+        if (slot.next && slot.next.parentNode === slot.parent && slot.next !== el) slot.parent.insertBefore(el, slot.next);
+        else slot.parent.appendChild(el);
+      };
+
+      const preloadNeighbors = idx => {
+        const n = heroCutouts.length;
+        if (n < 2) return;
+        [(idx + 1) % n, (idx - 1 + n) % n].forEach(i => {
+          const src = heroCutouts[i].getAttribute("src");
+          if (src && !pfvPreloaded.has(src)) {
+            pfvPreloaded.add(src);
+            const pre = new Image();
+            pre.decoding = "async";
+            pre.src = src;
+          }
+        });
+      };
+
+      const getProdForIdx = idx => {
+        const img = heroCutouts[idx];
+        const src = img.getAttribute("src");
+        return heroProducts.find(p => p.src === src) || {
+          src, name: img.alt || "Featured Style", about: "", quoteCategory: "Streetwear",
+          moq: "30 pcs / design", sampleTime: "7–10 days", bulkTime: "7–14 days after approval",
+          techniques: [], hotspots: []
+        };
+      };
+
+      /* Build thumbnail strip of all 5 pieces */
+      const pfvThumbBtns = heroCutouts.map((img, i) => {
+        const prod = getProdForIdx(i);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pfv-thumb";
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-label", prod.name || `Style ${i + 1}`);
+        b.innerHTML = `<img src="${esc(img.getAttribute("src"))}" alt="" loading="lazy" decoding="async">`;
+        b.addEventListener("click", ev => {
+          ev.stopPropagation();
+          if (i === pfvIdxNum) return;
+          const dir = i > pfvIdxNum ? 1 : -1;
+          goToPfv(i, dir);
+        });
+        pfvThumbs.appendChild(b);
+        return b;
+      });
+
+      const syncThumbState = idx => {
+        pfvThumbBtns.forEach((b, i) => {
+          const act = i === idx;
+          b.classList.toggle("is-active", act);
+          b.setAttribute("aria-selected", act ? "true" : "false");
+        });
+      };
 
       const clearHotspotZoom = () => {
         if (activeHotspotBtn) {
@@ -3591,6 +3762,7 @@
 
       const renderPfvDetails = (prod, idx) => {
         pfvIdx.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(heroCutouts.length).padStart(2, "0")}`;
+        syncThumbState(idx);
         const specPairs = [
           ["Fabric", prod.fabric],
           ["GSM", prod.gsm],
@@ -3601,17 +3773,21 @@
         ].filter(([, val]) => typeof val === "string" && val.trim().length > 0);
         const techs = Array.isArray(prod.techniques) ? prod.techniques.filter(t => String(t).trim()) : [];
         const spots = Array.isArray(prod.hotspots) ? prod.hotspots : [];
+        const about = typeof prod.about === "string" ? prod.about.trim() : "";
 
         let html = `<h2 class="pfv-title" id="pfvTitle" data-pfv-stagger>${esc(prod.name || "Featured Style")}</h2>`;
+        if (about) {
+          html += `<div class="pfv-about-wrap" data-pfv-stagger><span class="pfv-tech-label" style="margin-bottom:0">About this style</span><p class="pfv-about">${esc(about)}</p></div>`;
+        }
+        if (techs.length) {
+          html += `<div data-pfv-stagger><span class="pfv-tech-label">We can make it with</span><div class="pfv-chips">${techs.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>`;
+        }
         if (specPairs.length) {
           html += `<div class="pfv-specs">`;
           specPairs.forEach(([lbl, val]) => {
             html += `<div class="pfv-spec" data-pfv-stagger><span>${esc(lbl)}</span><strong>${esc(val)}</strong></div>`;
           });
           html += `</div>`;
-        }
-        if (techs.length) {
-          html += `<div data-pfv-stagger><span class="pfv-tech-label">Available techniques</span><div class="pfv-chips">${techs.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>`;
         }
         if (spots.length) {
           html += `<p class="pfv-hint" data-pfv-stagger><i aria-hidden="true">+</i><span>Click any marker on the garment to zoom in and inspect details.</span></p>`;
@@ -3630,6 +3806,7 @@
           btn.innerHTML = '<span aria-hidden="true">+</span>';
           btn.addEventListener("click", ev => {
             ev.stopPropagation();
+            if (pfvBusy) return;
             if (activeHotspotBtn === btn) { clearHotspotZoom(); return; }
             if (activeHotspotBtn) {
               activeHotspotBtn.classList.remove("is-active");
@@ -3655,13 +3832,90 @@
         });
       };
 
-      const runStaggerIn = () => {
+      const runStaggerIn = (baseDelay = 160) => {
         pfvStaggerTimers.forEach(clearTimeout);
         pfvStaggerTimers = [];
         const items = [...pfvBody.querySelectorAll("[data-pfv-stagger]")];
         if (stillPref) { items.forEach(el => el.classList.add("in")); return; }
         items.forEach((el, i) => {
-          pfvStaggerTimers.push(setTimeout(() => el.classList.add("in"), 180 + i * 55));
+          pfvStaggerTimers.push(setTimeout(() => el.classList.add("in"), baseDelay + i * 50));
+        });
+      };
+
+      /* Direction-aware GSAP transition between styles (loops 05 <-> 01) */
+      const goToPfv = (rawIdx, dir) => {
+        const n = heroCutouts.length;
+        if (!pfvOpen || pfvBusy || n < 2) return;
+        const nextIdx = (rawIdx + n) % n;
+        if (nextIdx === pfvIdxNum) return;
+
+        pfvBusy = true;
+        pfv.setAttribute("aria-busy", "true");
+        pfvPrev.disabled = true;
+        pfvNext.disabled = true;
+        clearHotspotZoom();
+        pfv.classList.remove("is-ready"); // hide hotspots during transition
+        pfvStaggerTimers.forEach(clearTimeout);
+
+        const outImg = pfvImg;
+        const inImg = heroCutouts[nextIdx];
+        const nextProd = getProdForIdx(nextIdx);
+        const canAnim = !stillPref && window.gsap;
+
+        // Keep hero active slide in sync behind the backdrop
+        heroCutouts.forEach((c, i) => c.classList.toggle("is-active", i === nextIdx));
+        hIdx = nextIdx;
+        pfvIdxNum = nextIdx;
+        pfvCurrent = nextProd;
+        preloadNeighbors(nextIdx);
+
+        const finishSwitch = () => {
+          pfvBusy = false;
+          pfv.removeAttribute("aria-busy");
+          pfvPrev.disabled = false;
+          pfvNext.disabled = false;
+          pfv.classList.add("is-ready");
+        };
+
+        if (!canAnim) {
+          if (outImg) restoreImgHome(outImg);
+          pfvImg = inImg;
+          pfvZoom.insertBefore(inImg, pfvHotspots);
+          renderPfvDetails(nextProd, nextIdx);
+          runStaggerIn(0);
+          finishSwitch();
+          return;
+        }
+
+        // Slide text lines out briefly
+        const curLines = [...pfvBody.querySelectorAll("[data-pfv-stagger]")];
+        window.gsap.to(curLines, { y: -10, opacity: 0, duration: 0.16, stagger: 0.02, ease: "power2.in" });
+
+        // Slide current garment out with slight rotation, scale down & fade
+        window.gsap.to(outImg, {
+          x: dir > 0 ? -78 : 78,
+          rotation: dir > 0 ? -6 : 6,
+          scale: 0.88,
+          opacity: 0,
+          duration: 0.25,
+          ease: "power2.in",
+          onComplete: () => {
+            if (outImg) restoreImgHome(outImg);
+            pfvImg = inImg;
+            window.gsap.set(inImg, { x: dir > 0 ? 84 : -84, rotation: dir > 0 ? 6 : -6, scale: 0.9, opacity: 0 });
+            pfvZoom.insertBefore(inImg, pfvHotspots);
+            renderPfvDetails(nextProd, nextIdx);
+            runStaggerIn(60);
+            window.gsap.to(inImg, {
+              x: 0,
+              rotation: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.35,
+              ease: "power3.out",
+              onComplete: finishSwitch
+            });
+          }
         });
       };
 
@@ -3671,18 +3925,15 @@
         if (!img) return;
         pfvBusy = true;
         pfvOpen = true;
+        pfvIdxNum = hIdx;
         pfvPrevFocus = document.activeElement;
         stopHeroTimer();
         hideGlobalCursor();
 
-        const src = img.getAttribute("src");
-        const prod = heroProducts.find(p => p.src === src) || {
-          src, name: img.alt || "Featured Style", quoteCategory: "Streetwear",
-          moq: "30 pcs / design", sampleTime: "7–10 days", bulkTime: "7–14 days after approval",
-          techniques: [], hotspots: []
-        };
+        const prod = getProdForIdx(hIdx);
         pfvCurrent = prod;
         renderPfvDetails(prod, hIdx);
+        preloadNeighbors(hIdx);
 
         // Lock scroll (native + Lenis)
         document.documentElement.classList.add("pfv-lock");
@@ -3694,12 +3945,7 @@
         pfv.classList.add("is-open");
         pfv.setAttribute("aria-hidden", "false");
 
-        // Remember exact DOM slot to fly back cleanly
         pfvImg = img;
-        pfvHomeParent = img.parentNode;
-        pfvHomeNext = img.nextSibling;
-
-        // Capture Flip state on the EXACT SAME <img> element before reparenting
         const canFlip = !stillPref && window.gsap && window.Flip;
         const savedHeroTransform = heroGarmentEl.style.transform;
         heroGarmentEl.style.transform = "";
@@ -3743,11 +3989,14 @@
         pfv.classList.remove("is-ready", "is-visible");
 
         const img = pfvImg;
-        const canFlip = !stillPref && window.gsap && window.Flip && img && pfvHomeParent;
+        const slot = img ? pfvHomeSlots.get(img) : null;
+        const canFlip = !stillPref && window.gsap && window.Flip && img && slot && slot.parent;
         const finalize = () => {
           if (img) {
+            if (window.gsap) window.gsap.set(img, { clearProps: "x,y,rotation,scale,opacity,transform" });
             img.classList.remove("is-flipping");
             img.style.transform = "";
+            img.style.opacity = "";
           }
           pfv.classList.remove("is-open");
           pfv.setAttribute("aria-hidden", "true");
@@ -3767,8 +4016,8 @@
           if (heroGarmentEl) heroGarmentEl.style.transform = "";
           const state = window.Flip.getState(img);
           img.classList.add("is-flipping");
-          if (pfvHomeNext && pfvHomeNext.parentNode === pfvHomeParent) pfvHomeParent.insertBefore(img, pfvHomeNext);
-          else pfvHomeParent.appendChild(img);
+          if (slot.next && slot.next.parentNode === slot.parent && slot.next !== img) slot.parent.insertBefore(img, slot.next);
+          else slot.parent.appendChild(img);
           window.Flip.from(state, {
             duration: 0.56,
             ease: "power3.inOut",
@@ -3777,10 +4026,7 @@
             onComplete: finalize
           });
         } else {
-          if (img && pfvHomeParent) {
-            if (pfvHomeNext && pfvHomeNext.parentNode === pfvHomeParent) pfvHomeParent.insertBefore(img, pfvHomeNext);
-            else pfvHomeParent.appendChild(img);
-          }
+          if (img) restoreImgHome(img);
           setTimeout(finalize, stillPref ? 0 : 280);
         }
       };
@@ -3791,6 +4037,8 @@
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPfv(); }
         });
       }
+      pfvPrev.addEventListener("click", e => { e.stopPropagation(); goToPfv(pfvIdxNum - 1, -1); });
+      pfvNext.addEventListener("click", e => { e.stopPropagation(); goToPfv(pfvIdxNum + 1, 1); });
       pfvClose.addEventListener("click", () => closePfv());
       pfvReset.addEventListener("click", clearHotspotZoom);
       pfvBackdrop.addEventListener("click", () => closePfv());
@@ -3801,10 +4049,31 @@
         }
       });
 
-      /* Keyboard Esc + focus trap inside Product Focus View */
+      /* Swipe left / right on touch to switch garments */
+      {
+        let sx = null, sy = null;
+        pfvStage.addEventListener("touchstart", e => {
+          if (e.target.closest("button") || activeHotspotBtn) { sx = null; return; }
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        pfvStage.addEventListener("touchend", e => {
+          if (sx === null || sy === null) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          sx = null; sy = null;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            goToPfv(pfvIdxNum + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+
+      /* Keyboard Esc, Left/Right arrows + focus trap inside Product Focus View */
       document.addEventListener("keydown", e => {
         if (!pfvOpen) return;
         if (e.key === "Escape") { e.preventDefault(); closePfv(); return; }
+        if (e.key === "ArrowLeft") { e.preventDefault(); goToPfv(pfvIdxNum - 1, -1); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); goToPfv(pfvIdxNum + 1, 1); return; }
         if (e.key === "Tab") {
           const focusables = [...pfv.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
             .filter(el => !el.disabled && el.offsetParent !== null);

@@ -306,9 +306,19 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      text-align: center;
+      line-height: 1.18;
+      padding: 8px;
       opacity: 0;
       transform: translate3d(-100px, -100px, 0) scale(0.4);
-      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), width 0.22s var(--ease), height 0.22s var(--ease), margin 0.22s var(--ease);
+    }
+    .img-cursor.is-details {
+      width: 96px;
+      height: 96px;
+      margin: -48px 0 0 -48px;
+      font-size: 10px;
+      letter-spacing: 0.13em;
     }
     @media (hover: hover) and (pointer: fine) {
       .img-cursor { display: flex; }
@@ -458,17 +468,18 @@
       will-change: transform;
     }
     .hero h1 {
-      font-size: clamp(4.1rem, 10.6vw, 9.8rem);
+      font-size: clamp(3.15rem, 8vw, 7.6rem);
       font-weight: 800;
-      line-height: 0.86;
+      line-height: 0.88;
       letter-spacing: -0.015em;
       color: var(--ink);
       margin-bottom: 20px;
     }
     .hero h1 .olive { color: var(--accent); }
-    .hero h1 .line-mask { display: block; overflow: hidden; padding-bottom: 0.04em; }
+    .hero h1 .line-mask { display: block; overflow: hidden; padding-bottom: 0.04em; white-space: nowrap; }
     .hero h1 .ln {
       display: block;
+      white-space: nowrap;
       will-change: transform, opacity;
       animation: heroLineReveal 0.8s var(--ease) both;
     }
@@ -563,8 +574,15 @@
       max-width: 650px;
       aspect-ratio: 1 / 1;
       transform-style: preserve-3d;
+      pointer-events: auto;
       will-change: transform;
       animation: heroGarmentRise 1s var(--ease) 0.22s both;
+      outline: none;
+    }
+    .hero-garment:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 8px;
+      border-radius: var(--radius);
     }
     @keyframes heroGarmentRise {
       from { opacity: 0; transform: translateY(44px) scale(0.96); }
@@ -580,9 +598,24 @@
       opacity: 0;
       transform: scale(0.96);
       filter: drop-shadow(0 30px 28px rgba(17, 17, 17, 0.22));
-      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease), filter 0.45s var(--ease);
     }
     .hero-cutout.is-active { opacity: 1; transform: scale(1); }
+    .hero-garment:hover .hero-cutout.is-active {
+      filter: drop-shadow(0 38px 34px rgba(17, 17, 17, 0.28));
+    }
+    .hero-cutout.is-flipping {
+      opacity: 1 !important;
+      transition: none !important;
+      z-index: 125;
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .hero-garment { cursor: none; }
+    }
+    @media (max-width: 959px) {
+      .hero-garment { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    }
 
     /* Soft realistic floor shadow beneath floating hoodie */
     .hero-shadow {
@@ -659,7 +692,7 @@
       }
       .hero-copy { display: contents; }
       .hero-copy-top { order: 1; text-align: left; }
-      .hero h1 { font-size: clamp(3.3rem, 14.5vw, 5.2rem); margin-bottom: 8px; line-height: 0.86; }
+      .hero h1 { font-size: clamp(2.55rem, 11.8vw, 4.4rem); margin-bottom: 8px; line-height: 0.88; }
       .hero-sub { font-size: 0.92rem; line-height: 1.45; max-width: none; }
       .hero-stage {
         order: 2;
@@ -1880,6 +1913,409 @@
     .wa-desktop:hover { background: var(--accent); transform: translateY(-2px); }
     .wa-desktop svg { width: 22px; height: 22px; }
 
+    /* PRODUCT FOCUS VIEW — GSAP Flip hero garment inspector + right drawer / mobile bottom sheet */
+    html.pfv-lock,
+    html.pfv-lock body { overflow: hidden; }
+    .pfv {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+    .pfv.is-open { display: flex; }
+    .pfv-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      transition: opacity 0.42s var(--ease);
+    }
+    .pfv.is-visible .pfv-backdrop { opacity: 1; }
+
+    .pfv-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 420px;
+      z-index: 122;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      pointer-events: auto;
+    }
+    .pfv-zoom-wrap {
+      position: relative;
+      width: min(74svh, 640px, 100%);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .pfv-zoom {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 50%;
+      transition: transform 0.65s var(--ease);
+      will-change: transform;
+    }
+    .pfv-zoom img.hero-cutout {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 1;
+      transform: none;
+      filter: drop-shadow(0 32px 34px rgba(0, 0, 0, 0.36));
+      transition: none;
+    }
+    .pfv-hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+    }
+    .pfv.is-ready .pfv-hotspots { opacity: 1; }
+    .pfv-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 243, 239, 0.92);
+      background: rgba(17, 17, 17, 0.78);
+      color: #F4F3EF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+    .pfv-pin::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 243, 239, 0.45);
+      animation: pfvPulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pfvPulse {
+      0% { transform: scale(0.88); opacity: 0.7; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    .pfv-pin:hover,
+    .pfv-pin:focus-visible,
+    .pfv-pin.is-active {
+      background: var(--accent);
+      border-color: #FFFFFF;
+      outline: none;
+    }
+    .pfv-pin span { display: block; transition: transform 0.3s var(--ease); }
+    .pfv-pin.is-active span { transform: rotate(45deg); }
+    .pfv-zoom.is-zoomed .pfv-pin:not(.is-active) { opacity: 0.35; }
+    .pfv-zoom.is-zoomed .pfv-pin { transform: translate(-50%, -50%) scale(0.58); }
+
+    /* Floating note when zoomed into a hotspot */
+    .pfv-note {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      z-index: 6;
+      transform: translate(-50%, 14px);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      max-width: min(420px, calc(100% - 32px));
+      padding: 12px 16px;
+      background: rgba(244, 243, 239, 0.96);
+      color: var(--ink);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), transform 0.3s var(--ease);
+    }
+    .pfv-note.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .pfv-note strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .pfv-note p {
+      font-size: 0.82rem;
+      color: var(--body);
+      line-height: 1.4;
+      margin: 4px 0 0;
+    }
+    .pfv-reset {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .pfv-reset:hover,
+    .pfv-reset:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+    /* Right slide-in details drawer (420px desktop) */
+    .pfv-drawer {
+      position: relative;
+      z-index: 124;
+      width: 420px;
+      max-width: 100vw;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border-left: 1px solid rgba(17, 17, 17, 0.12);
+      box-shadow: -24px 0 60px rgba(0, 0, 0, 0.26);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.52s var(--ease);
+    }
+    .pfv.is-visible .pfv-drawer { transform: translateX(0); }
+    .pfv-handle-wrap { display: none; }
+    .pfv-dhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .pfv-idx {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .pfv-close {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .pfv-close:hover,
+    .pfv-close:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--bg); outline: none; }
+
+    .pfv-dbody {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pfv-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+      font-weight: 800;
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .pfv-specs {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border);
+    }
+    .pfv-spec {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .pfv-spec span:first-child {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .pfv-spec strong {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+    .pfv-tech-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .pfv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pfv-chips span {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .pfv-hint {
+      font-size: 12px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .pfv-hint i {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--bg);
+      font-style: normal;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pfv-dfoot {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .pfv-cta {
+      width: 100%;
+      height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .pfv-cta:hover,
+    .pfv-cta:focus-visible { background: var(--accent-hover); transform: translateY(-2px); outline: none; }
+    .pfv-cta .arr { transition: transform 0.25s var(--ease); }
+    .pfv-cta:hover .arr { transform: translateX(4px); }
+
+    [data-pfv-stagger] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.4s var(--ease), transform 0.45s var(--ease);
+    }
+    [data-pfv-stagger].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile: shirt on top, details in swipe-up bottom sheet */
+    @media (max-width: 900px) {
+      .pfv { align-items: flex-end; justify-content: center; }
+      .pfv-stage {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        height: 46svh;
+        padding: 16px 20px 8px;
+      }
+      .pfv-zoom-wrap { width: min(38svh, 300px, 84vw); }
+      .pfv-note { bottom: 6px; padding: 8px 12px; }
+      .pfv-drawer {
+        width: 100%;
+        height: 56svh;
+        max-height: 88svh;
+        border-left: 0;
+        border-top: 1px solid rgba(17, 17, 17, 0.14);
+        border-radius: 14px 14px 0 0;
+        box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.3);
+        transform: translateY(100%);
+        transition: transform 0.46s var(--ease), height 0.38s var(--ease);
+      }
+      .pfv.is-visible .pfv-drawer { transform: translateY(0); }
+      .pfv-drawer.is-expanded { height: 84svh; }
+      .pfv-handle-wrap {
+        display: flex;
+        justify-content: center;
+        padding: 10px 0 2px;
+        touch-action: none;
+        cursor: grab;
+        flex-shrink: 0;
+      }
+      .pfv-handle {
+        width: 42px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(17, 17, 17, 0.24);
+      }
+      .pfv-dhead { padding: 8px 20px 12px; touch-action: none; }
+      .pfv-dbody { padding: 16px 20px; gap: 16px; }
+      .pfv-dfoot { padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px)); }
+      .pfv-pin { width: 32px; height: 32px; }
+    }
+
     /* Fail-visible reveal */
     .reveal { opacity: 1; transform: none; }
     .js .reveal.will-anim { opacity: 0; transform: translateY(24px); }
@@ -1892,6 +2328,9 @@
         .sw-card:hover .sw-name::after { transform: scaleX(1) !important; }
       .hero h1 .ln, .hero-sub, .hero-btns, .hero-meta, .hero-garment, .hero-cutout, .ticker-track { animation: none !important; transform: none !important; opacity: 1 !important; }
       .hero-cutout:not(.is-active) { opacity: 0 !important; }
+      .pfv-backdrop, .pfv-drawer, .pfv-zoom, .pfv-hotspots, .pfv-note, [data-pfv-stagger] { transition: none !important; }
+      .pfv-pin::before { animation: none !important; display: none; }
+      [data-pfv-stagger] { opacity: 1 !important; transform: none !important; }
       .reveal, .reveal.will-anim { opacity: 1 !important; transform: none !important; }
     }
   </style>
@@ -1970,8 +2409,8 @@
             </a>
           </div>
         </div>
-        <div class="hero-stage" id="heroStage" aria-hidden="true">
-          <div class="hero-garment" id="heroGarment">
+        <div class="hero-stage" id="heroStage">
+          <div class="hero-garment cursor-target" id="heroGarment" role="button" tabindex="0" data-cursor="View details" aria-label="View details for featured garment">
             <img class="hero-cutout is-active" src="/cutouts/01-graffiti-longsleeve.webp" alt="Custom heavyweight graffiti longsleeve manufactured by ETHAN Apparel Group" width="1600" height="1600" fetchpriority="high" decoding="async">
             <img class="hero-cutout" src="/cutouts/02-loaded-tee.webp" alt="Custom heavyweight graphic tee manufactured by ETHAN Apparel Group" width="1600" height="1600" loading="lazy" decoding="async">
             <img class="hero-cutout" src="/cutouts/03-denim-shirt.webp" alt="Custom cut and sew denim shirt manufactured by ETHAN Apparel Group" width="1600" height="1600" loading="lazy" decoding="async">
@@ -2711,10 +3150,42 @@
     </a>
   </div>
 
+  <!-- Product Focus View (GSAP Flip hero garment inspector) -->
+  <div class="pfv" id="pfv" role="dialog" aria-modal="true" aria-labelledby="pfvTitle" aria-hidden="true">
+    <div class="pfv-backdrop" id="pfvBackdrop"></div>
+    <div class="pfv-stage" id="pfvStage">
+      <div class="pfv-zoom-wrap" id="pfvZoomWrap">
+        <div class="pfv-zoom" id="pfvZoom">
+          <div class="pfv-hotspots" id="pfvHotspots"></div>
+        </div>
+      </div>
+      <div class="pfv-note" id="pfvNote" role="status" aria-live="polite">
+        <div>
+          <strong id="pfvNoteTitle"></strong>
+          <p id="pfvNoteText"></p>
+        </div>
+        <button type="button" class="pfv-reset" id="pfvReset">Reset</button>
+      </div>
+    </div>
+    <aside class="pfv-drawer" id="pfvDrawer" aria-label="Product details">
+      <div class="pfv-handle-wrap" id="pfvHandle" aria-hidden="true"><span class="pfv-handle"></span></div>
+      <div class="pfv-dhead" id="pfvDHead">
+        <span class="pfv-idx" id="pfvIdx">01 / 05</span>
+        <button type="button" class="pfv-close" id="pfvClose" aria-label="Close product focus view">&times;</button>
+      </div>
+      <div class="pfv-dbody" id="pfvBody"></div>
+      <div class="pfv-dfoot">
+        <button type="button" class="pfv-cta" id="pfvCta">Request this style <span class="arr" aria-hidden="true">&rarr;</span></button>
+      </div>
+    </aside>
+  </div>
+
   <!-- Deferred motion libraries (graceful fallback if unavailable) -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="assets/hero-products.js"></script>
   <script src="assets/site.js"></script>
   <script>
     (function () {
@@ -2974,67 +3445,90 @@
         }
       });
 
-      /* Hero hoodie cutout crossfade (every 4s) */
+      /* Hero hoodie cutout crossfade (every 4s, paused while Product Focus View is open) */
       const heroCutouts = [...document.querySelectorAll(".hero-cutout")];
-      if (heroCutouts.length > 1 && !stillPref) {
-        let hIdx = 0;
-        setInterval(() => {
+      const heroGarmentEl = document.getElementById("heroGarment");
+      let hIdx = 0, pfvOpen = false, heroHover = false;
+      let heroTimer = null;
+      const startHeroTimer = () => {
+        if (heroTimer || heroCutouts.length <= 1 || stillPref || pfvOpen) return;
+        heroTimer = setInterval(() => {
+          if (pfvOpen) return;
           heroCutouts[hIdx].classList.remove("is-active");
           hIdx = (hIdx + 1) % heroCutouts.length;
           heroCutouts[hIdx].classList.add("is-active");
         }, 4000);
-      }
+      };
+      const stopHeroTimer = () => {
+        if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+      };
+      startHeroTimer();
 
       /* Desktop-only enhancements: custom image cursor + magnetic CTA buttons + hero float/tilt */
       const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 960px)").matches;
+      let hideGlobalCursor = () => {};
       if (isDesktop && !stillPref) {
         const heroEl = document.getElementById("hero");
-        const heroGarment = document.getElementById("heroGarment");
-        if (heroEl && heroGarment) {
-          let gx = 0, gy = 0, rx = 0, ry = 0, trx = 0, try_ = 0, tStart = performance.now();
+        if (heroEl && heroGarmentEl) {
+          let gx = 0, gy = 0, rx = 0, ry = 0, trx = 0, try_ = 0, sc = 1, tsc = 1, liftY = 0, tLiftY = 0, tStart = performance.now();
           const animateGarment = now => {
-            const floatY = Math.sin((now - tStart) * 0.0014) * 9;
-            rx += (trx - rx) * 0.08;
-            ry += (try_ - ry) * 0.08;
-            heroGarment.style.transform = `translate3d(${gx.toFixed(1)}px, ${(gy + floatY).toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            if (!pfvOpen) {
+              const floatY = Math.sin((now - tStart) * 0.0014) * 9;
+              rx += (trx - rx) * 0.08;
+              ry += (try_ - ry) * 0.08;
+              sc += (tsc - sc) * 0.1;
+              liftY += (tLiftY - liftY) * 0.1;
+              heroGarmentEl.style.transform = `translate3d(${gx.toFixed(1)}px, ${(gy + floatY + liftY).toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            }
             requestAnimationFrame(animateGarment);
           };
           setTimeout(() => {
-            heroGarment.style.animation = "none";
-            heroGarment.style.opacity = "1";
+            heroGarmentEl.style.animation = "none";
+            heroGarmentEl.style.opacity = "1";
             tStart = performance.now();
             requestAnimationFrame(animateGarment);
           }, 1260);
           heroEl.addEventListener("pointermove", e => {
+            if (pfvOpen) return;
             const r = heroEl.getBoundingClientRect();
             const nx = (e.clientX - r.left) / r.width - 0.5;
             const ny = (e.clientY - r.top) / r.height - 0.5;
-            try_ = nx * 12;
-            trx = ny * -8;
+            const mult = heroHover ? 1.25 : 1;
+            try_ = nx * 12 * mult;
+            trx = ny * -8 * mult;
             gx = nx * 14;
             gy = ny * 10;
           });
           heroEl.addEventListener("pointerleave", () => { try_ = 0; trx = 0; gx = 0; gy = 0; });
+          heroGarmentEl.addEventListener("pointerenter", () => { heroHover = true; tsc = 1.045; tLiftY = -10; });
+          heroGarmentEl.addEventListener("pointerleave", () => { heroHover = false; tsc = 1; tLiftY = 0; });
         }
         const cursor = document.getElementById("imgCursor");
-        const hideCursor = () => { cursor.classList.remove("active"); cursor.style.transform = "translate3d(-120px, -120px, 0) scale(0.4)"; };
+        const defaultCursorHtml = cursor.innerHTML;
+        hideGlobalCursor = () => {
+          cursor.classList.remove("active", "is-details");
+          cursor.style.transform = "translate3d(-120px, -120px, 0) scale(0.4)";
+        };
         const moveCursor = e => {
-          if (e.pointerType !== "mouse") { hideCursor(); return; }
+          if (e.pointerType !== "mouse" || pfvOpen) { hideGlobalCursor(); return; }
           cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) scale(1)`;
         };
         document.querySelectorAll(".cursor-target").forEach(el => {
           el.addEventListener("pointerenter", e => {
-            if (e.pointerType !== "mouse") return;
+            if (e.pointerType !== "mouse" || pfvOpen) return;
+            const label = el.dataset.cursor;
+            if (label) { cursor.textContent = label; cursor.classList.add("is-details"); }
+            else { cursor.innerHTML = defaultCursorHtml; cursor.classList.remove("is-details"); }
             cursor.classList.add("active");
             moveCursor(e);
           });
           el.addEventListener("pointermove", moveCursor);
-          el.addEventListener("pointerleave", hideCursor);
-          el.addEventListener("pointercancel", hideCursor);
+          el.addEventListener("pointerleave", hideGlobalCursor);
+          el.addEventListener("pointercancel", hideGlobalCursor);
         });
-        window.addEventListener("scroll", hideCursor, { passive: true });
-        window.addEventListener("blur", hideCursor);
-        window.addEventListener("touchstart", hideCursor, { passive: true });
+        window.addEventListener("scroll", hideGlobalCursor, { passive: true });
+        window.addEventListener("blur", hideGlobalCursor);
+        window.addEventListener("touchstart", hideGlobalCursor, { passive: true });
 
       /* Highlight Factory Specs 01-04 rows as they scroll into view */
       const specRows = [...document.querySelectorAll(".spec-row")];
@@ -3057,6 +3551,322 @@
             btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
           });
           btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+        });
+      }
+
+      /* PRODUCT FOCUS VIEW — GSAP Flip hero garment inspector */
+      const pfv = document.getElementById("pfv");
+      const pfvBackdrop = document.getElementById("pfvBackdrop");
+      const pfvStage = document.getElementById("pfvStage");
+      const pfvZoomWrap = document.getElementById("pfvZoomWrap");
+      const pfvZoom = document.getElementById("pfvZoom");
+      const pfvHotspots = document.getElementById("pfvHotspots");
+      const pfvNote = document.getElementById("pfvNote");
+      const pfvNoteTitle = document.getElementById("pfvNoteTitle");
+      const pfvNoteText = document.getElementById("pfvNoteText");
+      const pfvReset = document.getElementById("pfvReset");
+      const pfvDrawer = document.getElementById("pfvDrawer");
+      const pfvIdx = document.getElementById("pfvIdx");
+      const pfvBody = document.getElementById("pfvBody");
+      const pfvClose = document.getElementById("pfvClose");
+      const pfvCta = document.getElementById("pfvCta");
+      const pfvHandle = document.getElementById("pfvHandle");
+      const pfvDHead = document.getElementById("pfvDHead");
+      const heroProducts = Array.isArray(window.HERO_PRODUCTS) ? window.HERO_PRODUCTS : [];
+      let pfvImg = null, pfvHomeParent = null, pfvHomeNext = null, pfvCurrent = null;
+      let pfvBusy = false, activeHotspotBtn = null, pfvPrevFocus = null;
+      let pfvStaggerTimers = [];
+
+      const clearHotspotZoom = () => {
+        if (activeHotspotBtn) {
+          activeHotspotBtn.classList.remove("is-active");
+          activeHotspotBtn.setAttribute("aria-expanded", "false");
+          activeHotspotBtn = null;
+        }
+        pfvZoom.classList.remove("is-zoomed");
+        pfvZoom.style.transformOrigin = "50% 50%";
+        pfvZoom.style.transform = "";
+        pfvNote.classList.remove("show");
+      };
+
+      const renderPfvDetails = (prod, idx) => {
+        pfvIdx.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(heroCutouts.length).padStart(2, "0")}`;
+        const specPairs = [
+          ["Fabric", prod.fabric],
+          ["GSM", prod.gsm],
+          ["Sizes", prod.sizes],
+          ["MOQ", prod.moq],
+          ["Sample", prod.sampleTime],
+          ["Bulk", prod.bulkTime]
+        ].filter(([, val]) => typeof val === "string" && val.trim().length > 0);
+        const techs = Array.isArray(prod.techniques) ? prod.techniques.filter(t => String(t).trim()) : [];
+        const spots = Array.isArray(prod.hotspots) ? prod.hotspots : [];
+
+        let html = `<h2 class="pfv-title" id="pfvTitle" data-pfv-stagger>${esc(prod.name || "Featured Style")}</h2>`;
+        if (specPairs.length) {
+          html += `<div class="pfv-specs">`;
+          specPairs.forEach(([lbl, val]) => {
+            html += `<div class="pfv-spec" data-pfv-stagger><span>${esc(lbl)}</span><strong>${esc(val)}</strong></div>`;
+          });
+          html += `</div>`;
+        }
+        if (techs.length) {
+          html += `<div data-pfv-stagger><span class="pfv-tech-label">Available techniques</span><div class="pfv-chips">${techs.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>`;
+        }
+        if (spots.length) {
+          html += `<p class="pfv-hint" data-pfv-stagger><i aria-hidden="true">+</i><span>Click any marker on the garment to zoom in and inspect details.</span></p>`;
+        }
+        pfvBody.innerHTML = html;
+
+        pfvHotspots.innerHTML = "";
+        spots.forEach((s, si) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pfv-pin";
+          btn.style.left = `${s.x}%`;
+          btn.style.top = `${s.y}%`;
+          btn.setAttribute("aria-label", s.label || `Inspect detail ${si + 1}`);
+          btn.setAttribute("aria-expanded", "false");
+          btn.innerHTML = '<span aria-hidden="true">+</span>';
+          btn.addEventListener("click", ev => {
+            ev.stopPropagation();
+            if (activeHotspotBtn === btn) { clearHotspotZoom(); return; }
+            if (activeHotspotBtn) {
+              activeHotspotBtn.classList.remove("is-active");
+              activeHotspotBtn.setAttribute("aria-expanded", "false");
+            }
+            activeHotspotBtn = btn;
+            btn.classList.add("is-active");
+            btn.setAttribute("aria-expanded", "true");
+            pfvZoom.classList.add("is-zoomed");
+            pfvZoom.style.transformOrigin = `${s.x}% ${s.y}%`;
+            pfvZoom.style.transform = stillPref ? "scale(1.5)" : "scale(1.85)";
+            pfvNoteTitle.textContent = s.label || "Detail";
+            if (s.note && String(s.note).trim()) {
+              pfvNoteText.textContent = s.note;
+              pfvNoteText.style.display = "block";
+            } else {
+              pfvNoteText.textContent = "";
+              pfvNoteText.style.display = "none";
+            }
+            pfvNote.classList.add("show");
+          });
+          pfvHotspots.appendChild(btn);
+        });
+      };
+
+      const runStaggerIn = () => {
+        pfvStaggerTimers.forEach(clearTimeout);
+        pfvStaggerTimers = [];
+        const items = [...pfvBody.querySelectorAll("[data-pfv-stagger]")];
+        if (stillPref) { items.forEach(el => el.classList.add("in")); return; }
+        items.forEach((el, i) => {
+          pfvStaggerTimers.push(setTimeout(() => el.classList.add("in"), 180 + i * 55));
+        });
+      };
+
+      const openPfv = () => {
+        if (pfvOpen || pfvBusy || !heroGarmentEl || !heroCutouts.length) return;
+        const img = heroCutouts[hIdx];
+        if (!img) return;
+        pfvBusy = true;
+        pfvOpen = true;
+        pfvPrevFocus = document.activeElement;
+        stopHeroTimer();
+        hideGlobalCursor();
+
+        const src = img.getAttribute("src");
+        const prod = heroProducts.find(p => p.src === src) || {
+          src, name: img.alt || "Featured Style", quoteCategory: "Streetwear",
+          moq: "30 pcs / design", sampleTime: "7–10 days", bulkTime: "7–14 days after approval",
+          techniques: [], hotspots: []
+        };
+        pfvCurrent = prod;
+        renderPfvDetails(prod, hIdx);
+
+        // Lock scroll (native + Lenis)
+        document.documentElement.classList.add("pfv-lock");
+        if (activeLenisRef && activeLenisRef.stop) activeLenisRef.stop();
+
+        // Prepare overlay
+        pfvDrawer.classList.remove("is-expanded");
+        pfvDrawer.style.height = "";
+        pfv.classList.add("is-open");
+        pfv.setAttribute("aria-hidden", "false");
+
+        // Remember exact DOM slot to fly back cleanly
+        pfvImg = img;
+        pfvHomeParent = img.parentNode;
+        pfvHomeNext = img.nextSibling;
+
+        // Capture Flip state on the EXACT SAME <img> element before reparenting
+        const canFlip = !stillPref && window.gsap && window.Flip;
+        const savedHeroTransform = heroGarmentEl.style.transform;
+        heroGarmentEl.style.transform = "";
+        img.classList.add("is-flipping");
+        const state = canFlip ? window.Flip.getState(img) : null;
+
+        pfvZoom.insertBefore(img, pfvHotspots);
+        pfv.offsetHeight; // commit layout
+
+        requestAnimationFrame(() => {
+          pfv.classList.add("is-visible");
+          runStaggerIn();
+        });
+
+        if (canFlip && state) {
+          window.Flip.from(state, {
+            duration: 0.72,
+            ease: "power3.inOut",
+            scale: true,
+            absolute: true,
+            onComplete: () => {
+              img.classList.remove("is-flipping");
+              pfv.classList.add("is-ready");
+              pfvBusy = false;
+            }
+          });
+        } else {
+          img.classList.remove("is-flipping");
+          pfv.classList.add("is-ready");
+          pfvBusy = false;
+        }
+        heroGarmentEl.style.transform = savedHeroTransform;
+        setTimeout(() => pfvClose.focus({ preventScroll: true }), 80);
+      };
+
+      const closePfv = (afterClose) => {
+        if (!pfvOpen || pfvBusy) return;
+        pfvBusy = true;
+        pfvStaggerTimers.forEach(clearTimeout);
+        clearHotspotZoom();
+        pfv.classList.remove("is-ready", "is-visible");
+
+        const img = pfvImg;
+        const canFlip = !stillPref && window.gsap && window.Flip && img && pfvHomeParent;
+        const finalize = () => {
+          if (img) {
+            img.classList.remove("is-flipping");
+            img.style.transform = "";
+          }
+          pfv.classList.remove("is-open");
+          pfv.setAttribute("aria-hidden", "true");
+          pfvDrawer.classList.remove("is-expanded");
+          pfvDrawer.style.height = "";
+          document.documentElement.classList.remove("pfv-lock");
+          if (activeLenisRef && activeLenisRef.start) activeLenisRef.start();
+          pfvOpen = false;
+          pfvBusy = false;
+          pfvImg = null;
+          startHeroTimer();
+          if (typeof afterClose === "function") afterClose();
+          else if (pfvPrevFocus && pfvPrevFocus.focus) pfvPrevFocus.focus({ preventScroll: true });
+        };
+
+        if (canFlip) {
+          if (heroGarmentEl) heroGarmentEl.style.transform = "";
+          const state = window.Flip.getState(img);
+          img.classList.add("is-flipping");
+          if (pfvHomeNext && pfvHomeNext.parentNode === pfvHomeParent) pfvHomeParent.insertBefore(img, pfvHomeNext);
+          else pfvHomeParent.appendChild(img);
+          window.Flip.from(state, {
+            duration: 0.56,
+            ease: "power3.inOut",
+            scale: true,
+            absolute: true,
+            onComplete: finalize
+          });
+        } else {
+          if (img && pfvHomeParent) {
+            if (pfvHomeNext && pfvHomeNext.parentNode === pfvHomeParent) pfvHomeParent.insertBefore(img, pfvHomeNext);
+            else pfvHomeParent.appendChild(img);
+          }
+          setTimeout(finalize, stillPref ? 0 : 280);
+        }
+      };
+
+      if (heroGarmentEl) {
+        heroGarmentEl.addEventListener("click", openPfv);
+        heroGarmentEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPfv(); }
+        });
+      }
+      pfvClose.addEventListener("click", () => closePfv());
+      pfvReset.addEventListener("click", clearHotspotZoom);
+      pfvBackdrop.addEventListener("click", () => closePfv());
+      pfvStage.addEventListener("click", e => {
+        if (e.target === pfvStage) closePfv();
+        else if (e.target === pfvZoomWrap || e.target === pfvImg) {
+          if (activeHotspotBtn) clearHotspotZoom();
+        }
+      });
+
+      /* Keyboard Esc + focus trap inside Product Focus View */
+      document.addEventListener("keydown", e => {
+        if (!pfvOpen) return;
+        if (e.key === "Escape") { e.preventDefault(); closePfv(); return; }
+        if (e.key === "Tab") {
+          const focusables = [...pfv.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+            .filter(el => !el.disabled && el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0], last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      /* "Request this style" CTA -> preselect product & scroll to quote form */
+      pfvCta.addEventListener("click", () => {
+        const prod = pfvCurrent;
+        closePfv(() => {
+          if (prod) {
+            const cat = prod.quoteCategory || "Streetwear";
+            const radio = form.querySelector(`input[name="product"][value="${cat}"]`);
+            if (radio) radio.checked = true;
+            const details = document.getElementById("f-msg");
+            if (details && (!details.value.trim() || details.value.startsWith("Style inquiry:") || details.value.startsWith("Sample inquiry:"))) {
+              details.value = `Style inquiry: ${prod.name}`;
+            }
+            setQStep(1);
+          }
+          const qt = document.getElementById("quote");
+          if (qt) {
+            if (activeLenisRef) activeLenisRef.scrollTo(qt, { offset: -74 });
+            else qt.scrollIntoView({ behavior: stillPref ? "auto" : "smooth", block: "start" });
+          }
+        });
+      });
+
+      /* Mobile swipe-up / swipe-down bottom sheet gesture */
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        let dragY0 = null, dragH0 = 0, lastDY = 0;
+        const onStart = e => {
+          if (e.target.closest("button")) return;
+          dragY0 = e.touches[0].clientY;
+          dragH0 = pfvDrawer.getBoundingClientRect().height;
+          lastDY = 0;
+          pfvDrawer.style.transition = "none";
+        };
+        const onMove = e => {
+          if (dragY0 === null) return;
+          lastDY = e.touches[0].clientY - dragY0;
+          const nextH = Math.max(window.innerHeight * 0.28, Math.min(window.innerHeight * 0.9, dragH0 - lastDY));
+          pfvDrawer.style.height = `${nextH}px`;
+        };
+        const onEnd = () => {
+          if (dragY0 === null) return;
+          pfvDrawer.style.transition = "";
+          pfvDrawer.style.height = "";
+          if (lastDY < -55) pfvDrawer.classList.add("is-expanded");
+          else if (lastDY > 95 && !pfvDrawer.classList.contains("is-expanded")) closePfv();
+          else if (lastDY > 55) pfvDrawer.classList.remove("is-expanded");
+          dragY0 = null;
+        };
+        [pfvHandle, pfvDHead].forEach(el => {
+          if (!el) return;
+          el.addEventListener("touchstart", onStart, { passive: true });
+          el.addEventListener("touchmove", onMove, { passive: true });
+          el.addEventListener("touchend", onEnd);
         });
       }
 
@@ -3126,7 +3936,7 @@
 
         let activeLenis = null;
         if (window.gsap && window.ScrollTrigger) {
-          gsap.registerPlugin(ScrollTrigger);
+          gsap.registerPlugin(...[ScrollTrigger, window.Flip].filter(Boolean));
 
           /* Smooth scroll via Lenis on desktop only (no scroll hijacking on phones) */
           if (isDesktop && window.Lenis) {

@@ -740,11 +740,11 @@
       .stat b { font-size: clamp(1.75rem, 6.8vw, 2.5rem); }
     }
 
-    /* STREETWEAR SHOWCASE (wider container, tall 4:5 image-first cards, swipeable row on mobile) */
+    /* STREETWEAR SHOWCASE — 3 equal tall 4:5 studio cutout cards + intentional dark SVG fallback */
     #streetwear .wrap { max-width: 1480px; }
     .sw-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       align-items: stretch;
     }
@@ -758,51 +758,178 @@
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+      transition: transform 0.4s var(--ease), border-color 0.35s var(--ease), box-shadow 0.4s var(--ease);
     }
-    .sw-card:hover {
+    .sw-card:hover,
+    .sw-card:focus-within {
+      transform: translateY(-6px);
       border-color: var(--accent);
-      box-shadow: 0 24px 44px -26px rgba(17, 17, 17, 0.28);
+      box-shadow: 0 28px 50px -28px rgba(17, 17, 17, 0.32);
     }
-    .sw-media {
+    .sw-stage {
       position: relative;
       aspect-ratio: 4 / 5;
       overflow: hidden;
-      background: #1A1A1A;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 44%, #F7F5EF 0%, #EAE7DF 58%, #DDD9CE 100%);
+      isolation: isolate;
       backface-visibility: hidden;
     }
-    .sw-media img {
+    /* Soft elliptical studio floor shadow beneath cutout */
+    .sw-stage::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 11%;
+      width: 62%;
+      height: 7%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.24) 0%, rgba(17, 17, 17, 0.08) 46%, rgba(17, 17, 17, 0) 74%);
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.65s var(--ease), opacity 0.65s var(--ease);
+    }
+    .sw-card:hover .sw-stage::after {
+      transform: translateX(-50%) scaleX(1.06);
+      opacity: 0.78;
+    }
+    .sw-media-link {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 11% 8% 17%;
+    }
+    .sw-media-link img {
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
-      transform: translateZ(0);
-      transition: transform 0.7s var(--ease);
+      filter: drop-shadow(0 22px 22px rgba(17, 17, 17, 0.24)) drop-shadow(0 6px 10px rgba(17, 17, 17, 0.14));
+      transform: scale(var(--sw-scale, 1)) translateZ(0);
+      transition: transform 0.7s var(--ease), filter 0.5s var(--ease);
     }
-    .sw-card:hover .sw-media img { transform: scale(1.06) translateZ(0); }
+    .sw-card:hover .sw-media-link img {
+      transform: scale(calc(var(--sw-scale, 1) * 1.06)) translateY(-5px) translateZ(0);
+      filter: drop-shadow(0 30px 28px rgba(17, 17, 17, 0.28)) drop-shadow(0 8px 12px rgba(17, 17, 17, 0.15));
+    }
+    .sw-index {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      z-index: 4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(17, 17, 17, 0.56);
+      pointer-events: none;
+    }
 
-    /* Tags + description slide up over bottom of image on desktop hover */
+    /* Intentional dark textured fallback if a photo is missing */
+    .sw-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 22px 24px;
+      color: var(--bg);
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 42%, rgba(90, 99, 82, 0.28) 0%, rgba(21, 21, 20, 0) 70%),
+        repeating-linear-gradient(0deg, rgba(244, 243, 239, 0.03) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(244, 243, 239, 0.03) 0 1px, transparent 1px 28px),
+        #151514;
+      text-decoration: none;
+    }
+    .sw-card.is-fallback .sw-stage::after,
+    .sw-card.is-fallback .sw-media-link,
+    .sw-card.is-fallback .sw-index,
+    .sw-card.is-fallback .sw-overlay {
+      display: none;
+    }
+    .sw-card.is-fallback .sw-fallback { display: flex; }
+    .sw-fb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.65);
+    }
+    .sw-fb-top span:last-child { color: var(--accent); }
+    .sw-fb-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 12px 0;
+    }
+    .sw-fb-art svg {
+      width: 68%;
+      max-width: 240px;
+      height: auto;
+      stroke: rgba(244, 243, 239, 0.82);
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.6s var(--ease), stroke 0.35s var(--ease);
+    }
+    .sw-card:hover .sw-fb-art svg { transform: scale(1.05); stroke: #FFFFFF; }
+    .sw-fb-word {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      font-size: clamp(3rem, 5.2vw, 4.6rem);
+      line-height: 0.86;
+      color: var(--bg);
+      margin-bottom: 12px;
+    }
+    .sw-fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sw-fb-chips span {
+      padding: 4px 8px;
+      border: 1px solid rgba(244, 243, 239, 0.22);
+      border-radius: var(--radius);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.86);
+    }
+
+    /* Technique tags slide up on desktop hover; visible inline on mobile */
     .sw-overlay {
       position: relative;
-      padding: 14px 20px 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      pointer-events: none;
     }
     @media (hover: hover) and (pointer: fine) {
       .sw-overlay {
         position: absolute;
-        left: 0; right: 0; bottom: 0; z-index: 3;
-        padding: 44px 20px 18px;
-        background: linear-gradient(0deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.72) 60%, rgba(17, 17, 17, 0) 100%);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 4;
+        padding: 48px 20px 18px;
+        background: linear-gradient(0deg, rgba(17, 17, 17, 0.86) 0%, rgba(17, 17, 17, 0.56) 58%, rgba(17, 17, 17, 0) 100%);
         color: #F4F3EF;
         transform: translateY(100%);
         opacity: 0;
-        transition: transform 0.4s var(--ease), opacity 0.35s var(--ease);
+        transition: transform 0.42s var(--ease), opacity 0.36s var(--ease);
       }
       .sw-card:hover .sw-overlay,
-      .sw-card:focus-visible .sw-overlay {
+      .sw-card:focus-within .sw-overlay {
         transform: translateY(0);
         opacity: 1;
       }
@@ -810,25 +937,123 @@
         background: rgba(244, 243, 239, 0.14);
         border-color: rgba(244, 243, 239, 0.28);
         color: #F4F3EF;
+        backdrop-filter: blur(4px);
       }
-      .sw-overlay p { color: rgba(244, 243, 239, 0.88); font-size: 0.9rem; line-height: 1.5; }
+      .sw-overlay p { color: rgba(244, 243, 239, 0.9); font-size: 0.88rem; line-height: 1.48; }
+      .sw-mob-meta { display: none; }
     }
+
     .sw-info {
-      padding: 18px 20px 20px;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+      padding: 20px 22px 22px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+    .sw-head-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      background: #FFFFFF;
+    }
+    .sw-name {
       position: relative;
-      z-index: 4;
+      display: inline-block;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(1.8rem, 2.3vw, 2.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+      padding-bottom: 5px;
     }
-    .sw-info h3 { font-size: clamp(1.7rem, 2.3vw, 2.2rem); line-height: 0.96; margin: 0; }
+    /* Olive underline draws left -> right on hover */
+    .sw-name::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.42s var(--ease);
+    }
+    .sw-card:hover .sw-name::after,
+    .sw-card:focus-within .sw-name::after {
+      transform: scaleX(1);
+    }
     .sw-gsm {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--accent); white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
     }
-    .sw-overlay p { font-size: 0.92rem; line-height: 1.5; color: var(--body); }
+    .sw-mob-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sw-mob-meta p,
+    .sw-overlay p { font-size: 0.9rem; line-height: 1.5; color: var(--body); }
+    .sw-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sw-sample-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: "Inter", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .sw-sample-btn:hover,
+    .sw-sample-btn:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .sw-sample-btn .arr { transition: transform 0.25s var(--ease); }
+    .sw-sample-btn:hover .arr { transform: translateX(4px); }
+    .sw-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.25s var(--ease);
+    }
+    .sw-more:hover { color: var(--accent); }
+
     .p-card {
       display: flex; flex-direction: column;
       background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
@@ -859,14 +1084,16 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         gap: 14px;
-        padding-bottom: 10px;
+        padding-bottom: 12px;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
       .sw-grid::-webkit-scrollbar { display: none; }
-      .sw-card { flex: 0 0 82vw; max-width: 340px; scroll-snap-align: start; }
-      .sw-overlay { padding: 0 20px 18px; order: 3; }
-      .sw-info { order: 2; padding: 16px 20px 8px; }
+      .sw-card { flex: 0 0 84vw; max-width: 344px; scroll-snap-align: start; }
+      .sw-card:hover { transform: none; }
+      .sw-overlay { display: none; }
+      .sw-mob-meta { display: flex; }
+      .sw-info { padding: 18px 18px 20px; }
     }
 
     /* FACTORY SPECS dark band — sticky left heading + video, right numbered 01-04 rows */
@@ -1708,7 +1935,12 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .preloader, .img-cursor { display: none !important; }
-        .sw-card .sw-info, .sw-card .sw-overlay, .spec-row { opacity: 1 !important; transform: none !important; }
+        .sw-card .sw-info, .sw-card .sw-overlay, .sw-name::after, .sw-media-link img, .sw-stage::after, .spec-row { opacity: 1 !important; transform: none !important; transition: none !important; }
+        .sw-card:hover .sw-name::after { transform: scaleX(1) !important; }
+        .sw-card .sw-name::after { transform: scaleX(0) !important; }
+        @media (hover: hover) and (pointer: fine) {
+          .sw-card:not(:hover):not(:focus-within) .sw-overlay { opacity: 0 !important; }
+        }
       .hero h1 .ln, .hero-sub, .hero-btns, .hero-meta, .hero-garment, .hero-cutout, .ticker-track { animation: none !important; transform: none !important; opacity: 1 !important; }
       .hero-cutout:not(.is-active) { opacity: 0 !important; }
       .reveal, .reveal.will-anim { opacity: 1 !important; transform: none !important; }
@@ -1841,7 +2073,7 @@
       </div>
     </div>
 
-    <!-- STREETWEAR SHOWCASE (tall 4:5 image-first cards; swipeable row on mobile) -->
+    <!-- STREETWEAR SHOWCASE (3 equal tall 4:5 studio cutout cards; intentional dark SVG fallback if missing) -->
     <section class="pad" id="streetwear">
       <div class="wrap">
         <div class="sec-head reveal">
@@ -1852,45 +2084,145 @@
           <a href="showcase.html#streetwear" class="btn btn-outline magnetic">View All Styles <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="sw-grid" id="swGrid">
-          <a href="showcase.html#streetwear" class="sw-card">
-            <div class="sw-media cursor-target">
-              <img class="grade" src="images/showcase/studio/hoodies-02.webp" alt="Heavyweight custom hoodie manufactured in Sialkot" width="700" height="875" loading="lazy" decoding="async">
-              <div class="sw-overlay">
+          <!-- 01 · HOODIES -->
+          <article class="sw-card">
+            <div class="sw-stage">
+              <span class="sw-index">01</span>
+              <a href="showcase.html#streetwear" class="sw-media-link cursor-target" aria-label="View custom hoodies showcase">
+                <img src="/showcase/hoodie.webp" alt="Heavyweight custom acid-wash hoodie manufactured in Sialkot" width="1000" height="1000" loading="lazy" decoding="async" onerror="this.closest('.sw-card').classList.add('is-fallback')">
+              </a>
+              <div class="sw-overlay" aria-hidden="true">
+                <div class="chips"><span>3D Puff</span><span>Embroidery</span><span>Acid Wash</span></div>
+                <p>Boxy, drop-shoulder and zip hoodies in heavyweight fleece with double-layer hoods and ribbed cuffs.</p>
+              </div>
+              <a href="showcase.html#streetwear" class="sw-fallback" aria-label="Hoodies private label line">
+                <div class="sw-fb-top"><span>Line 01</span><span>380–500+ GSM</span></div>
+                <div class="sw-fb-art" aria-hidden="true">
+                  <svg viewBox="0 0 220 220">
+                    <path d="M84 44 C84 22 136 22 136 44 L134 62 Q110 72 86 62 Z"/>
+                    <path d="M94 42 C98 28 122 28 126 42"/>
+                    <path d="M86 62 L52 72 L24 128 L48 138 L66 106 L64 176 L156 176 L154 106 L172 138 L196 128 L168 72 L134 62"/>
+                    <path d="M64 164 L156 164"/>
+                    <path d="M24 128 L48 138 M196 128 L172 138"/>
+                    <path d="M82 128 L138 128 L146 158 L74 158 Z"/>
+                    <line x1="110" y1="67" x2="110" y2="86" stroke-dasharray="2 4"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="sw-fb-word">Hoodies</div>
+                  <div class="sw-fb-chips"><span>3D Puff</span><span>Embroidery</span><span>Acid Wash</span></div>
+                </div>
+              </a>
+            </div>
+            <div class="sw-info">
+              <div class="sw-head-row">
+                <h3 class="sw-name">Hoodies</h3>
+                <span class="sw-gsm">380–500+ GSM</span>
+              </div>
+              <div class="sw-mob-meta">
                 <div class="chips"><span>3D Puff</span><span>Embroidery</span><span>Acid Wash</span></div>
                 <p>Boxy, drop-shoulder and zip hoodies in heavyweight fleece with custom hoods and ribbing.</p>
               </div>
+              <div class="sw-actions">
+                <button type="button" class="sw-sample-btn" data-sample="Hoodies">Ask for samples <span class="arr" aria-hidden="true">&rarr;</span></button>
+                <a href="showcase.html#streetwear" class="sw-more">View</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · TEES -->
+          <article class="sw-card">
+            <div class="sw-stage">
+              <span class="sw-index">02</span>
+              <a href="showcase.html#streetwear" class="sw-media-link cursor-target" aria-label="View custom tees showcase">
+                <img src="/showcase/tee.webp" style="--sw-scale:1.03" alt="Heavyweight custom graphic streetwear tee" width="1000" height="1000" loading="lazy" decoding="async" onerror="this.closest('.sw-card').classList.add('is-fallback')">
+              </a>
+              <div class="sw-overlay" aria-hidden="true">
+                <div class="chips"><span>3D Puff</span><span>Screen Print</span><span>Vintage Wash</span></div>
+                <p>Oversized and cropped silhouettes cut from combed cotton jersey with thick structured collars.</p>
+              </div>
+              <a href="showcase.html#streetwear" class="sw-fallback" aria-label="Tees private label line">
+                <div class="sw-fb-top"><span>Line 02</span><span>240–320 GSM</span></div>
+                <div class="sw-fb-art" aria-hidden="true">
+                  <svg viewBox="0 0 220 220">
+                    <path d="M84 54 Q110 74 136 54 L172 68 L200 104 L176 122 L158 100 L158 176 L62 176 L62 100 L44 122 L20 104 L48 68 Z"/>
+                    <path d="M84 54 Q110 66 136 54"/>
+                    <path d="M78 58 Q110 82 142 58" stroke-dasharray="2 3"/>
+                    <line x1="62" y1="166" x2="158" y2="166" stroke-dasharray="2 4"/>
+                    <line x1="48" y1="68" x2="62" y2="100" stroke-dasharray="2 4"/>
+                    <line x1="172" y1="68" x2="158" y2="100" stroke-dasharray="2 4"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="sw-fb-word">Tees</div>
+                  <div class="sw-fb-chips"><span>3D Puff</span><span>Screen Print</span><span>Vintage Wash</span></div>
+                </div>
+              </a>
             </div>
             <div class="sw-info">
-              <h3>Hoodies</h3>
-              <span class="sw-gsm">380–500+ GSM</span>
-            </div>
-          </a>
-          <a href="showcase.html#streetwear" class="sw-card">
-            <div class="sw-media cursor-target">
-              <img class="grade" src="images/showcase/studio/t-shirts-07.webp" alt="Heavyweight custom streetwear tee" width="700" height="875" loading="lazy" decoding="async">
-              <div class="sw-overlay">
+              <div class="sw-head-row">
+                <h3 class="sw-name">Tees</h3>
+                <span class="sw-gsm">240–320 GSM</span>
+              </div>
+              <div class="sw-mob-meta">
                 <div class="chips"><span>3D Puff</span><span>Screen Print</span><span>Vintage Wash</span></div>
                 <p>Oversized and cropped silhouettes cut from combed cotton jersey with structured collars.</p>
               </div>
+              <div class="sw-actions">
+                <button type="button" class="sw-sample-btn" data-sample="Tees">Ask for samples <span class="arr" aria-hidden="true">&rarr;</span></button>
+                <a href="showcase.html#streetwear" class="sw-more">View</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · SWEATS -->
+          <article class="sw-card">
+            <div class="sw-stage">
+              <span class="sw-index">03</span>
+              <a href="showcase.html#streetwear" class="sw-media-link cursor-target" aria-label="View custom sweat suits showcase">
+                <img src="/showcase/sweats.webp" alt="Heavyweight custom acid-wash sweat suit matching set" width="1000" height="1000" loading="lazy" decoding="async" onerror="this.closest('.sw-card').classList.add('is-fallback')">
+              </a>
+              <div class="sw-overlay" aria-hidden="true">
+                <div class="chips"><span>Embroidery</span><span>Chenille</span><span>Custom Fits</span></div>
+                <p>Matching zip hoodies, crewnecks, joggers and open-hem sweatpants dyed in one consistent lot.</p>
+              </div>
+              <a href="showcase.html#streetwear" class="sw-fallback" aria-label="Sweats private label line">
+                <div class="sw-fb-top"><span>Line 03</span><span>450+ GSM</span></div>
+                <div class="sw-fb-art" aria-hidden="true">
+                  <svg viewBox="0 0 220 220">
+                    <!-- Left: Zip Hoodie -->
+                    <path d="M52 54 C52 38 82 38 82 54 L80 66 L108 76 L116 128 L100 132 L94 102 L94 150 L40 150 L40 102 L34 132 L18 128 L26 76 L54 66 Z"/>
+                    <line x1="67" y1="68" x2="67" y2="150"/>
+                    <line x1="40" y1="142" x2="94" y2="142"/>
+                    <!-- Right: Wide-leg Sweatpants -->
+                    <path d="M134 62 L192 62 L202 178 L168 178 L163 114 L158 178 L124 178 Z"/>
+                    <line x1="134" y1="74" x2="192" y2="74"/>
+                    <path d="M160 62 L160 88 M166 62 L166 86"/>
+                    <line x1="136" y1="92" x2="146" y2="112" stroke-dasharray="2 3"/>
+                    <line x1="190" y1="92" x2="180" y2="112" stroke-dasharray="2 3"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="sw-fb-word">Sweats</div>
+                  <div class="sw-fb-chips"><span>Embroidery</span><span>Chenille</span><span>Custom Fits</span></div>
+                </div>
+              </a>
             </div>
             <div class="sw-info">
-              <h3>Tees</h3>
-              <span class="sw-gsm">240–320 GSM</span>
-            </div>
-          </a>
-          <a href="showcase.html#streetwear" class="sw-card">
-            <div class="sw-media cursor-target">
-              <img class="grade" src="images/showcase/studio/sweat-suits-02.webp" alt="Heavyweight custom sweat suit" width="700" height="875" loading="lazy" decoding="async">
-              <div class="sw-overlay">
+              <div class="sw-head-row">
+                <h3 class="sw-name">Sweats</h3>
+                <span class="sw-gsm">450+ GSM</span>
+              </div>
+              <div class="sw-mob-meta">
                 <div class="chips"><span>Embroidery</span><span>Chenille</span><span>Custom Fits</span></div>
                 <p>Matching crewnecks, joggers and open-hem sweatpants dyed in one consistent lot.</p>
               </div>
+              <div class="sw-actions">
+                <button type="button" class="sw-sample-btn" data-sample="Sweats">Ask for samples <span class="arr" aria-hidden="true">&rarr;</span></button>
+                <a href="showcase.html#streetwear" class="sw-more">View</a>
+              </div>
             </div>
-            <div class="sw-info">
-              <h3>Sweats</h3>
-              <span class="sw-gsm">450+ GSM</span>
-            </div>
-          </a>
+          </article>
         </div>
       </div>
     </section>
@@ -2581,6 +2913,7 @@
         }
       }
 
+      let activeLenisRef = null;
       /* 3-step Quote form navigation, file preview/remove, inline validation & submission */
       const form = document.getElementById("quoteForm");
       const msg = document.getElementById("formMsg");
@@ -2606,6 +2939,25 @@
         }
         setQStep(next);
       }));
+
+      /* "Ask for samples" buttons in Core Private Label Line -> preselect product & jump to quote */
+      document.querySelectorAll("[data-sample]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.dataset.sample || "Streetwear";
+          const swRadio = form.querySelector('input[name="product"][value="Streetwear"]');
+          if (swRadio) swRadio.checked = true;
+          const details = document.getElementById("f-msg");
+          if (details && (!details.value.trim() || details.value.startsWith("Sample inquiry:"))) {
+            details.value = `Sample inquiry: ${item} (Core Private Label Line)`;
+          }
+          setQStep(1);
+          const qt = document.getElementById("quote");
+          if (qt) {
+            if (activeLenisRef) activeLenisRef.scrollTo(qt, { offset: -74 });
+            else qt.scrollIntoView({ behavior: stillPref ? "auto" : "smooth", block: "start" });
+          }
+        });
+      });
 
       /* File dropzone + preview + remove */
       const dz = document.getElementById("dropzone");
@@ -2848,6 +3200,7 @@
           /* Smooth scroll via Lenis on desktop only (no scroll hijacking on phones) */
           if (isDesktop && window.Lenis) {
             activeLenis = new Lenis({ duration: 1.05, smoothWheel: true, lerp: 0.09 });
+            activeLenisRef = activeLenis;
             activeLenis.on("scroll", ScrollTrigger.update);
             gsap.ticker.add(t => activeLenis.raf(t * 1000));
             gsap.ticker.lagSmoothing(0);

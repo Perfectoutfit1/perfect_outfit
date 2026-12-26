@@ -1262,6 +1262,10 @@
     /* Desktop pinned layout (enabled only with JS >= 960px & motion allowed) */
     .proc-stage { display: none; }
     .proc-mob { position: relative; padding-left: 34px; margin-top: 40px; }
+    .proc-mob-wrap { position: relative; margin-top: 32px; }
+    .pm-typo { padding: 20px; }
+    .pm-typo .tc-mid strong { font-size: 2rem; margin-bottom: 10px; }
+    .pm-typo .tc-rows { gap: 6px; }
     .proc-mob-line {
       position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px;
       background: rgba(244, 243, 239, 0.16); overflow: hidden;
@@ -1875,6 +1879,7 @@
       .prod-grid .opt-card:last-child { grid-column: auto; }
       .qty-pill { flex: 1 1 calc(50% - 8px); }
     }
+
     @media (prefers-reduced-motion: reduce) {
       .qt-checks path { stroke-dashoffset: 0 !important; }
       .sent-tick path { stroke-dashoffset: 0 !important; animation: none !important; }
@@ -2416,6 +2421,110 @@
     .reveal { opacity: 1; transform: none; }
     .js .reveal.will-anim { opacity: 0; transform: translateY(24px); }
 
+    /* MOBILE-ONLY POLISH (strictly below 768px — desktop untouched) */
+    @media (max-width: 767px) {
+      /* Solid off-white 64px header; hides on scroll down, shows on scroll up */
+      header.site,
+      header.site.scrolled {
+        height: 64px;
+        background: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav { height: 64px; }
+      .menu { top: 64px; }
+      .hero { padding-top: 64px; }
+      .sp-gsm { right: 0; }
+      .sp-moq { left: 0; }
+      .stat b { font-size: clamp(1.45rem, 6.2vw, 2.1rem); }
+      .sw-desc { white-space: normal; overflow: visible; text-overflow: clip; }
+
+      /* Sports Uniforms: show full jersey + shorts uncropped with padding inside dark box */
+      .uni-img {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        background: #141414;
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .uni-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+      .uni-img:hover img { transform: none; }
+
+      /* How It Works: aligned single cards, 32px gap, timeline line outside on left, compact 16:10 text panels */
+      #process { padding: 64px 0; }
+      .proc-mob { padding-left: 20px; padding-right: 20px; margin-top: 0; }
+      .proc-mob-wrap { padding-left: 26px; margin-top: 28px; }
+      .proc-mob-line { left: 5px; top: 12px; bottom: 12px; width: 2px; }
+      .proc-mob-list { gap: 32px; }
+      .pm-card {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+        border-radius: var(--radius);
+      }
+      .pm-card::before {
+        left: -25px;
+        top: 22px;
+        width: 10px;
+        height: 10px;
+        box-shadow: 0 0 0 4px rgba(90, 99, 82, 0.3);
+      }
+      .pm-media {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: var(--radius) var(--radius) 0 0;
+        overflow: hidden;
+      }
+      .pm-typo {
+        padding: 14px 16px;
+        justify-content: center;
+        gap: 10px;
+      }
+      .pm-typo .tc-top { padding-bottom: 7px; font-size: 9.5px; }
+      .pm-typo .tc-mid strong { font-size: clamp(1.45rem, 6.2vw, 1.85rem); margin-bottom: 8px; line-height: 0.94; }
+      .pm-typo .tc-tags { gap: 5px; }
+      .pm-typo .tc-tags span { padding: 4px 8px; font-size: 9.5px; }
+      .pm-typo .tc-rows { gap: 2px; }
+      .pm-typo .tc-rows li { padding: 5px 0; font-size: 10.5px; }
+      .pm-body { padding: 16px 16px 18px; }
+      .pm-meta { margin-bottom: 6px; gap: 10px; }
+      .pm-num { font-size: 1.35rem; }
+      .pm-body h3 { font-size: 1.55rem; margin-bottom: 4px; }
+      .pm-body p { font-size: 0.9rem; line-height: 1.5; }
+      .proc-mob-cta { padding-left: 26px; margin-top: 28px; }
+
+      /* Bottom bar: shown only after hero, hidden on quote form or keyboard; slimmer + safe-area */
+      body.has-mobile-cta { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+      footer { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+      .mobile-cta {
+        gap: 8px;
+        padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+        transform: translateY(115%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.28s var(--ease), opacity 0.22s var(--ease);
+      }
+      body.show-mobile-cta .mobile-cta {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .mobile-cta a {
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .preloader, .img-cursor { display: none !important; }
@@ -2941,23 +3050,23 @@
         <span class="eyebrow">How It Works</span>
         <h2>Concept to doorstep in 5 steps</h2>
         <p class="proc-sub">Scroll down to trace every milestone from your first sketch to tracked DHL &amp; FedEx delivery.</p>
-        <div style="position:relative;margin-top:32px">
+        <div class="proc-mob-wrap">
           <div class="proc-mob-line" aria-hidden="true"><div class="proc-mob-fill" id="procMobFill"></div></div>
           <ol class="proc-mob-list">
             <li class="pm-card">
               <div class="pm-media">
-                <div class="typo-card" style="padding:20px">
+                <div class="typo-card pm-typo">
                   <div class="tc-top"><span>Intake</span><span>Day 0</span></div>
-                  <div class="tc-mid"><strong style="font-size:2rem;margin-bottom:10px">Send your design</strong><div class="tc-tags"><span>Tech Pack</span><span>Mockup</span><span>Sketch</span></div></div>
+                  <div class="tc-mid"><strong>Send your design</strong><div class="tc-tags"><span>Tech Pack</span><span>Mockup</span><span>Sketch</span></div></div>
                 </div>
               </div>
               <div class="pm-body"><div class="pm-meta"><span class="pm-num">01</span><span class="pm-time">Day 0</span></div><h3>Send Design</h3><p>Upload a tech pack, mockup or sketch. No tech pack required.</p></div>
             </li>
             <li class="pm-card">
               <div class="pm-media">
-                <div class="typo-card" style="padding:20px">
+                <div class="typo-card pm-typo">
                   <div class="tc-top"><span>Quotation</span><span>Within 24h</span></div>
-                  <ul class="tc-rows" style="gap:6px"><li><span>MOQ</span><b>30 pcs / design</b></li><li><span>Weights</span><b>240–500+ GSM</b></li><li><span>Quote</span><b>Itemized &amp; free</b></li></ul>
+                  <ul class="tc-rows"><li><span>MOQ</span><b>30 pcs / design</b></li><li><span>Weights</span><b>240–500+ GSM</b></li><li><span>Quote</span><b>Itemized &amp; free</b></li></ul>
                 </div>
               </div>
               <div class="pm-body"><div class="pm-meta"><span class="pm-num">02</span><span class="pm-time">Within 24h</span></div><h3>Free Quote</h3><p>Itemized pricing, GSM options, sample cost and delivery schedule.</p></div>
@@ -3311,10 +3420,12 @@
       burger.addEventListener("click", () => {
         const open = menu.classList.toggle("open");
         burger.setAttribute("aria-expanded", open);
+        if (typeof updateMobileBar === "function") updateMobileBar();
       });
       menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
         menu.classList.remove("open");
         burger.setAttribute("aria-expanded", "false");
+        if (typeof updateMobileBar === "function") updateMobileBar();
       }));
 
       /* WhatsApp links */
@@ -3324,21 +3435,47 @@
         a.rel = "noopener";
       });
 
-      /* Scroll progress bar + navbar hide on scroll down */
+      /* Scroll progress bar + navbar hide on scroll down + mobile bottom bar visibility */
       const header = document.getElementById("siteHeader");
       const scrollBar = document.getElementById("scrollBar");
+      const heroSec = document.getElementById("hero");
+      const quoteSec = document.getElementById("quote");
+      const mobileMedia = window.matchMedia("(max-width: 767px)");
       let lastY = window.scrollY;
+      let inputFocused = false;
+      const updateMobileBar = () => {
+        if (!mobileMedia.matches) { document.body.classList.remove("show-mobile-cta"); return; }
+        const pastHero = heroSec ? heroSec.getBoundingClientRect().bottom < 80 : window.scrollY > 400;
+        const quoteVis = quoteSec ? (quoteSec.getBoundingClientRect().top < window.innerHeight - 40 && quoteSec.getBoundingClientRect().bottom > 80) : false;
+        const kbOpen = window.visualViewport ? window.visualViewport.height < window.innerHeight * 0.78 : false;
+        const menuOpen = menu.classList.contains("open");
+        const pfvShowing = document.documentElement.classList.contains("pfv-lock");
+        document.body.classList.toggle("show-mobile-cta", pastHero && !quoteVis && !inputFocused && !kbOpen && !menuOpen && !pfvShowing);
+      };
       const onScrollUI = () => {
         const y = window.scrollY;
         const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
         if (scrollBar) scrollBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
         header.classList.toggle("scrolled", y > 40);
-        if (y > 120 && y > lastY + 4 && !menu.classList.contains("open")) header.classList.add("nav-hidden");
-        else if (y < lastY - 4 || y <= 80) header.classList.remove("nav-hidden");
+        const hideThreshold = mobileMedia.matches ? 80 : 120;
+        if (y > hideThreshold && y > lastY + 4 && !menu.classList.contains("open")) header.classList.add("nav-hidden");
+        else if (y < lastY - 4 || y <= 64) header.classList.remove("nav-hidden");
         lastY = y;
+        updateMobileBar();
       };
       onScrollUI();
       window.addEventListener("scroll", onScrollUI, { passive: true });
+      window.addEventListener("resize", updateMobileBar, { passive: true });
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", updateMobileBar);
+      document.addEventListener("focusin", e => {
+        if (e.target.matches("input, textarea, select")) { inputFocused = true; updateMobileBar(); }
+      });
+      document.addEventListener("focusout", () => {
+        setTimeout(() => {
+          inputFocused = Boolean(document.activeElement && document.activeElement.matches("input, textarea, select"));
+          updateMobileBar();
+        }, 120);
+      });
 
       /* Workshop reel videos (muted, play ONLY while visible, tap to pause/resume) */
       const reels = document.querySelectorAll(".reel");
